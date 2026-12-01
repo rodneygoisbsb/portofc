@@ -474,3 +474,183 @@
   grid-template-columns: auto 1fr;
 }
 
+
+.porto-landing {
+  --header-height: 6rem;
+}
+
+.porto-landing .landing-section {
+  min-height: 88svh;
+}
+
+.porto-landing .landing-hero {
+  min-height: calc(100svh - var(--header-height));
+}
+
+.porto-landing .landing-category {
+  min-height: clamp(26.25rem, 49svh, 34.375rem);
+}
+
+.porto-landing :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 5px;
+}
+
+.porto-landing .landing-skip {
+  position: absolute;
+  z-index: 3;
+  inset: .8rem auto auto var(--gutter);
+  padding: .6rem 1rem;
+  transform: translateY(-200%);
+  background: var(--light-gold);
+  color: var(--ink);
+  font-weight: 750;
+}
+
+.porto-landing .landing-skip:focus {
+  transform: none;
+}
+
+@media (max-width: 60rem) {
+  .porto-landing .landing-header-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .65rem 1.5rem;
+  }
+
+  .porto-landing .landing-header nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-start;
+    border-inline-start: 0;
+    padding: .25rem 0 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .porto-landing .landing-section {
+    min-height: auto;
+  }
+
+  .porto-landing .landing-hero {
+    min-height: min(42rem, 78svh);
+  }
+
+  .porto-landing .landing-benefits-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .porto-landing .landing-category {
+    min-height: 23rem;
+  }
+}
+
+@media (max-width: 45rem) {
+  .porto-landing .landing-section {
+    padding-block: clamp(3.25rem, 10vw, 4.5rem);
+  }
+
+  .porto-landing .landing-hero {
+    min-height: auto;
+    padding-block: clamp(6rem, 17vw, 8rem);
+  }
+
+  .porto-landing .landing-hero .landing-title {
+    font-size: clamp(3.4rem, 12.8vw, 5.5rem);
+  }
+
+  .porto-landing .landing-hero .landing-media {
+    inset-inline-start: 21%;
+  }
+
+  .porto-landing .landing-hero::after {
+    background: linear-gradient(90deg, var(--navy) 3%, #0b172ae8 31%, #0b172a61 100%);
+  }
+
+  .porto-landing .landing-hero::before {
+    inset-inline-end: -13%;
+    width: 46%;
+    opacity: .6;
+  }
+
+  .porto-landing :is(.landing-project, .landing-team) {
+    gap: 1.8rem;
+  }
+
+  .porto-landing .landing-project {
+    padding-block-end: 0;
+  }
+
+  .porto-landing .landing-team {
+    padding-block-start: 0;
+  }
+
+  .porto-landing :is(.landing-project, .landing-team) .landing-media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    clip-path: none;
+  }
+
+  .porto-landing .landing-project-inner {
+    grid-row: 1;
+  }
+
+  .porto-landing .landing-project .landing-description {
+    max-width: 34ch;
+  }
+
+  .porto-landing .landing-team-inner {
+    justify-items: start;
+  }
+
+  .porto-landing .landing-team .landing-title {
+    max-width: none;
+  }
+
+  .porto-landing .landing-benefit-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: .75rem;
+  }
+
+  .porto-landing .landing-category-grid,
+  .porto-landing .landing-practical-inner,
+  .porto-landing .landing-closing-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .porto-landing .landing-category {
+    min-height: clamp(16.5rem, 68vw, 24rem);
+  }
+
+  .porto-landing .landing-category-copy {
+    padding-inline: 17% 14%;
+  }
+
+  .porto-landing .landing-step-list {
+    gap: .45rem;
+  }
+
+  .porto-landing .landing-step-list span {
+    width: 3.5rem;
+    font-size: 2rem;
+  }
+
+  .porto-landing .landing-step-list li:not(:last-child)::before {
+    inset-block-start: 1.75rem;
+  }
+
+  .porto-landing .landing-closing .landing-crest {
+    width: 5rem;
+    height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .porto-landing,
+  .porto-landing * {
+    scroll-behavior: auto;
+    animation: none;
+    transition: none;
+  }
+}
+

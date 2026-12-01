@@ -15,8 +15,9 @@ export function LandingPage() {
 
   return (
     <div className="porto-landing">
+      <a className="landing-skip" href="#landing-main">Pular para o conteúdo</a>
       <LandingHeader />
-      <main>
+      <main id="landing-main" tabIndex={-1}>
         <LandingHero image={content.heroImage} />
         <LandingProject description={content.projectDescription} image={content.projectImage} />
         <LandingBenefits benefits={content.benefits} />
