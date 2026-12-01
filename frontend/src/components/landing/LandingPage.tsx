@@ -1,7 +1,8 @@
-﻿import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { LandingBenefits } from './LandingBenefits';
 import { LandingCategories } from './LandingCategories';
 import { LandingClosing } from './LandingClosing';
+import { LandingCtaDemo } from './LandingCtaDemo';
 import { LandingHeader } from './LandingHeader';
 import { LandingHero } from './LandingHero';
 import { LandingPractical } from './LandingPractical';
@@ -13,6 +14,7 @@ import './landing.css';
 
 export function LandingPage() {
   const content = previewContent;
+  const showCtaDemo = new URLSearchParams(window.location.search).get('demo') === 'cta';
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -27,18 +29,24 @@ export function LandingPage() {
 
   return (
     <div className="porto-landing">
-      <a className="landing-skip" href="#landing-main">Pular para o conteúdo</a>
-      <LandingHeader onInterest={openInterestNotice} />
-      <main id="landing-main" tabIndex={-1}>
-        <LandingHero image={content.heroImage} />
-        <LandingProject description={content.projectDescription} image={content.projectImage} />
-        <LandingBenefits benefits={content.benefits} />
-        <LandingCategories categories={content.categories} />
-        <LandingSteps />
-        <LandingTeam image={content.teamImage} />
-        <LandingPractical schedule={content.schedule} faq={content.faq} />
-        <LandingClosing contacts={content.contacts} onInterest={openInterestNotice} />
-      </main>
+      {showCtaDemo ? (
+        <LandingCtaDemo onInterest={openInterestNotice} />
+      ) : (
+        <>
+          <a className="landing-skip" href="#landing-main">Pular para o conteúdo</a>
+          <LandingHeader onInterest={openInterestNotice} />
+          <main id="landing-main" tabIndex={-1}>
+            <LandingHero image={content.heroImage} />
+            <LandingProject description={content.projectDescription} image={content.projectImage} />
+            <LandingBenefits benefits={content.benefits} />
+            <LandingCategories categories={content.categories} />
+            <LandingSteps />
+            <LandingTeam image={content.teamImage} />
+            <LandingPractical schedule={content.schedule} faq={content.faq} />
+            <LandingClosing contacts={content.contacts} onInterest={openInterestNotice} />
+          </main>
+        </>
+      )}
       <dialog ref={dialogRef} className="landing-dialog" aria-labelledby="landing-dialog-title" aria-describedby="landing-dialog-description">
         <h2 id="landing-dialog-title" className="landing-title">Lista de interesse</h2>
         <p id="landing-dialog-description">Protótipo: cadastro de interesse ainda não disponível.</p>

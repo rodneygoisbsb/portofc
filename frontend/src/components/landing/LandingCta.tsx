@@ -1,9 +1,10 @@
-﻿import { ArrowRight, UsersRound } from 'lucide-react';
+﻿import { ArrowRight } from 'lucide-react';
 
-export function LandingCta({ onActivate }: { onActivate: () => void }) {
+export type LandingCtaVariant = 'minimal' | 'diagonal' | 'premium' | 'arrow' | 'editorial';
+
+export function LandingCta({ onActivate, variant }: { onActivate: () => void; variant?: LandingCtaVariant }) {
   return (
-    <button className="landing-cta" type="button" onClick={onActivate} aria-haspopup="dialog">
-      <UsersRound aria-hidden="true" />
+    <button className="landing-cta" type="button" onClick={onActivate} data-variant={variant} aria-haspopup="dialog">
       <span>Entrar na lista de interesse</span>
       <ArrowRight aria-hidden="true" />
     </button>

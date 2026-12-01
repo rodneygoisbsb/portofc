@@ -34,6 +34,26 @@ A revisão independente encontrou rolagem horizontal ao ampliar apenas o texto. 
 
 As regras de composição estão no [design system](PORTO-FC-design-system.md). A aprovação visual final segue pendente.
 
+## Refinamento visual RV-001 a RV-007
+
+A comparação foi feita com a [referência visual aprovada](PORTO-FC-referencia-visual.png) em capturas do Chrome. Os recortes mostram o header e as oito seções individualmente em 1440 × 900 e 390 × 844. As montagens preservam o dimensionamento da implementação.
+
+[Seções em desktop](evidencias-refinamento/desktop.jpg) · [Seções em mobile](evidencias-refinamento/mobile.jpg) · [Tipografia](evidencias-refinamento/tipografia.png) · [Botões em desktop](evidencias-refinamento/desktop-botoes.jpg) · [Botões em mobile](evidencias-refinamento/mobile-botoes.jpg)
+
+| ID | Problema encontrado | Correção aplicada e arquivos | Status | Evidência e resultado da validação |
+|---|---|---|---|---|
+| RV-001 | Títulos estreitos e aplicação uniforme da fonte. | Montserrat ExtraBold Italic nos títulos, Barlow ExtraBold Italic nos rótulos e Permanent Marker no lettering de equipe. Sans-serif do sistema no header e no texto corrido. Quebras explícitas no hero, no projeto, em Benefícios, em Categorias e em Como funciona. `landing.css`, componentes de seção e WOFF2 com licenças em `frontend/public/landing/`. | Propostas aguardando aprovação | [Comparação das fontes](evidencias-refinamento/tipografia.png). Montserrat ficou mais próxima da largura e do peso da referência nos títulos. A distribuição das quebras foi conferida nas [capturas](evidencias-refinamento/desktop.jpg). |
+| RV-002 | Pinceladas simuladas por linhas paralelas e polígonos. | Remoção das simulações. As pinceladas de borda vêm diretamente dos fundos fornecidos. `landing.css`, componentes de título e `textures/`. | Parcial | [Hero e fundos no desktop](evidencias-refinamento/desktop.jpg). Os sublinhados dourados isolados aguardam os arquivos específicos. |
+| RV-003 | Bloco institucional com escala e espaçamento divergentes. | Faixa mais compacta, escudo original com maior presença, nome branco vertical, subtítulo dourado e divisória inclinada no bloco da marca. `landing.css`. | Implementado para revisão | O [header desktop](evidencias-refinamento/desktop.jpg) manteve a marca alinhada à navegação. No [mobile](evidencias-refinamento/mobile.jpg) os três elementos permanecem agrupados. |
+| RV-004 | Foto coletiva retangular sobre duplicata desfocada. | Foto original e fundo em camadas independentes. Máscara diagonal revela `bg-orgulho.png`. Lettering branco e dourado à direita no desktop. `LandingTeam.tsx`, `LandingMedia.tsx`, `landing.css`. | Parcial | [Seção no desktop](evidencias-refinamento/desktop.jpg) e [no mobile](evidencias-refinamento/mobile.jpg). A revisão confirmou a retirada do fundo desfocado. Louros, sublinhado específico e acabamento gráfico exato da transição aguardam assets. |
+| RV-005 | Um único estilo de botão, com ícone de pessoas. | Cinco propostas navegáveis com seta e estados padrão, hover, foco e pressionado. A demonstração usa o diálogo existente fora da landing pública. `LandingCta.tsx`, `LandingCtaDemo.tsx`, `landing-cta-demo.css`, `LandingPage.tsx`. | Cinco propostas aguardando escolha | [Demonstração interativa](http://127.0.0.1:5174/site?demo=cta). Estados, teclado, abertura do aviso, Escape e retorno de foco passaram. A landing mantém dois CTAs. |
+| RV-006 | Quebras, proporções, ícones e divisórias fora da referência. | Título branco, branco e dourado em três linhas. Composição aproximada de 35/65, quatro ícones dourados com alvo e flecha, legendas em duas linhas e divisórias. `LandingBenefits.tsx`, `landing.css`, `bg-beneficios.png`. | Parcial | [Benefícios em desktop](evidencias-refinamento/desktop.jpg) e [mobile](evidencias-refinamento/mobile.jpg). Título, rótulos e iconografia conferidos. Sublinhado segue a pendência de RV-002. |
+| RV-007 | Fundos genéricos separados da identidade visual. | Aplicação direta dos seis PNGs de `textures/`, com escala proporcional e enquadramentos por seção. Ajuste de contraste da ação “Compartilhar”. `landing.css`. | Implementado para revisão | [Desktop](evidencias-refinamento/desktop.jpg) e [mobile](evidencias-refinamento/mobile.jpg). Todos os fundos previstos carregaram. Em 1440 × 900, hero com 808 px e as demais seções com 792 px. |
+
+A revisão independente conferiu contraste, sobreposições, transições, quebras e a demonstração via teclado. As capturas finais incluem ajustes entre a fotografia e a chamada no hero, entre os recortes e o texto das categorias e no contraste da ação “Compartilhar”. Build e lint passaram com os avisos preexistentes. O protótipo continua em `/site` e o login administrativo em `/`.
+
+O [design system](PORTO-FC-design-system.md) registra as fontes propostas, as regras e o mapa de assets. O Plano 01 segue em validação visual humana.
+
 ## Critérios de aceitação
 
 | Critério | Estado | Evidência |

@@ -1,4 +1,4 @@
-﻿import { MapPin } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import type { LandingContent } from './landingContent';
 
 type PracticalProps = Pick<LandingContent, 'schedule' | 'faq'>;
@@ -9,7 +9,7 @@ export function LandingPractical({ schedule, faq }: PracticalProps) {
       <div className="landing-shell landing-practical-inner">
         <div>
           <p className="landing-kicker">Informações práticas</p>
-          <h2 id="landing-info-title" className="landing-title landing-brush">Locais, horários e dúvidas.</h2>
+          <h2 id="landing-info-title" className="landing-title">Locais, horários e dúvidas.</h2>
           {schedule?.length ? (
             <dl className="landing-venue">
               {schedule.map(({ label, detail }) => (

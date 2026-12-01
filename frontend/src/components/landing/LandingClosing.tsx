@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { Camera, MessageCircle, Share2 } from 'lucide-react';
 import { LandingCta } from './LandingCta';
 import type { LandingContent } from './landingContent';
@@ -43,7 +43,7 @@ export function LandingClosing({ contacts, onInterest }: ClosingProps) {
       <div className="landing-shell landing-closing-inner">
         <div className="landing-closing-brand">
           <img className="landing-crest" src="/logo.png" width="128" height="164" alt="Escudo do Porto FC" loading="lazy" />
-          <h2 id="landing-closing-title" className="landing-title landing-brush">Faça parte <em>dessa história.</em></h2>
+          <h2 id="landing-closing-title" className="landing-title">Faça parte <em>dessa história.</em></h2>
         </div>
         <div className="landing-closing-action">
           <p className="landing-description">Manifeste seu interesse em jogar futebol ou futsal feminino no Porto FC.</p>

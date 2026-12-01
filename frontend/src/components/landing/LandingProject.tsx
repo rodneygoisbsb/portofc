@@ -7,8 +7,8 @@ export function LandingProject({ description, image }: { description: string; im
       <LandingMedia image={image} />
       <div className="landing-shell landing-project-inner">
         <p className="landing-kicker">O projeto</p>
-        <h2 id="landing-project-title" className="landing-title landing-brush">
-          Porto FC <span>Projeto social esportivo</span>
+        <h2 id="landing-project-title" className="landing-title">
+          Porto FC <span>Projeto social<br />esportivo</span>
         </h2>
         <p className="landing-description">{description}</p>
       </div>
