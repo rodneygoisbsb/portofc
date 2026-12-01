@@ -1,0 +1,22 @@
+﻿const links = [
+  { id: 'projeto', text: 'O Projeto' },
+  { id: 'categorias', text: 'Categorias' },
+  { id: 'como-funciona', text: 'Como Funciona' },
+  { id: 'contato', text: 'Contato' },
+];
+
+export function LandingHeader() {
+  return (
+    <header className="landing-header">
+      <div className="landing-shell landing-header-inner">
+        <a className="landing-brand" href="#hero">
+          <img className="landing-crest" src="/logo.png" alt="" width="60" height="76" />
+          <span><strong>PORTO FC</strong><small>Projeto social esportivo</small></span>
+        </a>
+        <nav aria-label="Menu principal">
+          {links.map(({ id, text }) => <a key={id} href={'#' + id}>{text}</a>)}
+        </nav>
+      </div>
+    </header>
+  );
+}

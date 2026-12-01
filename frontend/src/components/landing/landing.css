@@ -1,0 +1,476 @@
+﻿@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/landing/barlow-condensed-latin-800-italic.woff2") format("woff2");
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+.porto-landing {
+  --navy: #0b172a;
+  --blue: #192f50;
+  --gold: #d5a13c;
+  --light-gold: #f5cb72;
+  --ice: #f2f2f0;
+  --ink: #101820;
+  --heading: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --gutter: clamp(1.25rem, 5vw, 6rem);
+  --rule: rgb(245 203 114 / 45%);
+  background: var(--navy);
+  color: var(--ice);
+  line-height: 1.55;
+}
+
+.porto-landing .landing-shell {
+  width: min(100% - 2 * var(--gutter), 90rem);
+  margin-inline: auto;
+}
+
+.porto-landing .landing-header {
+  position: relative;
+  z-index: 2;
+  background: #081426;
+  border-bottom: 1px solid var(--rule);
+}
+
+.porto-landing .landing-header-inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: clamp(1rem, 3vw, 3rem);
+  align-items: center;
+  padding-block: .7rem;
+}
+
+.porto-landing .landing-brand {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  width: fit-content;
+  line-height: 1;
+}
+
+.porto-landing .landing-crest {
+  object-fit: contain;
+  clip-path: polygon(50% 11.5%, 67% 20%, 89% 21.8%, 88.5% 26%, 83% 60%, 80% 69%, 74% 77%, 64% 84%, 49% 90.4%, 36% 84%, 24% 76%, 18% 66%, 15% 54%, 10% 23%, 31% 19.5%);
+}
+
+.porto-landing .landing-brand strong {
+  display: block;
+  font: italic 800 2.2rem/.94 var(--heading);
+}
+
+.porto-landing .landing-brand small {
+  display: block;
+  margin-top: .45rem;
+  color: var(--light-gold);
+  font-size: .7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.porto-landing .landing-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: .35rem clamp(.9rem, 2.15vw, 2.6rem);
+  padding-inline-start: .65rem;
+  border-inline-start: 1px solid var(--rule);
+}
+
+.porto-landing .landing-header nav a {
+  padding-block: .3rem;
+  border-bottom: 2px solid transparent;
+  font-size: .94rem;
+  font-weight: 650;
+}
+
+.porto-landing .landing-header nav a:is(:hover, :focus-visible, [aria-current="location"]) {
+  border-bottom-color: var(--light-gold);
+}
+
+.porto-landing .landing-section {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  padding-block: clamp(3rem, 7vw, 7rem);
+  border-bottom: 1px solid var(--rule);
+}
+
+.porto-landing .landing-light {
+  background: radial-gradient(ellipse at 80% 30%, #fff9, transparent 65%), var(--ice);
+  color: var(--ink);
+}
+
+.porto-landing .landing-title {
+  width: fit-content;
+  max-width: 100%;
+  font: italic 800 clamp(3rem, 5.6vw, 5rem)/.92 var(--heading);
+  text-transform: uppercase;
+}
+
+.porto-landing .landing-title em {
+  color: var(--light-gold);
+}
+
+.porto-landing .landing-brush::after {
+  content: "";
+  display: block;
+  width: min(72%, 14rem);
+  height: 9px;
+  margin: .26em 0 .26em .03em;
+  background: var(--gold);
+  clip-path: polygon(0 65%, 12% 28%, 57% 3%, 82% 13%, 100% 64%, 79% 51%, 35% 68%, 2% 100%);
+}
+
+.porto-landing .landing-kicker {
+  margin-block-end: .9rem;
+  font-size: clamp(.74rem, 1.4vw, .95rem);
+  font-weight: 800;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+
+.porto-landing .landing-light .landing-kicker::after {
+  content: "";
+  display: inline-block;
+  width: 2.8rem;
+  height: 2px;
+  margin-inline-start: .7rem;
+  vertical-align: middle;
+  background: var(--gold);
+}
+
+.porto-landing .landing-description {
+  max-width: 36ch;
+  font-size: clamp(1.075rem, 1.65vw, 1.375rem);
+}
+
+.porto-landing .landing-media {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 66% 38%, #305681, transparent 67%), var(--blue);
+}
+
+.porto-landing .landing-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.porto-landing .landing-court {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: repeating-linear-gradient(135deg, #fff0 0 6px, #fff1 7px, #fff0 8px 16px);
+}
+
+.porto-landing .landing-court span {
+  position: absolute;
+  width: 68%;
+  height: 62%;
+  inset: 19% 16%;
+  transform: rotate(-22deg) skewX(-12deg);
+  border: 2px solid rgb(242 242 240 / 32%);
+  background: linear-gradient(90deg, transparent calc(50% - 1px), rgb(242 242 240 / 32%) 50%, transparent calc(50% + 1px));
+}
+
+.porto-landing .landing-court span::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 26%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: inherit;
+  border-radius: 50%;
+}
+
+.porto-landing :is(.landing-hero, .landing-benefits, .landing-steps, .landing-team, .landing-closing) {
+  background: radial-gradient(ellipse at 76% 78%, #192f50, transparent 72%), var(--navy);
+}
+
+.porto-landing .landing-hero {
+  overflow: clip;
+}
+
+.porto-landing .landing-hero .landing-media {
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 0 39%;
+  clip-path: polygon(19% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.porto-landing .landing-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, var(--navy) 12%, #0b172af2 31%, #0b172a9e 47%, #0b172a00 74%);
+  pointer-events: none;
+}
+
+.porto-landing .landing-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -40% -3% auto auto;
+  width: 26%;
+  height: 132%;
+  transform: rotate(43deg);
+  opacity: .85;
+  background: repeating-linear-gradient(90deg, #d5a13c 0 2px, transparent 3px 5px, #f5cb72 7px 8px);
+  clip-path: polygon(16% 0, 100% 0, 93% 65%, 79% 28%, 62% 72%, 54% 45%, 38% 91%, 23% 55%, 0 100%);
+}
+
+.porto-landing .landing-hero .landing-title {
+  font-size: clamp(4.25rem, 10vw, 9rem);
+  letter-spacing: -.025em;
+}
+
+.porto-landing .landing-hero .landing-kicker {
+  margin-block: .9rem 0;
+}
+
+.porto-landing .landing-project .landing-media {
+  position: absolute;
+  inset: 0 0 0 43%;
+  clip-path: polygon(27% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.porto-landing .landing-project-inner {
+  position: relative;
+}
+
+.porto-landing .landing-project .landing-title span {
+  display: block;
+  font-size: .54em;
+}
+
+.porto-landing .landing-project .landing-description {
+  max-width: min(36ch, 42%);
+}
+
+.porto-landing .landing-benefits-inner {
+  display: grid;
+  grid-template-columns: 1fr 2.05fr;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.porto-landing .landing-benefits .landing-title em,
+.porto-landing .landing-closing .landing-title em {
+  display: block;
+}
+
+.porto-landing .landing-benefit-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.porto-landing .landing-benefit-list li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: .75rem;
+  padding: .65rem;
+  min-height: 8rem;
+  border-inline-start: 1px solid var(--rule);
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.28;
+}
+
+.porto-landing .landing-benefit-list svg {
+  width: clamp(2.2rem, 4.5vw, 4rem);
+  height: auto;
+  color: var(--light-gold);
+}
+
+.porto-landing .landing-category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.7vw, 2.6rem);
+  margin-block-start: 2rem;
+}
+
+.porto-landing .landing-category {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: .86fr 1fr;
+  color: var(--ice);
+}
+
+.porto-landing .landing-category::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 1.4rem 0 0;
+  background: linear-gradient(135deg, #254571, var(--navy) 85%);
+  clip-path: polygon(11% 0, 100% 0, 89% 100%, 0 100%);
+}
+
+.porto-landing .landing-category .landing-media {
+  overflow: visible;
+  background: none;
+  margin-inline-end: -22%;
+  isolation: isolate;
+}
+
+.porto-landing .landing-category .landing-media::before {
+  content: "";
+  position: absolute;
+  inset: 1.4rem 0 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 45% 55%, #416791, #192f50);
+  clip-path: polygon(22% 0, 100% 0, 78% 100%, 0 100%);
+}
+
+.porto-landing .landing-category:nth-child(2) .landing-media::before {
+  background: radial-gradient(ellipse at 45% 55%, #55778b, #203950);
+}
+
+.porto-landing .landing-category .landing-media img {
+  position: absolute;
+  bottom: 0;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.porto-landing .landing-category .landing-court {
+  clip-path: polygon(22% 0, 100% 0, 78% 100%, 0 100%);
+}
+
+.porto-landing .landing-category .landing-court span {
+  inset-block-start: 25%;
+}
+
+.porto-landing .landing-category-copy {
+  position: relative;
+  align-self: center;
+  padding: 3rem 15% 2rem 20%;
+}
+
+.porto-landing .landing-category-copy .landing-title {
+  font-size: clamp(2.1rem, 4.1vw, 4rem);
+}
+
+.porto-landing .landing-category-copy p {
+  max-width: 22ch;
+  font-size: clamp(.96rem, 1.35vw, 1.22rem);
+}
+
+.porto-landing .landing-step-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-block: clamp(2rem, 5vw, 4rem) 2rem;
+}
+
+.porto-landing .landing-step-list li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: .7rem;
+  text-align: center;
+}
+
+.porto-landing .landing-step-list li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 2.25rem auto auto 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--gold);
+}
+
+.porto-landing .landing-step-list span {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  aspect-ratio: 1;
+  border: 2px solid var(--light-gold);
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--light-gold);
+  font: italic 800 2.7rem/1 var(--heading);
+}
+
+.porto-landing .landing-step-list strong {
+  font: italic 800 clamp(1.2rem, 2.45vw, 2.2rem)/1.05 var(--heading);
+  text-transform: uppercase;
+}
+
+.porto-landing .landing-steps .landing-description {
+  max-width: 61ch;
+}
+
+.porto-landing .landing-steps .landing-description strong {
+  color: var(--light-gold);
+}
+
+.porto-landing .landing-team .landing-media {
+  position: absolute;
+  inset: 0 33% 0 0;
+  clip-path: polygon(0 0, 100% 0, 80% 100%, 0 100%);
+}
+
+.porto-landing .landing-team-inner {
+  position: relative;
+  display: grid;
+  justify-items: end;
+}
+
+.porto-landing .landing-team .landing-title {
+  max-width: 10ch;
+}
+
+.porto-landing .landing-practical-inner,
+.porto-landing .landing-closing-inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(1.25rem, 5vw, 5rem);
+}
+
+.porto-landing .landing-venue {
+  display: flex;
+  gap: .7rem;
+  align-items: start;
+  max-width: 38ch;
+}
+
+.porto-landing .landing-venue svg {
+  flex: none;
+}
+
+.porto-landing .landing-venue dt {
+  font-weight: 750;
+}
+
+.porto-landing .landing-faq details {
+  padding-block: 1rem;
+  border-block-start: 1px solid #b6bbc2;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+}
+
+.porto-landing .landing-faq details:last-child {
+  border-block-end: 1px solid #b6bbc2;
+}
+
+.porto-landing .landing-faq summary {
+  cursor: pointer;
+  font-weight: 750;
+}
+
+.porto-landing .landing-faq p {
+  margin-block-start: .8rem;
+}
+
+.porto-landing .landing-closing-inner {
+  grid-template-columns: auto 1fr;
+}
+
