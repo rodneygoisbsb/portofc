@@ -12,6 +12,8 @@ import { MateriaisModule } from './components/modules/materiais/MateriaisModule'
 import { PrestacaoContasModule } from './components/modules/prestacao/PrestacaoContasModule';
 import { PerfilModule } from './components/modules/perfil/PerfilModule';
 
+import { LandingPage } from './components/landing/LandingPage';
+
 function MainApp() {
   const { isAuthenticated, isLoading } = useAuth();
   const [currentTab, setCurrentTab] = useState<NavTab>('dashboard');
@@ -56,6 +58,10 @@ function MainApp() {
 }
 
 export function App() {
+  if (window.location.pathname === '/site' || window.location.pathname === '/site/') {
+    return <LandingPage />;
+  }
+
   return (
     <AuthProvider>
       <MainApp />
