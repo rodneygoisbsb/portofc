@@ -654,3 +654,189 @@
   }
 }
 
+
+.porto-landing .landing-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .62rem;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 2.9rem;
+  padding: .65rem .85rem;
+  border: 1px solid #f5cb72;
+  border-radius: .3rem;
+  background: linear-gradient(#ffdd8d, #ebaf3f);
+  color: var(--ink);
+  font: italic 800 clamp(1rem, 1.55vw, 1.28rem)/1.05 var(--heading);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.porto-landing .landing-cta:hover {
+  background: #ffe098;
+}
+
+.porto-landing .landing-cta:focus-visible {
+  outline-color: var(--light-gold);
+}
+
+.porto-landing .landing-cta svg {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  stroke-width: 2.3;
+}
+
+.porto-landing .landing-closing {
+  grid-template-rows: 1fr auto;
+  padding-block-end: 1.75rem;
+  gap: 2.5rem;
+}
+
+.porto-landing .landing-closing-inner {
+  grid-template-columns: 1.3fr 1fr;
+}
+
+.porto-landing .landing-closing-brand {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: clamp(.7rem, 2vw, 2rem);
+}
+
+.porto-landing .landing-closing-brand .landing-title {
+  border-inline-start: 1px solid var(--rule);
+  padding-inline-start: clamp(.75rem, 2.5vw, 2.75rem);
+}
+
+.porto-landing .landing-closing-action .landing-description {
+  margin-bottom: 1.1rem;
+}
+
+.porto-landing .landing-closing-action .landing-cta {
+  min-height: 3.45rem;
+  padding-inline: 1.15rem;
+}
+
+.porto-landing .landing-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem 1.5rem;
+  padding-block-start: 1.15rem;
+  border-top: 1px solid var(--rule);
+  color: #dfe6ef;
+  font-size: .9rem;
+}
+
+.porto-landing .landing-footer-actions {
+  display: flex;
+  gap: .75rem 1.5rem;
+  flex-wrap: wrap;
+}
+
+.porto-landing .landing-footer-actions :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  cursor: pointer;
+}
+
+.porto-landing .landing-footer-actions :is(a, button):hover {
+  color: var(--light-gold);
+}
+
+.porto-landing .landing-footer-actions svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.porto-landing .landing-footer [role="status"] {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.porto-landing .landing-footer [role="status"] a {
+  text-decoration: underline;
+}
+
+.porto-landing .landing-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(32rem, calc(100% - 2rem));
+  padding: clamp(1.3rem, 4vw, 2rem);
+  border: 1px solid var(--gold);
+  border-radius: .3rem;
+  background: var(--navy);
+  color: var(--ice);
+}
+
+.porto-landing .landing-dialog::backdrop {
+  background: rgb(3 10 23 / 76%);
+}
+
+.porto-landing .landing-dialog .landing-title {
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
+  color: var(--light-gold);
+}
+
+.porto-landing .landing-dialog p {
+  margin-block: .9rem 1.25rem;
+}
+
+.porto-landing .landing-dialog button {
+  padding: .55rem 1rem;
+  border: 1px solid var(--gold);
+  border-radius: .25rem;
+  cursor: pointer;
+}
+
+@media (max-width: 60rem) {
+  .porto-landing .landing-header .landing-cta {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .porto-landing .landing-closing-brand .landing-crest {
+    width: 5rem;
+    height: auto;
+  }
+}
+
+@media (max-width: 45rem) {
+  .porto-landing .landing-closing-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 34rem) {
+  .porto-landing .landing-header-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .porto-landing .landing-header .landing-cta {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .porto-landing .landing-header nav {
+    gap: .2rem .85rem;
+  }
+
+  .porto-landing .landing-header nav a {
+    font-size: .86rem;
+  }
+
+  .porto-landing .landing-brand .landing-crest {
+    width: 2.75rem;
+    height: auto;
+  }
+
+  .porto-landing .landing-brand strong {
+    font-size: 1.85rem;
+  }
+}
+

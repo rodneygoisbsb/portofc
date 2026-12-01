@@ -1,11 +1,13 @@
-﻿const links = [
+﻿import { LandingCta } from './LandingCta';
+
+const links = [
   { id: 'projeto', text: 'O Projeto' },
   { id: 'categorias', text: 'Categorias' },
   { id: 'como-funciona', text: 'Como Funciona' },
   { id: 'contato', text: 'Contato' },
 ];
 
-export function LandingHeader() {
+export function LandingHeader({ onInterest }: { onInterest: () => void }) {
   return (
     <header className="landing-header">
       <div className="landing-shell landing-header-inner">
@@ -16,6 +18,7 @@ export function LandingHeader() {
         <nav aria-label="Menu principal">
           {links.map(({ id, text }) => <a key={id} href={'#' + id}>{text}</a>)}
         </nav>
+        <LandingCta onActivate={onInterest} />
       </div>
     </header>
   );
