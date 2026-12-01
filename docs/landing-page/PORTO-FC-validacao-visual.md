@@ -22,7 +22,7 @@ A revisão independente encontrou rolagem horizontal ao ampliar apenas o texto. 
 
 - No hero, o retrato de `01.jpeg` aparece à direita no desktop e acima da chamada no celular. A pincelada dourada fica lateral ao rosto.
 - Nos cards, `03.png` e `04.png` seguem a sequência da referência. Os recortes em CSS atravessam a borda superior dos cards e preservam os pixels dos rostos, cabelos e uniformes. Em 320 px, o texto fica abaixo do retrato para manter a leitura.
-- `02.png` é a única fotografia coletiva do acervo e aparece em dois enquadramentos. O Projeto destaca o abraço e Equipe mostra a cena mais aberta. `04.png` e `05.png` têm conteúdo idêntico.
+- O Projeto usa `02.png`, com o abraço na quadra. Equipe usa `05.png`, a fotografia de atletas e comissão em frente ao gol, ao lado de “Orgulho em pertencer”.
 - As fotos foram verificadas no Chrome em 1920×1080, 1440×900, 1366×768, 390×844 e 320×700. Os testes também cobriram texto ampliado a 200% em 320 e 390 px, os dois CTAs e o login na raiz.
 
 ## Critérios de aceitação

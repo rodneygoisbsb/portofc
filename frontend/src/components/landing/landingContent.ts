@@ -1,7 +1,8 @@
 import heroPhoto from '../../assets/landing/01.jpeg';
-import teamPhoto from '../../assets/landing/02.png';
+import projectPhoto from '../../assets/landing/02.png';
 import greenKitPhoto from '../../assets/landing/03.png';
 import navyKitPhoto from '../../assets/landing/04.png';
+import teamPhoto from '../../assets/landing/05.png';
 
 export type LandingImage = {
   src: string;
@@ -30,8 +31,8 @@ export type LandingContent = {
 export const previewContent: LandingContent = {
   projectDescription: 'Um projeto que usa o futebol e o futsal feminino como ferramentas de inclusão, formação e transformação.',
   heroImage: { src: heroPhoto, alt: 'Atleta do Porto FC sorrindo na quadra, com o uniforme azul e dourado.' },
-  projectImage: { src: teamPhoto, alt: 'Duas atletas do Porto FC se abraçam durante uma partida.' },
-  teamImage: { src: teamPhoto, alt: 'Atletas do Porto FC na quadra, com duas jogadoras abraçadas em primeiro plano.' },
+  projectImage: { src: projectPhoto, alt: 'Duas atletas do Porto FC se abraçam durante uma partida.' },
+  teamImage: { src: teamPhoto, alt: 'Atletas e comissão do Porto FC reunidas em frente ao gol na quadra.' },
   categories: [
     {
       id: 'sub-15-17',
