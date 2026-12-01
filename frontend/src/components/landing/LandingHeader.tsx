@@ -1,4 +1,4 @@
-﻿import { LandingCta } from './LandingCta';
+import { LandingCta } from './LandingCta';
 
 const links = [
   { id: 'projeto', text: 'O Projeto' },
@@ -12,8 +12,13 @@ export function LandingHeader({ onInterest }: { onInterest: () => void }) {
     <header className="landing-header">
       <div className="landing-shell landing-header-inner">
         <a className="landing-brand" href="#hero">
-          <img className="landing-crest" src="/logo.png" alt="" width="60" height="76" />
-          <span><strong>PORTO FC</strong><small>Projeto social esportivo</small></span>
+          <span className="landing-brand-mark">
+            <img className="landing-crest" src="/logo.png" alt="" width="415" height="527" />
+          </span>
+          <span className="landing-brand-copy">
+            <strong>PORTO FC</strong>
+            <small>Projeto social esportivo</small>
+          </span>
         </a>
         <nav aria-label="Menu principal">
           {links.map(({ id, text }) => <a key={id} href={'#' + id}>{text}</a>)}

@@ -25,6 +25,15 @@ A revisão independente encontrou rolagem horizontal ao ampliar apenas o texto. 
 - O Projeto usa `02.png`, com o abraço na quadra. Equipe usa `05.png`, a fotografia de atletas e comissão em frente ao gol, ao lado de “Orgulho em pertencer”.
 - As fotos foram verificadas no Chrome em 1920×1080, 1440×900, 1366×768, 390×844 e 320×700. Os testes também cobriram texto ampliado a 200% em 320 e 390 px, os dois CTAs e o login na raiz.
 
+## Correção do header institucional
+
+- O escudo original foi ampliado à esquerda. No desktop, ele avança ligeiramente sobre o início do hero, como na [referência visual aprovada](PORTO-FC-referencia-visual.png).
+- “PORTO FC” usa negrito em branco gelo, com “PROJETO SOCIAL ESPORTIVO” em dourado logo abaixo e alinhado à esquerda. A linha dourada fina fecha o bloco institucional antes dos links.
+- Em 1024 px, a faixa do header mede aproximadamente 70 px de altura e o quadro do escudo mede 61 × 78 px. Em 1440 px, as medidas são 99 px e 84 × 107 px.
+- Verificado no Chrome entre 320 e 1920 px, incluindo as transições do menu. O header também foi conferido com texto ampliado a 200%, e o CTA do menu abriu o aviso com fechamento por Escape.
+
+As regras de composição estão no [design system](PORTO-FC-design-system.md). A aprovação visual final segue pendente.
+
 ## Critérios de aceitação
 
 | Critério | Estado | Evidência |
