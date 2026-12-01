@@ -1,4 +1,3 @@
-﻿import { LandingMedia } from './LandingMedia';
 import type { LandingContent } from './landingContent';
 
 export function LandingCategories({ categories }: { categories: LandingContent['categories'] }) {
@@ -9,8 +8,13 @@ export function LandingCategories({ categories }: { categories: LandingContent['
         <h2 id="landing-categories-title" className="landing-title landing-brush">Escolha a sua.</h2>
         <div className="landing-category-grid">
           {categories.map(({ id, title, description, image }) => (
-            <article key={id} className="landing-category" data-testid="category-card">
-              <LandingMedia image={image} />
+            <article key={id} className="landing-category" data-category={id} data-testid="category-card">
+              <div className="landing-media">
+                <div className="landing-card-photo" aria-hidden="true">
+                  <img src={image.src} alt="" loading="lazy" decoding="async" />
+                </div>
+                <img className="landing-athlete" src={image.src} alt={image.alt} loading="lazy" decoding="async" />
+              </div>
               <div className="landing-category-copy">
                 <h3 className="landing-title landing-brush">{title}</h3>
                 <p>{description}</p>

@@ -1,7 +1,7 @@
-﻿import { LandingMedia } from './LandingMedia';
+import { LandingMedia } from './LandingMedia';
 import type { LandingImage } from './landingContent';
 
-export function LandingProject({ description, image }: { description: string; image?: LandingImage }) {
+export function LandingProject({ description, image }: { description: string; image: LandingImage }) {
   return (
     <section id="projeto" className="landing-section landing-light landing-project" aria-labelledby="landing-project-title">
       <LandingMedia image={image} />

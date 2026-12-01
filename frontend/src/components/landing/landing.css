@@ -163,34 +163,6 @@
   object-position: center;
 }
 
-.porto-landing .landing-court {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  background: repeating-linear-gradient(135deg, #fff0 0 6px, #fff1 7px, #fff0 8px 16px);
-}
-
-.porto-landing .landing-court span {
-  position: absolute;
-  width: 68%;
-  height: 62%;
-  inset: 19% 16%;
-  transform: rotate(-22deg) skewX(-12deg);
-  border: 2px solid rgb(242 242 240 / 32%);
-  background: linear-gradient(90deg, transparent calc(50% - 1px), rgb(242 242 240 / 32%) 50%, transparent calc(50% + 1px));
-}
-
-.porto-landing .landing-court span::after {
-  content: "";
-  position: absolute;
-  inset: 50% auto auto 50%;
-  width: 26%;
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  border: inherit;
-  border-radius: 50%;
-}
-
 .porto-landing :is(.landing-hero, .landing-benefits, .landing-steps, .landing-team, .landing-closing) {
   background: radial-gradient(ellipse at 76% 78%, #192f50, transparent 72%), var(--navy);
 }
@@ -206,12 +178,16 @@
   clip-path: polygon(19% 0, 100% 0, 100% 100%, 0 100%);
 }
 
+.porto-landing .landing-hero .landing-media img {
+  object-position: 53% 47%;
+}
+
 .porto-landing .landing-hero::after {
   content: "";
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(90deg, var(--navy) 12%, #0b172af2 31%, #0b172a9e 47%, #0b172a00 74%);
+  background: linear-gradient(90deg, var(--navy) 28%, #0b172af5 38%, #0b172ab3 47%, #0b172a18 64%, transparent 72%);
   pointer-events: none;
 }
 
@@ -219,13 +195,12 @@
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -40% -3% auto auto;
-  width: 26%;
-  height: 132%;
-  transform: rotate(43deg);
-  opacity: .85;
-  background: repeating-linear-gradient(90deg, #d5a13c 0 2px, transparent 3px 5px, #f5cb72 7px 8px);
-  clip-path: polygon(16% 0, 100% 0, 93% 65%, 79% 28%, 62% 72%, 54% 45%, 38% 91%, 23% 55%, 0 100%);
+  inset: 0 0 auto auto;
+  width: 22%;
+  height: 60%;
+  opacity: .9;
+  background: repeating-linear-gradient(135deg, #d5a13c 0 2px, transparent 3px 5px, #f5cb72 7px 8px);
+  clip-path: polygon(95% 0, 100% 0, 100% 54%, 55% 78%, 75% 60%, 35% 89%, 46% 65%, 8% 84%, 41% 49%, 4% 62%, 31% 37%);
 }
 
 .porto-landing .landing-hero .landing-title {
@@ -241,6 +216,14 @@
   position: absolute;
   inset: 0 0 0 43%;
   clip-path: polygon(27% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.porto-landing :is(.landing-project, .landing-team) .landing-media img {
+  object-view-box: inset(0% 7% 3% 6%);
+}
+
+.porto-landing .landing-project .landing-media img {
+  object-position: 56% 5%;
 }
 
 .porto-landing .landing-project-inner {
@@ -311,45 +294,98 @@
   content: "";
   position: absolute;
   z-index: -2;
-  inset: 1.4rem 0 0;
+  inset: var(--card-top) 0 0;
   background: linear-gradient(135deg, #254571, var(--navy) 85%);
   clip-path: polygon(11% 0, 100% 0, 89% 100%, 0 100%);
+}
+
+.porto-landing .landing-category {
+  --card-top: 1.4rem;
+  --photo-top: -22%;
+  --photo-height: 142%;
+  --photo-center: 49%;
+  --photo-ratio: 581 / 800;
+}
+
+.porto-landing .landing-category[data-category="sub-15-17"] {
+  --athlete-mask: polygon(
+    37.5% 19.9%, 42.3% 18.1%, 47.8% 17.1%, 55.9% 16.9%, 61.1% 17.9%,
+    65.6% 20.5%, 67.8% 23.8%, 68.3% 28.4%, 67.8% 32.5%, 66.1% 36.1%,
+    65.1% 40.3%, 62.5% 44.0%, 62.5% 47.3%, 67.0% 49.3%, 73.8% 51.0%,
+    80.9% 53.3%, 84.5% 55.9%, 86.7% 60.8%, 88.5% 66.5%, 92.3% 71.4%,
+    92.9% 72.9%, 88.5% 74.0%, 90.4% 80.8%, 93.5% 89.6%, 98.1% 100.0%,
+    2.2% 100.0%, 4.5% 90.9%, 6.5% 82.4%, 7.6% 75.5%, 7.9% 72.5%,
+    5.7% 70.4%, 5.9% 68.3%, 8.4% 63.8%, 11.0% 58.8%, 14.1% 55.5%,
+    19.1% 52.4%, 27.0% 50.1%, 31.0% 48.6%, 34.4% 45.9%, 36.7% 43.9%,
+    34.8% 43.0%, 31.7% 42.0%, 30.1% 40.3%, 30.3% 38.4%, 29.1% 37.3%,
+    29.6% 36.0%, 31.5% 34.1%, 32.0% 31.8%, 31.7% 30.4%, 33.0% 29.3%,
+    34.9% 27.8%, 35.6% 24.4%
+  );
+}
+
+.porto-landing .landing-category[data-category="adulto"] {
+  --photo-top: -5%;
+  --photo-height: 115%;
+  --photo-center: 48%;
+  --photo-ratio: 592 / 811;
+  --athlete-mask: polygon(
+    37.3% 8.6%, 42.2% 6.4%, 48.0% 5.4%, 55.4% 4.9%, 61.7% 6.0%,
+    66.9% 7.4%, 71.5% 6.0%, 76.4% 6.5%, 80.7% 8.0%, 84.3% 11.3%,
+    88.3% 16.5%, 90.5% 21.5%, 92.6% 26.0%, 93.6% 32.6%, 94.4% 40.1%,
+    94.6% 47.6%, 95.9% 56.0%, 97.0% 64.0%, 98.6% 71.9%, 100.0% 78.9%,
+    100.0% 100.0%, 21.8% 100.0%, 22.8% 95.4%, 26.2% 89.9%, 29.9% 84.3%,
+    35.1% 77.2%, 39.7% 70.5%, 43.4% 64.7%, 45.6% 60.7%, 44.9% 57.3%,
+    42.6% 53.9%, 40.7% 50.4%, 37.5% 48.2%, 34.1% 46.6%, 31.3% 44.5%,
+    29.6% 41.9%, 28.0% 38.2%, 27.4% 34.9%, 27.7% 31.8%, 27.4% 28.2%,
+    26.9% 26.1%, 28.2% 22.9%, 30.2% 18.2%, 32.3% 14.3%, 34.0% 11.3%
+  );
 }
 
 .porto-landing .landing-category .landing-media {
   overflow: visible;
   background: none;
   margin-inline-end: -22%;
-  isolation: isolate;
+  clip-path: inset(-3rem -4rem 0 -4rem);
 }
 
-.porto-landing .landing-category .landing-media::before {
+/* The two image layers share one crop so the portrait crosses the top edge seamlessly. */
+.porto-landing .landing-card-photo {
+  position: absolute;
+  inset: 0;
+  background: var(--blue);
+  clip-path: polygon(22% var(--card-top), 100% var(--card-top), 78% 100%, 0 100%);
+}
+
+.porto-landing .landing-card-photo::after {
   content: "";
   position: absolute;
-  inset: 1.4rem 0 0;
-  z-index: -1;
-  background: radial-gradient(ellipse at 45% 55%, #416791, #192f50);
-  clip-path: polygon(22% 0, 100% 0, 78% 100%, 0 100%);
-}
-
-.porto-landing .landing-category:nth-child(2) .landing-media::before {
-  background: radial-gradient(ellipse at 45% 55%, #55778b, #203950);
+  inset: 0;
+  background: linear-gradient(112deg, transparent 44%, #0b172a66);
 }
 
 .porto-landing .landing-category .landing-media img {
   position: absolute;
-  bottom: 0;
-  object-fit: contain;
-  object-position: center bottom;
+  inset: var(--photo-top) auto auto var(--photo-center);
+  width: auto;
+  max-width: none;
+  height: var(--photo-height);
+  aspect-ratio: var(--photo-ratio);
+  transform: translateX(-50%);
 }
 
-.porto-landing .landing-category .landing-court {
-  clip-path: polygon(22% 0, 100% 0, 78% 100%, 0 100%);
+/* Exclude the interface controls at the edges of the supplied photo captures. */
+.porto-landing [data-category="sub-15-17"] .landing-card-photo img {
+  clip-path: inset(0 6% 5% 0);
 }
 
-.porto-landing .landing-category .landing-court span {
-  inset-block-start: 25%;
+.porto-landing [data-category="adulto"] .landing-card-photo img {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 8% 100%, 8% 92%, 0 92%);
 }
+
+.porto-landing .landing-athlete {
+  clip-path: var(--athlete-mask);
+}
+
 
 .porto-landing .landing-category-copy {
   position: relative;
@@ -419,6 +455,27 @@
   position: absolute;
   inset: 0 33% 0 0;
   clip-path: polygon(0 0, 100% 0, 80% 100%, 0 100%);
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  justify-items: center;
+  padding-inline-end: 10%;
+}
+
+.porto-landing .landing-team .landing-media-backdrop {
+  position: absolute;
+  inset: 0;
+  object-position: center 34%;
+  filter: blur(15px);
+  transform: scale(1.08);
+  opacity: .36;
+}
+
+.porto-landing .landing-team .landing-media img:not(.landing-media-backdrop) {
+  position: relative;
+  z-index: 1;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
 }
 
 .porto-landing .landing-team-inner {
@@ -553,7 +610,7 @@
 
   .porto-landing .landing-hero {
     min-height: auto;
-    padding-block: clamp(6rem, 17vw, 8rem);
+    padding-block: clamp(15rem, 61vw, 21rem) 2.6rem;
   }
 
   .porto-landing .landing-hero .landing-title {
@@ -561,17 +618,22 @@
   }
 
   .porto-landing .landing-hero .landing-media {
-    inset-inline-start: 21%;
+    inset-inline-start: 0;
+    clip-path: none;
+  }
+
+  .porto-landing .landing-hero .landing-media img {
+    object-position: 54% 52%;
   }
 
   .porto-landing .landing-hero::after {
-    background: linear-gradient(90deg, var(--navy) 3%, #0b172ae8 31%, #0b172a61 100%);
+    background: linear-gradient(0deg, var(--navy) 6%, #0b172af2 23%, #0b172a80 43%, transparent 64%);
   }
 
   .porto-landing .landing-hero::before {
-    inset-inline-end: -13%;
-    width: 46%;
-    opacity: .6;
+    width: 24%;
+    height: 55%;
+    opacity: .65;
   }
 
   .porto-landing :is(.landing-project, .landing-team) {
@@ -590,7 +652,7 @@
     position: relative;
     inset: auto;
     width: 100%;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 4 / 3;
     clip-path: none;
   }
 
@@ -602,6 +664,11 @@
     max-width: 34ch;
   }
 
+  .porto-landing .landing-team .landing-media {
+    aspect-ratio: 1;
+    padding-inline-end: 0;
+  }
+
   .porto-landing .landing-team-inner {
     justify-items: start;
   }
@@ -609,6 +676,7 @@
   .porto-landing .landing-team .landing-title {
     max-width: none;
   }
+
 
   .porto-landing .landing-benefit-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -623,10 +691,18 @@
 
   .porto-landing .landing-category {
     min-height: clamp(16.5rem, 68vw, 24rem);
+    --photo-top: -20%;
+    --photo-height: 124%;
+    --photo-center: 44%;
+  }
+
+  .porto-landing .landing-category[data-category="adulto"] {
+    --photo-height: 106%;
+    --photo-center: 45%;
   }
 
   .porto-landing .landing-category-copy {
-    padding-inline: 17% 14%;
+    padding-inline: 18% 14%;
   }
 
   .porto-landing .landing-step-list {
@@ -842,6 +918,7 @@
     font-size: 1.85rem;
   }
 }
+
 .porto-landing :is(.landing-steps .landing-shell, .landing-benefits-inner, .landing-category-grid, .landing-closing-inner) {
   container-type: inline-size;
 }
@@ -879,21 +956,32 @@
     height: calc(100% + .8rem);
   }
 
+  .porto-landing .landing-closing-brand {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 19rem) {
   .porto-landing .landing-category {
     grid-template-columns: minmax(0, 1fr);
+    --photo-center: 46%;
+  }
+
+  .porto-landing .landing-category::before {
+    clip-path: polygon(11% 0, 100% 0, 98% 100%, 0 100%);
   }
 
   .porto-landing .landing-category .landing-media {
-    min-height: 5rem;
+    min-height: clamp(10rem, 70cqw, 15rem);
     margin-inline-end: 0;
   }
 
-  .porto-landing .landing-category-copy {
-    padding: .8rem 14% 1.7rem;
-    overflow-wrap: anywhere;
+  .porto-landing .landing-card-photo {
+    clip-path: polygon(11% var(--card-top), 100% var(--card-top), 94% 100%, 4% 100%);
   }
 
-  .porto-landing .landing-closing-brand {
-    grid-template-columns: minmax(0, 1fr);
+  .porto-landing .landing-category-copy {
+    padding: .8rem 10% 1.7rem;
+    overflow-wrap: anywhere;
   }
 }

@@ -1,7 +1,7 @@
-﻿import { LandingMedia } from './LandingMedia';
+import { LandingMedia } from './LandingMedia';
 import type { LandingImage } from './landingContent';
 
-export function LandingHero({ image }: { image?: LandingImage }) {
+export function LandingHero({ image }: { image: LandingImage }) {
   return (
     <section id="hero" className="landing-section landing-hero" aria-labelledby="landing-hero-title">
       <LandingMedia image={image} eager />

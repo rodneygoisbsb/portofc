@@ -1,4 +1,9 @@
-﻿export type LandingImage = {
+import heroPhoto from '../../assets/landing/01.jpeg';
+import teamPhoto from '../../assets/landing/02.png';
+import greenKitPhoto from '../../assets/landing/03.png';
+import navyKitPhoto from '../../assets/landing/04.png';
+
+export type LandingImage = {
   src: string;
   alt: string;
 };
@@ -7,14 +12,14 @@ type LandingCategory = {
   id: 'sub-15-17' | 'adulto';
   title: string;
   description: string;
-  image?: LandingImage;
+  image: LandingImage;
 };
 
 export type LandingContent = {
   projectDescription: string;
-  heroImage?: LandingImage;
-  projectImage?: LandingImage;
-  teamImage?: LandingImage;
+  heroImage: LandingImage;
+  projectImage: LandingImage;
+  teamImage: LandingImage;
   categories: readonly LandingCategory[];
   benefits: readonly string[];
   contacts: { whatsapp?: string; instagram?: string };
@@ -24,9 +29,22 @@ export type LandingContent = {
 
 export const previewContent: LandingContent = {
   projectDescription: 'Um projeto que usa o futebol e o futsal feminino como ferramentas de inclusão, formação e transformação.',
+  heroImage: { src: heroPhoto, alt: 'Atleta do Porto FC sorrindo na quadra, com o uniforme azul e dourado.' },
+  projectImage: { src: teamPhoto, alt: 'Duas atletas do Porto FC se abraçam durante uma partida.' },
+  teamImage: { src: teamPhoto, alt: 'Atletas do Porto FC na quadra, com duas jogadoras abraçadas em primeiro plano.' },
   categories: [
-    { id: 'sub-15-17', title: 'SUB-15/17', description: 'Formação esportiva e desenvolvimento de novas atletas.' },
-    { id: 'adulto', title: 'ADULTO', description: 'Continuidade, evolução e competição no esporte.' },
+    {
+      id: 'sub-15-17',
+      title: 'SUB-15/17',
+      description: 'Formação esportiva e desenvolvimento de novas atletas.',
+      image: { src: greenKitPhoto, alt: 'Atleta do Porto FC com uniforme verde, vista de costas.' },
+    },
+    {
+      id: 'adulto',
+      title: 'ADULTO',
+      description: 'Continuidade, evolução e competição no esporte.',
+      image: { src: navyKitPhoto, alt: 'Atleta do Porto FC com faixa branca e uniforme azul e dourado.' },
+    },
   ],
   benefits: ['Desenvolvimento esportivo', 'Disciplina e foco', 'Trabalho em equipe', 'Autoestima e confiança'],
   contacts: {},
