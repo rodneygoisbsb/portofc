@@ -1,4 +1,4 @@
-﻿@font-face {
+@font-face {
   font-family: "Barlow Condensed";
   src: url("/landing/barlow-condensed-latin-800-italic.woff2") format("woff2");
   font-weight: 800;
@@ -46,6 +46,8 @@
   align-items: center;
   gap: .7rem;
   width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   line-height: 1;
 }
 
@@ -106,6 +108,7 @@
 .porto-landing .landing-title {
   width: fit-content;
   max-width: 100%;
+  overflow-wrap: anywhere;
   font: italic 800 clamp(3rem, 5.6vw, 5rem)/.92 var(--heading);
   text-transform: uppercase;
 }
@@ -839,4 +842,58 @@
     font-size: 1.85rem;
   }
 }
+.porto-landing :is(.landing-steps .landing-shell, .landing-benefits-inner, .landing-category-grid, .landing-closing-inner) {
+  container-type: inline-size;
+}
 
+@container (max-width: 12rem) {
+  .porto-landing .landing-benefit-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .porto-landing .landing-benefit-list li {
+    min-height: auto;
+    overflow-wrap: anywhere;
+  }
+
+
+  .porto-landing .landing-step-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .8rem;
+  }
+
+  .porto-landing .landing-step-list li {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    text-align: start;
+  }
+
+  .porto-landing .landing-step-list strong {
+    overflow-wrap: anywhere;
+  }
+
+  .porto-landing .landing-step-list li:not(:last-child)::before {
+    inset: 0 auto auto 1.75rem;
+    width: 2px;
+    height: calc(100% + .8rem);
+  }
+
+  .porto-landing .landing-category {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .porto-landing .landing-category .landing-media {
+    min-height: 5rem;
+    margin-inline-end: 0;
+  }
+
+  .porto-landing .landing-category-copy {
+    padding: .8rem 14% 1.7rem;
+    overflow-wrap: anywhere;
+  }
+
+  .porto-landing .landing-closing-brand {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
