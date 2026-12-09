@@ -104,3 +104,36 @@ ENTREGÁVEIS ESPERADOS
 4. `README.md` detalhado explicando como rodar tanto no modo com dados fictícios quanto no modo limpo para produção.
 
 Comece estruturando as entidades de dados e configurando a base do projeto para inicialização imediata.
+
+====================================================================
+ESTRATÉGIA RESPONSIVA OBRIGATÓRIA — LANDING PAGE (PORTO FC)
+====================================================================
+Para todas as próximas seções da landing page (`frontend/src/components/landing/`), siga obrigatoriamente o padrão responsivo consolidado no Cabeçalho, no Hero e na seção "O Projeto":
+
+1. Breakpoints e larguras de referência:
+   - Mobile (`< 768px`): referência `390 px`.
+   - Tablet / compacto (`>= 768px` e `< 1200px`): referência `1055 px`, com fluidez via `clamp()`.
+   - Desktop amplo (`>= 1200px`): referência principal `1440 px`, com expansão contínua para monitores maiores (`1600 px`, `1920 px`+).
+   - NÃO criar breakpoints específicos para cada monitor.
+   - NÃO aplicar escala global ao layout (como `transform: scale()` ou `zoom`).
+
+2. Reutilização de variáveis e tokens globais:
+   - Reutilize `--wide-extra` (`max(0px, calc(100vw - 1440px))`) e `--wide-gutter` já definidos em `.porto-landing` (`frontend/src/components/landing/landing-intro.css`), além dos tokens de cor e tipografia do projeto.
+   - Priorize Tailwind CSS e reutilize os componentes, fontes e recursos gráficos já disponíveis.
+
+3. Crescimento coordenado em telas maiores (`> 1440 px`):
+   - Defina fatores de crescimento específicos e limitados por `min(..., var(--wide-extra) * <fator>)` para cada seção, coordenando tipografia, largura dos blocos textuais, fotografias/mídias, grafismos, margens e altura mínima da seção.
+   - Garanta que a soma da expansão horizontal dos gutters, blocos de texto e elementos visuais acompanhe a largura extra do viewport, evitando espaços vazios excessivos entre texto e mídia em monitores maiores.
+   - Ancore grafismos decorativos relativamente às dimensões e offsets da mídia ou dos containers da seção, para que não se desloquem da composição ao ampliar a tela.
+
+4. Referências técnicas obrigatórias no repositório:
+   - **Cabeçalho & Hero:** `frontend/src/components/landing/LandingHeader.tsx`, `frontend/src/components/landing/LandingHero.tsx` e `frontend/src/components/landing/landing-intro.css` (definição de `--wide-extra`, `--wide-gutter`, `--title-growth`, `--photo-width` e `min-height` coordenado).
+   - **Seção 02 — O Projeto:** `frontend/src/components/landing/LandingProject.tsx` e `frontend/src/components/landing/landing-project.css` (reutilização de `--wide-gutter` e `--wide-extra`, coordenação entre `--project-photo-w`, `max-width` da descrição, escala tipográfica e grafismos ancorados a `--project-photo-w` e `--project-photo-right`).
+
+5. Validação visual:
+   - Toda nova seção deve preservar integralmente as composições de `390 px` e `1055 px` e ter coerência visual validada em `1440 px`, `1600 px` e `1920 px`.
+
+6. Textura padrão de fundo claro (reutilizável):
+   - Utilize o asset compartilhado `frontend/src/assets/landing/textures/paper-light.webp` (`1536 × 864 px`, WebP lossless extraído do Figma `314:23`) em todas as seções com fundo claro (`bg-(--ice)`), nos breakpoints desktop, tablet e mobile.
+   - Aplique via `<img src={paperLight} alt="" className="h-full w-full object-cover object-top" />` (ou `bg-cover bg-top`) em camada `pointer-events-none absolute inset-0 overflow-hidden`, evitando estiramento excessivo, zoom artificial ou diferenças na escala da granulação.
+   - Para transições onduladas entre fundo escuro e fundo claro, reutilize `frontend/src/assets/landing/textures/paper-light-transition.webp` (`2880 × 84 px`, WebP lossless do Figma `276:435`) no tablet/desktop e `mobile-transicao.svg` no mobile, garantindo continuidade visual perfeita com `paper-light.webp`.
