@@ -1,0 +1,478 @@
+@reference "../../index.css";
+
+html:has(.porto-landing .landing-header) {
+  @apply motion-safe:scroll-smooth;
+}
+
+.porto-landing {
+  --landing-crest-top: 15.7px;
+  --landing-crest-height: 66.3px;
+}
+
+.porto-landing :is(#landing-main, #landing-main [id]) {
+  /* Clear the part of the crest that extends below the header. */
+  scroll-margin-block-start: calc(var(--landing-crest-top) + var(--landing-crest-height) + 12px);
+}
+
+.porto-landing .landing-brand .landing-crest {
+  height: var(--landing-crest-height);
+  clip-path: none;
+}
+
+.porto-landing .landing-header .landing-cta {
+  @apply hidden min-[768px]:inline-flex min-[768px]:justify-self-end;
+  width: var(--interest-width);
+}
+
+.porto-landing :is(.landing-header, .landing-hero) .landing-cta {
+  @apply justify-between border-0 font-bold whitespace-nowrap;
+  background:
+    linear-gradient(180deg, transparent, #d5a13c05 48%, #d5a13c52),
+    var(--light-gold);
+  font-family: var(--font-barlow-condensed);
+}
+
+.porto-landing .landing-hero .landing-cta:hover {
+  background: #ffe098;
+}
+
+.porto-landing .landing-header .landing-cta:hover {
+  background-color: #ffdb88;
+}
+
+.porto-landing .landing-header .landing-cta:active {
+  @apply transform-none;
+}
+
+.porto-landing .landing-hero-contact-icon {
+  mask: url("../../assets/landing/intro/contato.svg") center / contain no-repeat;
+}
+
+.porto-landing .landing-hero-stage {
+  --hero-gutter: clamp(18px, 6.154vw, 24px);
+  --title-size: clamp(47px, calc(100vw * 57 / 390), 57px);
+  --title-leading: clamp(46px, calc(100vw * 56 / 390), 56px);
+  --title-accent: clamp(50px, calc(100vw * 61 / 390), 61px);
+  --title-offset: clamp(324px, calc(75vw + 102.5px), 422px);
+  --interest-height: clamp(58px, 18.72vw, 73px);
+  --interest-gap: clamp(17px, 5.9vw, 23px);
+  --photo-width: clamp(405px, calc(101.43vw + 80.42px), 515px);
+  --photo-top: clamp(36px, 12.57vw, 49px);
+  background: inherit;
+}
+
+.porto-landing .landing-hero-stage > :not(.landing-hero-inner) {
+  @apply pointer-events-none absolute;
+}
+
+.porto-landing .landing-hero-diagonals {
+  inset: 0;
+  background: url("../../assets/landing/intro/mobile-diagonals.svg") top center / clamp(320px, 100%, 500px) auto no-repeat;
+}
+
+.porto-landing .landing-hero-paper {
+  inset: 0;
+  z-index: -1;
+  background: url("../../assets/landing/textures/paper-light.webp") center top / cover no-repeat;
+  mix-blend-mode: soft-light;
+  opacity: .55;
+}
+
+.porto-landing .landing-hero-wordmark {
+  inset: 14px auto auto max(7px, calc((100% - 390px) / 2 + 7px));
+  color: var(--ice);
+  font: italic 900 clamp(114px, 36.41vw, 142px)/1 var(--font-barlow-condensed);
+  text-transform: uppercase;
+  opacity: .14;
+}
+
+.porto-landing .landing-hero-contorno {
+  inset: var(--photo-top) auto auto calc(50% - var(--photo-width) * .38866);
+  width: calc(var(--photo-width) * 431 / 476);
+  aspect-ratio: 431 / 540;
+  background: url("../../assets/landing/intro/mobile-contorno.svg") center / contain no-repeat;
+}
+
+.porto-landing .landing-hero .landing-media {
+  inset: var(--photo-top) auto auto calc(50% - var(--photo-width) * .48319);
+  width: var(--photo-width);
+  aspect-ratio: 476 / 595;
+  background: none;
+}
+
+.porto-landing .landing-hero .landing-media img {
+  display: block;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.porto-landing .landing-hero-shade {
+  inset: 0;
+  background:
+    linear-gradient(#0b172a4d, #0b172a4d),
+    linear-gradient(180deg, transparent, #0b172aa6 43%, var(--navy)) bottom / 100% clamp(305px, 97vw, 378px) no-repeat;
+}
+
+.porto-landing .landing-hero-brushes {
+  inset: 0;
+  background: url("../../assets/landing/intro/mobile-pincelada.png") -35px -10px / 122.223px auto no-repeat;
+}
+
+.porto-landing .landing-hero-inner {
+  max-width: 500px;
+  padding: var(--title-offset) var(--hero-gutter) 30px;
+}
+
+.porto-landing .landing-hero-title {
+  font: italic 900 var(--title-size)/var(--title-leading) var(--font-barlow-semi-condensed);
+}
+
+.porto-landing .landing-hero-title span {
+  display: block;
+  white-space: nowrap;
+}
+
+.porto-landing .landing-hero-title span:last-child {
+  color: var(--light-gold);
+  font-size: var(--title-accent);
+  line-height: 1;
+}
+
+.porto-landing .landing-hero .landing-cta {
+  width: min(100%, 301px);
+  min-height: var(--interest-height);
+  margin-block-start: var(--interest-gap);
+  padding-inline: 17.319px 13.471px;
+  border-radius: 10.584px;
+  font-size: clamp(19px, 5.8vw, 22.612px);
+}
+
+.porto-landing .landing-hero-transition {
+  position: absolute;
+  z-index: 1;
+  inset: 100% 0 auto;
+  height: 22px;
+  background: url("../../assets/landing/intro/mobile-transicao.svg") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.porto-landing .landing-hero-contact,
+.porto-landing .landing-hero-grain,
+.porto-landing .landing-hero-grafismos,
+.porto-landing .landing-hero-ilustracao {
+  display: none;
+}
+
+@media (width < 768px) and (height <= 740px) {
+  .porto-landing .landing-hero-stage {
+    /* Keep the title and CTA together on short mobile screens. */
+    --title-offset: clamp(
+      245px,
+      calc(100svh - 84px - 2 * var(--title-leading) - var(--title-accent) - var(--interest-gap) - var(--interest-height)),
+      clamp(324px, calc(75vw + 102.5px), 422px)
+    );
+  }
+
+  .porto-landing .landing-hero-shade {
+    background-size: auto, 100% 70%;
+  }
+}
+
+@media (min-width: 768px) {
+  .porto-landing {
+    --landing-crest-top: 7.65px;
+    --landing-crest-height: 96.592px;
+    --landing-crest-compact-scale: .74;
+  }
+
+  .porto-landing .landing-header-inner {
+    --header-gutter: clamp(20px, 2.196vw, 28px);
+    --nav-width: clamp(352px, 42.844vw, 452px);
+    --interest-width: clamp(220px, 24.17vw, 255px);
+    grid-template-columns: minmax(0, 1fr) var(--nav-width) minmax(var(--interest-width), 1fr);
+    gap: clamp(14px, 1.612vw, 20px);
+    padding-inline: var(--header-gutter);
+  }
+
+  .porto-landing .landing-brand {
+    inset-inline-start: clamp(28px, 5.403vw, 63px);
+  }
+
+  .porto-landing .landing-brand .landing-crest {
+    width: clamp(72px, 7.81vw, 82.387px);
+    height: auto;
+    max-height: var(--landing-crest-height);
+  }
+
+  .porto-landing .landing-header nav {
+    font-size: clamp(14px, 1.612vw, 17px);
+  }
+
+  .porto-landing .landing-header .landing-cta {
+    min-height: 40px;
+    padding: 0 12.661px 0 16.278px;
+    border-radius: 9.948px;
+    font-size: clamp(14.5px, 1.693vw, 17.864px);
+  }
+
+  .porto-landing .landing-header .landing-cta img {
+    width: 19.895px;
+    height: auto;
+  }
+
+  .porto-landing .landing-hero {
+    background: linear-gradient(90deg, #122741a6, #132a4563 33%, #0c172a00), var(--navy);
+  }
+
+  .porto-landing .landing-hero-stage {
+    --hero-gutter: clamp(32px, calc(100vw * 59 / 1055), 67px);
+    --title-size: clamp(62px, calc(7.32vw + 5.78px), 89px);
+    --title-accent: clamp(66px, calc(8.014vw + 4.452px), 95px);
+    --photo-width: clamp(480px, calc(61.67vw + 6.38px), 710px);
+    --photo-top: 6px;
+    --photo-end: 0px;
+    min-height: clamp(525px, calc(43.55vw + 190.5px), 704px);
+  }
+
+  .porto-landing .landing-hero-diagonals {
+    background-image: url("../../assets/landing/intro/desktop-diagonals.svg");
+    background-position: top left;
+    background-size: clamp(385px, 48.341vw, 545px) auto;
+  }
+
+  .porto-landing .landing-hero-grain {
+    display: block;
+    inset: 0;
+    background: url("../../assets/landing/intro/desktop-granulacao.webp") center / cover no-repeat;
+    opacity: .36;
+  }
+
+  .porto-landing .landing-hero-paper {
+    z-index: auto;
+    background: url("../../assets/landing/textures/paper-light.webp") center top / cover no-repeat;
+    opacity: .238;
+  }
+
+  .porto-landing .landing-hero-grafismos {
+    display: block;
+    inset: 0;
+    background: url("../../assets/landing/intro/desktop-grafismos.svg") center / 100% 100% no-repeat;
+  }
+
+  .porto-landing .landing-hero-ilustracao {
+    display: block;
+    inset: clamp(55px, 6.54vw, 80px) 1.9% auto auto;
+    width: clamp(175px, 21.8vw, 255px);
+    aspect-ratio: 1752 / 2336;
+    background: url("../../assets/landing/intro/desktop-ilustracao.webp") center / cover no-repeat;
+    opacity: .17;
+  }
+
+  .porto-landing .landing-hero-contorno,
+  .porto-landing .landing-hero .landing-media {
+    inset: var(--photo-top) var(--photo-end) auto auto;
+    width: var(--photo-width);
+    aspect-ratio: 657 / 822;
+  }
+
+  .porto-landing .landing-hero-contorno {
+    background-image: url("../../assets/landing/intro/desktop-contorno.svg");
+  }
+
+  .porto-landing .landing-hero .landing-media img {
+    object-position: center;
+  }
+
+  .porto-landing .landing-hero-brushes {
+    background: url("../../assets/landing/intro/desktop-pincelada-lateral.png")
+      left clamp(150px, 18.96vw, 212px) / clamp(49px, 6.256vw, 72px) clamp(87px, 11.09vw, 123px) no-repeat;
+    opacity: .5;
+  }
+
+  .porto-landing .landing-hero-brushes::before {
+    position: absolute;
+    inset: -2px 0 auto auto;
+    width: clamp(162px, 19.9vw, 222px);
+    height: clamp(90px, 11.565vw, 134px);
+    background: url("../../assets/landing/intro/desktop-pincelada-superior.png") center / cover no-repeat;
+    content: "";
+  }
+
+  .porto-landing .landing-hero-wordmark,
+  .porto-landing .landing-hero-shade,
+  .porto-landing .landing-hero .landing-cta {
+    display: none;
+  }
+
+  .porto-landing .landing-hero-inner {
+    max-width: none;
+    padding: clamp(70px, 7.678vw, 95px) var(--hero-gutter) 48px;
+  }
+
+  .porto-landing .landing-hero-title {
+    transform: rotate(-1.8deg);
+    font-size: var(--title-size);
+    line-height: .94;
+    letter-spacing: -.015em;
+  }
+
+  .porto-landing .landing-hero-title span:nth-child(2) {
+    text-indent: 13px;
+  }
+
+  .porto-landing .landing-hero-title span:last-child {
+    width: fit-content;
+    background: linear-gradient(var(--light-gold), var(--gold));
+    background-clip: text;
+    color: transparent;
+    line-height: inherit;
+  }
+
+  .porto-landing .landing-hero-contact {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: clamp(204px, 22.37vw, 236px);
+    min-height: 53px;
+    margin-block-start: clamp(58px, 8.15vw, 86px);
+    padding: 10px 18px;
+    transform: rotate(-3.66deg);
+    border: 1.5px solid var(--ice);
+    border-radius: 8px;
+    font: italic 700 clamp(19px, 2.085vw, 22px)/1.2 var(--font-barlow-condensed);
+    text-transform: uppercase;
+  }
+
+  .porto-landing .landing-hero-transition {
+    inset: auto 0 -14px;
+    height: 41.62px;
+    background-image: url("../../assets/landing/textures/paper-light-transition.webp");
+  }
+}
+
+@media (min-width: 1200px) {
+  .porto-landing {
+    --landing-crest-top: 10.818px;
+    --landing-crest-height: 120.739px;
+    --landing-crest-compact-scale: calc(90 / 152.375);
+    --wide-extra: max(0px, calc(100vw - 1440px));
+    --wide-gutter: calc(clamp(67px, calc(11.25vw - 68px), 94px) + min(74px, var(--wide-extra) * .066));
+    --wide-header-extension: clamp(0px, calc(5vw - 60px), 12px);
+  }
+
+  .porto-landing .landing-header-inner {
+    --header-gutter: calc(clamp(26.35px, calc(23.254vw - 252.7px), 82.16px) + min(65px, var(--wide-extra) * .058));
+    --nav-width: calc(452px + min(185px, var(--wide-extra) * .165));
+    --interest-width: calc(283px + min(48px, var(--wide-extra) * .043));
+    grid-template-columns: minmax(0, 1fr) var(--nav-width) minmax(var(--interest-width), 1fr);
+    gap: calc(clamp(20px, calc(11.667vw - 120px), 48px) + min(35px, var(--wide-extra) * .032));
+  }
+
+  .porto-landing .landing-brand {
+    inset-inline-start: calc(var(--wide-gutter) - 2px);
+  }
+
+  .porto-landing .landing-brand .landing-crest {
+    width: 102.984px;
+    height: var(--landing-crest-height);
+  }
+
+  .porto-landing .landing-header nav {
+    font-size: calc(17px + min(2px, var(--wide-extra) * .002));
+  }
+
+  .porto-landing .landing-header .landing-cta {
+    min-height: 44px;
+    padding: 0 14.042px 0 18.054px;
+    border-radius: 11.033px;
+    font-size: calc(19.813px + min(2px, var(--wide-extra) * .002));
+  }
+
+  .porto-landing .landing-header .landing-cta img {
+    width: 22.066px;
+  }
+
+  .porto-landing .landing-hero-stage {
+    --hero-gutter: var(--wide-gutter);
+    --title-growth: min(52px, var(--wide-extra) * .047);
+    --title-size: calc(clamp(89px, calc(16.25vw - 106px), 128px) + var(--title-growth));
+    --title-accent: calc(clamp(95px, calc(13.75vw - 70px), 128px) + var(--title-growth));
+    --title-top: calc(clamp(92px, calc(27.0834vw - 233px), 157px) + min(48px, var(--wide-extra) * .043));
+    --contact-gap: calc(clamp(61.2px, calc(210px - 10.333vw), 86px) + min(12px, var(--wide-extra) * .011));
+    --photo-width: calc(clamp(710px, calc(24.4542vw + 416.55px), 768.69px) + min(520px, var(--wide-extra) * .465));
+    --photo-top: clamp(6px, calc(.8334vw - 4px), 8px);
+    min-height: calc(clamp(704px, calc(41.667vw + 204px), 804px) + min(216px, var(--wide-extra) * .193));
+  }
+
+  .porto-landing .landing-hero-diagonals {
+    background-image: url("../../assets/landing/intro/wide-diagonals.svg");
+    background-position: calc(var(--wide-gutter) * .6383) top;
+    background-size: calc(clamp(535px, 44.27vw, 637.5px) + min(260px, var(--wide-extra) * .232)) auto;
+  }
+
+  .porto-landing .landing-hero-grafismos {
+    inset-block-start: -5px;
+    background-image: url("../../assets/landing/intro/wide-grafismos.svg");
+    background-size: 100% calc(100% + 33px);
+    background-position: center top;
+  }
+
+  .porto-landing .landing-hero-ilustracao {
+    inset: 95px -4.93% auto auto;
+    width: calc(clamp(313px, 26vw, 375px) + min(185px, var(--wide-extra) * .165));
+  }
+
+  .porto-landing .landing-hero-contorno,
+  .porto-landing .landing-hero .landing-media {
+    aspect-ratio: 768.69 / 961.74;
+  }
+
+  .porto-landing .landing-hero-contorno {
+    background-image: url("../../assets/landing/intro/wide-contorno.svg");
+  }
+
+  .porto-landing .landing-hero-brushes {
+    background: url("../../assets/landing/intro/wide-pincelada-lateral.png")
+      left clamp(200px, 17.43vw, 251px) / 108px 235px no-repeat;
+  }
+
+  .porto-landing .landing-hero-brushes::before {
+    width: 252px;
+    height: 146.4px;
+  }
+
+  .porto-landing .landing-hero-inner {
+    /* Recover room above the headline when the browser viewport is short. */
+    padding-block-start: min(
+      var(--title-top),
+      max(84px, calc(100svh - 84px - var(--wide-header-extension)
+        - (2 * var(--title-size) + var(--title-accent)) * .94 - var(--contact-gap) - 75px))
+    );
+  }
+
+  .porto-landing .landing-hero-title {
+    margin-inline-start: clamp(0px, calc(2.5vw - 30px), 6px);
+  }
+
+  .porto-landing .landing-hero-title span:nth-child(2) {
+    text-indent: 16.6px;
+  }
+
+  .porto-landing .landing-hero-contact {
+    gap: 11px;
+    min-width: 260px;
+    min-height: 58.7px;
+    margin-block-start: var(--contact-gap);
+    padding-inline: 22px;
+    transform: rotate(-1.56deg);
+    border-width: 1.65px;
+    border-radius: 8.8px;
+    font-size: 24.2px;
+  }
+
+  .porto-landing .landing-hero-transition {
+    inset-block-end: -18px;
+    background-image: url("../../assets/landing/textures/paper-light-transition.webp");
+  }
+}

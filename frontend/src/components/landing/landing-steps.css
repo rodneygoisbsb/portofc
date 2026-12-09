@@ -1,0 +1,276 @@
+@reference "../../index.css";
+
+.porto-landing .landing-steps {
+  min-height: 674px;
+}
+
+.porto-landing .landing-steps-gold-panel {
+  height: 319px;
+  clip-path: polygon(0 0, 100% 0, 100% 89%, 0 100%);
+}
+
+.porto-landing .landing-steps-inner {
+  max-width: 500px;
+  padding: 35px 24px 44px;
+}
+
+.porto-landing .landing-steps-highlight {
+  padding-bottom: 58px;
+}
+
+.porto-landing .landing-steps-title {
+  font-size: 48px;
+}
+
+.porto-landing .landing-steps-percent {
+  margin-top: 6px;
+  font-size: 100px;
+}
+
+.porto-landing .landing-steps-free {
+  margin-top: -6px;
+  font-size: 45px;
+}
+
+.porto-landing .landing-steps-note {
+  max-width: 340px;
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.porto-landing .landing-steps-path {
+  padding-top: 22px;
+}
+
+.porto-landing .landing-steps-kicker {
+  font-size: 13px;
+  line-height: 1;
+}
+
+.porto-landing .landing-steps-list {
+  display: grid;
+  gap: 32px;
+  margin-top: 24px;
+}
+
+.porto-landing .landing-steps-rail {
+  top: 19px;
+  bottom: 92px;
+  left: 18px;
+  border-left: 2px dashed var(--gold);
+}
+
+.porto-landing .landing-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.porto-landing .landing-step-title {
+  font-size: 31px;
+}
+
+.porto-landing .landing-step-desc {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+@media (min-width: 768px) {
+  .porto-landing .landing-steps {
+    --steps-gutter: clamp(32px, 4.55vw, 48px);
+    min-height: clamp(540px, 56.87vw, 600px);
+  }
+
+  .porto-landing .landing-steps-gold-panel {
+    height: 100%;
+    clip-path: polygon(0 0, 44.2% 0, 36.4% 100%, 0 100%);
+  }
+
+  .porto-landing .landing-steps-transition {
+    height: clamp(76px, 6.6vw, 128px);
+    margin-bottom: -18px;
+  }
+
+  .porto-landing .landing-steps-transition-paper {
+    clip-path: polygon(0 0, 100% 0, 100% calc(50% + 1.62vw), 0 calc(50% - 1.62vw));
+  }
+
+  .porto-landing .landing-steps-ribbon {
+    top: 50%;
+    left: -4%;
+    width: 108%;
+    transform: translateY(-50%) rotate(1.85deg);
+    padding-left: 24px;
+  }
+
+  .porto-landing .landing-steps-brush-br {
+    width: clamp(82px, 10.05vw, 106px);
+    height: auto;
+  }
+
+  .porto-landing .landing-steps-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 41.5%) minmax(0, 58.5%);
+    align-items: start;
+    gap: clamp(32px, 5vw, 68px);
+    max-width: none;
+    padding: clamp(36px, 3.9vw, 48px) var(--steps-gutter) clamp(44px, 4.8vw, 60px);
+  }
+
+  .porto-landing .landing-steps-highlight {
+    padding-bottom: 0;
+  }
+
+  .porto-landing .landing-steps-title {
+    font-size: clamp(50px, 6.635vw, 70px);
+  }
+
+  .porto-landing .landing-steps-percent {
+    margin-top: clamp(12px, 1.8vw, 20px);
+    margin-left: -10px;
+    font-size: clamp(104px, 13.74vw, 145px);
+  }
+
+  .porto-landing .landing-steps-free {
+    margin-top: 0;
+    font-size: clamp(46px, 5.877vw, 62px);
+  }
+
+  .porto-landing .landing-steps-note {
+    max-width: clamp(240px, 29.4vw, 315px);
+    margin-top: clamp(16px, 2.2vw, 24px);
+    font-size: clamp(15.5px, 1.8vw, 19px);
+    line-height: 1.42;
+  }
+
+  .porto-landing .landing-steps-path {
+    padding-top: clamp(8px, 1vw, 12px);
+    padding-left: clamp(10px, 2.4vw, 34px);
+  }
+
+  .porto-landing .landing-steps-kicker {
+    font-size: clamp(12.5px, 1.327vw, 14px);
+    line-height: 1.42;
+  }
+
+  .porto-landing .landing-steps-list {
+    gap: clamp(36px, 4.5vw, 52px);
+    margin-top: clamp(30px, 3.8vw, 44px);
+    padding-left: clamp(24px, 3vw, 36px);
+  }
+
+  .porto-landing .landing-steps-rail {
+    top: 26px;
+    bottom: 24px;
+    left: 6px;
+    border-left: 2px dashed rgb(213 161 60 / 85%);
+  }
+
+  .porto-landing .landing-step-item {
+    gap: clamp(18px, 2.4vw, 30px);
+  }
+
+  .porto-landing .landing-step-dot {
+    position: absolute;
+    top: clamp(22px, 2.6vw, 28px);
+    left: calc(-1 * clamp(24px, 3vw, 36px));
+    width: 14px;
+    height: 14px;
+  }
+
+  .porto-landing .landing-step-head {
+    gap: clamp(14px, 1.6vw, 20px);
+  }
+
+  .porto-landing .landing-step-icon {
+    width: clamp(48px, 5.88vw, 62px);
+    height: clamp(48px, 5.88vw, 62px);
+  }
+
+  .porto-landing .landing-step-title {
+    font-size: clamp(32px, 3.98vw, 42px);
+  }
+
+  .porto-landing .landing-step-desc {
+    max-width: clamp(360px, 42vw, 460px);
+    margin-top: clamp(14px, 1.9vw, 20px);
+    font-size: clamp(15px, 1.706vw, 18px);
+    line-height: 1.42;
+  }
+}
+
+@media (min-width: 1200px) {
+  .porto-landing .landing-steps {
+    --steps-gutter: var(--wide-gutter);
+    min-height: calc(clamp(640px, 50vw, 720px) + min(220px, var(--wide-extra) * .196));
+  }
+
+  .porto-landing .landing-steps-gold-panel {
+    clip-path: polygon(0 0, 43.75% 0, 36.25% 100%, 0 100%);
+  }
+
+  .porto-landing .landing-steps-brush-br {
+    width: calc(clamp(106px, 8.465vw, 121.9px) + min(42px, var(--wide-extra) * .038));
+  }
+
+  .porto-landing .landing-steps-inner {
+    gap: calc(clamp(56px, 5.5vw, 88px) + min(72px, var(--wide-extra) * .064));
+    padding: calc(clamp(54px, 4.5vw, 65px) + min(28px, var(--wide-extra) * .025))
+      var(--steps-gutter)
+      calc(clamp(58px, 5vw, 76px) + min(34px, var(--wide-extra) * .03));
+  }
+
+  .porto-landing .landing-steps-title {
+    font-size: calc(clamp(70px, 5.736vw, 82.6px) + min(30px, var(--wide-extra) * .027));
+  }
+
+  .porto-landing .landing-steps-percent {
+    margin-top: calc(clamp(18px, 1.7vw, 24px) + min(12px, var(--wide-extra) * .011));
+    margin-left: -12px;
+    font-size: calc(clamp(145px, 12.587vw, 181.25px) + min(68px, var(--wide-extra) * .061));
+  }
+
+  .porto-landing .landing-steps-free {
+    font-size: calc(clamp(62px, 5.08vw, 73.16px) + min(28px, var(--wide-extra) * .025));
+  }
+
+  .porto-landing .landing-steps-note {
+    max-width: calc(clamp(340px, 28.47vw, 410px) + min(150px, var(--wide-extra) * .134));
+    margin-top: calc(clamp(22px, 2.1vw, 30px) + min(14px, var(--wide-extra) * .012));
+    font-size: calc(clamp(19px, 1.53vw, 22.04px) + min(8px, var(--wide-extra) * .007));
+  }
+
+  .porto-landing .landing-steps-kicker {
+    font-size: calc(clamp(14px, 1.118vw, 16.1px) + min(6px, var(--wide-extra) * .005));
+  }
+
+  .porto-landing .landing-steps-list {
+    gap: calc(clamp(48px, 4.6vw, 68px) + min(34px, var(--wide-extra) * .03));
+    margin-top: calc(clamp(42px, 3.8vw, 54px) + min(22px, var(--wide-extra) * .02));
+    padding-left: calc(clamp(36px, 3.5vw, 52px) + min(24px, var(--wide-extra) * .022));
+  }
+
+  .porto-landing .landing-step-dot {
+    top: calc(clamp(26px, 2.3vw, 32px) + min(8px, var(--wide-extra) * .007));
+    left: calc(-1 * (clamp(36px, 3.5vw, 52px) + min(24px, var(--wide-extra) * .022)));
+    width: 15px;
+    height: 15px;
+  }
+
+  .porto-landing .landing-step-icon {
+    width: calc(clamp(62px, 5.08vw, 73.16px) + min(24px, var(--wide-extra) * .022));
+    height: calc(clamp(62px, 5.08vw, 73.16px) + min(24px, var(--wide-extra) * .022));
+  }
+
+  .porto-landing .landing-step-title {
+    font-size: calc(clamp(42px, 3.5vw, 50.4px) + min(18px, var(--wide-extra) * .016));
+  }
+
+  .porto-landing .landing-step-desc {
+    max-width: calc(clamp(480px, 40.83vw, 588px) + min(240px, var(--wide-extra) * .214));
+    margin-top: calc(clamp(18px, 1.8vw, 24px) + min(10px, var(--wide-extra) * .009));
+    font-size: calc(clamp(18px, 1.5vw, 21.6px) + min(8px, var(--wide-extra) * .007));
+  }
+}

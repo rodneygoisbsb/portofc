@@ -1,0 +1,185 @@
+@reference "../../index.css";
+
+.porto-landing .landing-categories-mobile {
+  max-width: 500px;
+  padding: 33px 20px 32px;
+}
+
+@media (min-width: 768px) {
+  .porto-landing .landing-categories {
+    --cat-gutter: clamp(32px, 4.55vw, 48px);
+    min-height: clamp(640px, 70.14vw, 740px);
+  }
+
+  .porto-landing .landing-categories-light-plane {
+    clip-path: polygon(0 0, 56.2% 0, 43.8% 100%, 0 100%);
+  }
+
+  .porto-landing .landing-categories-gold-slash {
+    top: 15.2%;
+    left: 45.5%;
+    width: clamp(30px, 3.6vw, 46px);
+    height: auto;
+  }
+
+  .porto-landing .landing-categories-brush-tl {
+    top: -20px;
+    left: -26px;
+    width: clamp(100px, 12.9vw, 136px);
+    height: auto;
+    opacity: .8;
+  }
+
+  .porto-landing .landing-categories-brush-br {
+    right: 0;
+    bottom: 0;
+    width: clamp(92px, 11.75vw, 124px);
+    height: auto;
+    opacity: .85;
+  }
+
+  .porto-landing .landing-categories-desktop {
+    min-height: inherit;
+    padding: clamp(24px, 2.7vw, 34px) var(--cat-gutter) clamp(32px, 3.6vw, 44px);
+  }
+
+  .porto-landing .landing-categories-kicker {
+    font-size: clamp(14px, 1.61vw, 17px);
+  }
+
+  .porto-landing .landing-categories-title {
+    margin-top: 6px;
+    margin-left: -2px;
+    font-size: clamp(48px, 6.256vw, 66px);
+  }
+
+  .porto-landing .landing-categories-tagline {
+    margin-top: 8px;
+    font-size: clamp(24px, 3.033vw, 32px);
+  }
+
+  .porto-landing .landing-categories-columns {
+    gap: clamp(32px, 6vw, 80px);
+    margin-top: clamp(10px, 1.8vw, 20px);
+  }
+
+  .porto-landing .landing-category-col--adulto {
+    padding-left: clamp(12px, 4.2vw, 56px);
+  }
+
+  .porto-landing .landing-category-watermark {
+    top: 4%;
+    font-size: clamp(220px, 32.227vw, 340px);
+  }
+
+  .porto-landing .landing-category-watermark--sub {
+    left: 0;
+    opacity: .14;
+  }
+
+  .porto-landing .landing-category-watermark--adulto {
+    left: 2%;
+    opacity: .82;
+  }
+
+  .porto-landing .landing-category-figure--sub {
+    width: clamp(240px, 31.05vw, 327.6px);
+    aspect-ratio: 386.533 / 532.357;
+  }
+
+  .porto-landing .landing-category-shadow--sub {
+    top: 11.8%;
+    left: 15.6%;
+    width: 92.8%;
+    height: 83.1%;
+  }
+
+  .porto-landing .landing-category-figure--adulto {
+    width: clamp(220px, 28.07vw, 296.15px);
+    aspect-ratio: 349.457 / 478.726;
+  }
+
+  .porto-landing .landing-category-shadow--adulto {
+    top: -0.6%;
+    left: 37.6%;
+    width: 77.3%;
+    height: 94.9%;
+  }
+
+  .porto-landing .landing-category-copy {
+    margin-top: clamp(8px, 1.2vw, 14px);
+  }
+
+  .porto-landing .landing-category-name {
+    font-size: clamp(38px, 4.929vw, 52px);
+  }
+
+  .porto-landing .landing-category-desc {
+    max-width: clamp(280px, 36vw, 390px);
+    margin-top: 6px;
+    font-size: clamp(14.5px, 1.61vw, 17px);
+    line-height: 1.35;
+  }
+}
+
+@media (min-width: 1200px) {
+  .porto-landing .landing-categories {
+    --cat-gutter: var(--wide-gutter);
+    min-height: calc(clamp(740px, 58.333vw, 840px) + min(260px, var(--wide-extra) * .232));
+  }
+
+  .porto-landing .landing-categories-desktop {
+    padding: calc(clamp(34px, 3.125vw, 45px) + min(24px, var(--wide-extra) * .022))
+      var(--cat-gutter)
+      calc(clamp(42px, 3.8vw, 56px) + min(28px, var(--wide-extra) * .025));
+  }
+
+  .porto-landing .landing-categories-kicker {
+    font-size: calc(clamp(17px, 1.322vw, 19.04px) + min(6px, var(--wide-extra) * .005));
+  }
+
+  .porto-landing .landing-categories-title {
+    font-size: calc(clamp(66px, 5.408vw, 77.88px) + min(30px, var(--wide-extra) * .027));
+  }
+
+  .porto-landing .landing-categories-tagline {
+    font-size: calc(clamp(32px, 2.489vw, 35.84px) + min(14px, var(--wide-extra) * .012));
+  }
+
+  .porto-landing .landing-categories-brush-tl {
+    width: calc(clamp(136px, 10.86vw, 156.4px) + min(52px, var(--wide-extra) * .046));
+  }
+
+  .porto-landing .landing-categories-brush-br {
+    width: calc(clamp(124px, 9.9vw, 142.6px) + min(48px, var(--wide-extra) * .043));
+  }
+
+  .porto-landing .landing-categories-columns {
+    gap: calc(clamp(64px, 7vw, 110px) + min(90px, var(--wide-extra) * .08));
+  }
+
+  .porto-landing .landing-category-col--adulto {
+    padding-left: calc(clamp(38px, 4.5vw, 76px) + min(48px, var(--wide-extra) * .043));
+  }
+
+  .porto-landing .landing-category-watermark {
+    font-size: calc(clamp(340px, 27.861vw, 401.2px) + min(170px, var(--wide-extra) * .152));
+  }
+
+  .porto-landing .landing-category-figure--sub {
+    width: calc(clamp(328px, 26.843vw, 386.53px) + min(160px, var(--wide-extra) * .143));
+  }
+
+  .porto-landing .landing-category-figure--adulto {
+    width: calc(clamp(296px, 24.268vw, 349.46px) + min(145px, var(--wide-extra) * .129));
+  }
+
+  .porto-landing .landing-category-name {
+    font-size: calc(clamp(52px, 4.153vw, 59.8px) + min(22px, var(--wide-extra) * .02));
+  }
+
+  .porto-landing .landing-category-desc {
+    max-width: calc(clamp(390px, 31vw, 465px) + min(160px, var(--wide-extra) * .143));
+    font-size: calc(clamp(17px, 1.322vw, 19.04px) + min(7px, var(--wide-extra) * .006));
+  }
+}

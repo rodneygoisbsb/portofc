@@ -1,0 +1,177 @@
+@reference "../../index.css";
+
+.porto-landing .landing-moments-inner {
+  max-width: 500px;
+  padding: 32px 24px 36px;
+}
+
+.porto-landing .landing-moments-kicker {
+  font-size: 13px;
+}
+
+.porto-landing .landing-moments-title {
+  margin-top: 12px;
+  margin-left: -2px;
+  font-size: 46px;
+}
+
+.porto-landing .landing-moments-rule {
+  width: 48px;
+  height: 3px;
+  margin-top: 11px;
+}
+
+.porto-landing .landing-moments-subtitle {
+  margin-top: 15px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.porto-landing .landing-moments-carousel {
+  scrollbar-width: none;
+}
+
+.porto-landing .landing-moments-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .porto-landing .landing-moments {
+    --moments-gutter: clamp(28px, 3.79vw, 40px);
+  }
+
+  .porto-landing .landing-moments-inner {
+    max-width: none;
+    padding: clamp(30px, 3.4vw, 40px) var(--moments-gutter) clamp(26px, 2.8vw, 34px);
+  }
+
+  .porto-landing .landing-moments-kicker {
+    font-size: clamp(14px, 1.517vw, 16px);
+  }
+
+  .porto-landing .landing-moments-title {
+    margin-top: 10px;
+    margin-left: -4px;
+    font-size: clamp(54px, 7.393vw, 78px);
+  }
+
+  .porto-landing .landing-moments-rule {
+    width: clamp(56px, 6.445vw, 68px);
+    height: 4px;
+    margin-top: 11px;
+  }
+
+  .porto-landing .landing-moments-subtitle {
+    margin-top: 15px;
+    font-size: clamp(16px, 1.706vw, 18px);
+  }
+
+  .porto-landing .landing-moments-mosaic {
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+    gap: clamp(10px, 1.137vw, 14px);
+    margin-top: clamp(22px, 2.4vw, 28px);
+    height: clamp(300px, 33.74vw, 356px);
+  }
+
+  .porto-landing .landing-moments-right-col {
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1.02fr);
+    gap: clamp(10px, 1.137vw, 14px);
+  }
+
+  .porto-landing .landing-moments-bottom-pair {
+    gap: clamp(10px, 1.137vw, 14px);
+  }
+
+  .porto-landing .landing-moments-more-count {
+    font-size: clamp(42px, 5.5vw, 58px);
+  }
+
+  .porto-landing .landing-moments-more-label {
+    font-size: clamp(11px, 1.23vw, 13px);
+  }
+
+  .porto-landing .landing-moments-nav {
+    margin-top: clamp(16px, 1.7vw, 20px);
+  }
+
+  .porto-landing .landing-moments-counter {
+    font-size: clamp(14px, 1.517vw, 16px);
+  }
+
+  .porto-landing .landing-moments-all {
+    font-size: clamp(19px, 2.18vw, 23px);
+  }
+
+  .porto-landing .landing-moments-arrow {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .porto-landing .landing-moments {
+    --moments-gutter: var(--wide-gutter);
+  }
+
+  .porto-landing .landing-moments-inner {
+    padding: calc(clamp(44px, 3.82vw, 55px) + min(24px, var(--wide-extra) * .022))
+      var(--moments-gutter)
+      calc(clamp(32px, 2.9vw, 42px) + min(22px, var(--wide-extra) * .02));
+  }
+
+  .porto-landing .landing-moments-kicker {
+    font-size: calc(clamp(16px, 1.278vw, 18.4px) + min(6px, var(--wide-extra) * .005));
+  }
+
+  .porto-landing .landing-moments-title {
+    margin-top: 14px;
+    font-size: calc(clamp(78px, 6.5vw, 93.6px) + min(34px, var(--wide-extra) * .03));
+  }
+
+  .porto-landing .landing-moments-rule {
+    width: calc(81.6px + min(28px, var(--wide-extra) * .025));
+    height: 4.8px;
+    margin-top: 14px;
+  }
+
+  .porto-landing .landing-moments-subtitle {
+    margin-top: 18px;
+    font-size: calc(clamp(18px, 1.45vw, 20.88px) + min(7px, var(--wide-extra) * .006));
+  }
+
+  .porto-landing .landing-moments-mosaic {
+    gap: calc(16px + min(10px, var(--wide-extra) * .009));
+    margin-top: calc(clamp(28px, 2.4vw, 35px) + min(18px, var(--wide-extra) * .016));
+    height: calc(clamp(400px, 31.644vw, 455.68px) + min(220px, var(--wide-extra) * .196));
+  }
+
+  .porto-landing .landing-moments-right-col,
+  .porto-landing .landing-moments-bottom-pair {
+    gap: calc(16px + min(10px, var(--wide-extra) * .009));
+  }
+
+  .porto-landing .landing-moments-more-count {
+    font-size: calc(clamp(58px, 5.156vw, 74.24px) + min(28px, var(--wide-extra) * .025));
+  }
+
+  .porto-landing .landing-moments-more-label {
+    font-size: calc(clamp(14px, 1.156vw, 16.64px) + min(6px, var(--wide-extra) * .005));
+  }
+
+  .porto-landing .landing-moments-nav {
+    margin-top: calc(clamp(22px, 2vw, 29px) + min(14px, var(--wide-extra) * .012));
+  }
+
+  .porto-landing .landing-moments-counter {
+    font-size: calc(clamp(16px, 1.244vw, 17.92px) + min(6px, var(--wide-extra) * .005));
+  }
+
+  .porto-landing .landing-moments-all {
+    font-size: calc(clamp(23px, 1.789vw, 25.76px) + min(8px, var(--wide-extra) * .007));
+  }
+
+  .porto-landing .landing-moments-arrow {
+    width: calc(50px + min(12px, var(--wide-extra) * .011));
+    height: calc(50px + min(12px, var(--wide-extra) * .011));
+  }
+}

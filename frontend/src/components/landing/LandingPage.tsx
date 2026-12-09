@@ -3,14 +3,24 @@ import { LandingBenefits } from './LandingBenefits';
 import { LandingCategories } from './LandingCategories';
 import { LandingClosing } from './LandingClosing';
 import { LandingCtaDemo } from './LandingCtaDemo';
+import { LandingFooter } from './LandingFooter';
 import { LandingHeader } from './LandingHeader';
 import { LandingHero } from './LandingHero';
-import { LandingPractical } from './LandingPractical';
+import { LandingMoments } from './LandingMoments';
 import { LandingProject } from './LandingProject';
 import { LandingSteps } from './LandingSteps';
 import { LandingTeam } from './LandingTeam';
 import { previewContent } from './landingContent';
 import './landing.css';
+import './landing-intro.css';
+import './landing-project.css';
+import './landing-benefits.css';
+import './landing-categories.css';
+import './landing-team.css';
+import './landing-moments.css';
+import './landing-steps.css';
+import './landing-closing.css';
+import './landing-footer.css';
 
 export function LandingPage() {
   const content = previewContent;
@@ -36,15 +46,16 @@ export function LandingPage() {
           <a className="landing-skip" href="#landing-main">Pular para o conteúdo</a>
           <LandingHeader onInterest={openInterestNotice} />
           <main id="landing-main" tabIndex={-1}>
-            <LandingHero image={content.heroImage} />
+            <LandingHero image={content.heroImage} onInterest={openInterestNotice} />
             <LandingProject description={content.projectDescription} image={content.projectImage} />
             <LandingBenefits benefits={content.benefits} />
             <LandingCategories categories={content.categories} />
-            <LandingSteps />
             <LandingTeam image={content.teamImage} />
-            <LandingPractical schedule={content.schedule} faq={content.faq} />
+            <LandingMoments />
+            <LandingSteps />
             <LandingClosing contacts={content.contacts} onInterest={openInterestNotice} />
           </main>
+          <LandingFooter contacts={content.contacts} />
         </>
       )}
       <dialog ref={dialogRef} className="landing-dialog" aria-labelledby="landing-dialog-title" aria-describedby="landing-dialog-description">
