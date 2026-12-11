@@ -136,11 +136,11 @@ export function LandingHeader({ onInterest }: { onInterest: () => void }) {
           onClick={handleBrandClick}
         >
           <img
-            src={landingAssets.brand.crestOutline.src}
+            src={landingAssets.brand.officialCrest.src}
             alt=""
             aria-hidden="true"
-            width={44}
-            height={56}
+            width={51}
+            height={65}
             className="landing-header-crest"
             loading="eager"
             decoding="sync"

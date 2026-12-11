@@ -4,7 +4,6 @@
    responsabilidade, preservando os arquivos originais no repositório.
    ========================================================================== */
 
-import crestWhiteOutlineWebp from '../../assets/landing/brand/escudo-contorno-branco.webp';
 import officialCrestWebp from '../../assets/landing/brand/escudo-oficial.webp';
 import heroCourtWebp from '../../assets/landing/hero/hero-court.webp';
 import heroPlayerWebp from '../../assets/landing/hero/hero-player.webp';
@@ -95,21 +94,11 @@ const galleryPhotos: readonly LandingGalleryPhoto[] = orderedGalleryIds.map((id,
 
 export const landingAssets = {
   brand: {
-    /**
-     * Escudo oficial branco em contorno (Figma Desktop 448:743 / Mobile 448:744)
-     * otimizado em WebP lossless com transparência (220 × 279 px, 26 KB);
-     * arquivo original preservado em `design-sources/landing/brand/escudo-contorno-branco-original.png`.
-     */
-    crestOutline: {
-      src: crestWhiteOutlineWebp,
-      alt: 'Escudo oficial do Porto FC',
-      aspectRatio: '1792 / 2269',
-    } satisfies LandingImageAsset,
-    /** Escudo institucional colorido oficial otimizado em WebP (usado no Rodapé 399:51) */
+    /** Escudo institucional colorido oficial otimizado em WebP (usado no Header 449:980 / 450:988, Rodapé 399:51 e páginas legais) */
     officialCrest: {
       src: officialCrestWebp,
       alt: 'Escudo oficial do Porto FC',
-      aspectRatio: '325 / 412',
+      aspectRatio: '120 / 152',
     } satisfies LandingImageAsset,
   },
 
