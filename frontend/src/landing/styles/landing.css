@@ -1,0 +1,312 @@
+@import "./landing-fonts.css";
+@import "./landing-tokens.css";
+
+.porto-landing,
+.porto-landing *,
+.porto-landing *::before,
+.porto-landing *::after {
+  box-sizing: border-box;
+}
+
+.porto-landing img,
+.porto-landing svg {
+  max-width: 100%;
+}
+
+html:has(.porto-landing) {
+  scroll-behavior: smooth;
+}
+
+.porto-landing .landing-shell {
+  width: min(100% - 2 * var(--landing-margin), 1248px + min(360px, var(--wide-extra) * 0.75));
+  margin-inline: auto;
+}
+
+.porto-landing :is(#landing-main, #landing-main > section[id], footer[id]) {
+  scroll-margin-block-start: var(--header-height);
+}
+
+.porto-landing .landing-media {
+  position: relative;
+  overflow: hidden;
+}
+
+.porto-landing .landing-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Escudo vetorial modular (5 camadas SVG independentes — Figma 354:608) */
+.porto-landing .landing-crest-outline {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  overflow: clip;
+}
+
+.porto-landing .landing-crest-layer,
+.porto-landing .landing-crest-bleed {
+  position: absolute;
+}
+
+.porto-landing .landing-crest-layer--crown {
+  inset: 5% 35% 81.67% 35%;
+}
+
+.porto-landing .landing-crest-layer--crown .landing-crest-bleed {
+  inset: -8.33% -4.17%;
+}
+
+.porto-landing .landing-crest-layer--shield {
+  inset: 18.33% 12.5% 5.56% 12.5%;
+}
+
+.porto-landing .landing-crest-layer--shield .landing-crest-bleed {
+  inset: -1.46% -1.67%;
+}
+
+.porto-landing .landing-crest-layer--football {
+  inset: 35% 35.63% 39.44% 35.63%;
+}
+
+.porto-landing .landing-crest-layer--football .landing-crest-bleed {
+  inset: -4.35%;
+}
+
+.porto-landing .landing-crest-layer--laurel-left {
+  top: 47.78%;
+  right: 52.5%;
+  bottom: 22.22%;
+  left: 25%;
+}
+
+.porto-landing .landing-crest-layer--laurel-left .landing-crest-bleed {
+  inset: -3.7% -5.56%;
+}
+
+.porto-landing .landing-crest-layer--laurel-right {
+  top: 47.78%;
+  right: 25%;
+  bottom: 22.22%;
+  left: 52.5%;
+}
+
+.porto-landing .landing-crest-layer--laurel-right .landing-crest-bleed {
+  inset: -3.7% -5.56%;
+}
+
+.porto-landing .landing-crest-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.porto-landing :focus-visible {
+  outline: 3px solid var(--light-gold);
+  outline-offset: 4px;
+}
+
+.porto-landing .landing-skip {
+  position: fixed;
+  z-index: 60;
+  top: 12px;
+  left: var(--landing-margin);
+  padding: 10px 16px;
+  transform: translateY(-200%);
+  background: var(--light-gold);
+  color: var(--navy);
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+.porto-landing .landing-skip:focus {
+  transform: none;
+}
+
+/* CTA base v2.0 — cantos quadrados, alto contraste e microinteração reutilizável */
+.porto-landing .landing-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--cta-gold);
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+
+.porto-landing .landing-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--white);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .porto-landing .landing-cta:hover::before {
+    transform: scaleX(1);
+  }
+}
+
+.porto-landing .landing-cta:active {
+  transform: scale(0.97);
+}
+
+.porto-landing .landing-cta:focus-visible {
+  outline: 3px solid var(--ice);
+  outline-offset: 3px;
+}
+
+.porto-landing .landing-cta svg {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  stroke-width: 2.2;
+}
+
+/* Modal de protótipo da lista de interesse (preservado) */
+.porto-landing .landing-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(32rem, calc(100% - 2rem));
+  padding: clamp(24px, 4vw, 32px);
+  border: 1px solid var(--gold);
+  border-radius: 0;
+  background: var(--navy);
+  color: var(--ice);
+}
+
+.porto-landing .landing-dialog::backdrop {
+  background: rgb(3 10 23 / 78%);
+}
+
+.porto-landing .landing-dialog .landing-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 48px);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--light-gold);
+}
+
+.porto-landing .landing-dialog p {
+  margin-block: 16px 24px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.porto-landing .landing-dialog button {
+  min-height: 44px;
+  padding: 8px 20px;
+  border: 1px solid var(--gold);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ice);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.porto-landing .landing-dialog button:hover {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+/* Keyframes compartilhados de Scroll Reveal (reutilizados entre as seções 03–08) */
+@keyframes landing-reveal-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-y, 20px));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes landing-reveal-fade-x {
+  from {
+    opacity: 0;
+    transform: translateX(var(--reveal-x, 30px));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes landing-reveal-fade-up-scale {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-y, 24px)) scale(var(--reveal-scale, 0.97));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes landing-reveal-mask-down {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+
+@keyframes landing-reveal-scale-y {
+  from {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.porto-landing),
+  .porto-landing,
+  .porto-landing *,
+  .porto-landing *::before,
+  .porto-landing *::after {
+    scroll-behavior: auto;
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,71 +1,38 @@
-import React, { useState } from 'react';
-import { AuthProvider, useAuth } from './context/AuthContext';
-import { LoginPage } from './components/auth/LoginPage';
-import { Layout } from './components/layout/Layout';
-import { NavTab } from './components/layout/Sidebar';
-import { DashboardModule } from './components/modules/dashboard/DashboardModule';
-import { AlunosModule } from './components/modules/alunos/AlunosModule';
-import { FrequenciaModule } from './components/modules/frequencia/FrequenciaModule';
-import { EquipeModule } from './components/modules/equipe/EquipeModule';
-import { FinanceiroModule } from './components/modules/financeiro/FinanceiroModule';
-import { MateriaisModule } from './components/modules/materiais/MateriaisModule';
-import { PrestacaoContasModule } from './components/modules/prestacao/PrestacaoContasModule';
-import { PerfilModule } from './components/modules/perfil/PerfilModule';
+import { lazy, Suspense } from 'react';
 
-import { LandingPage } from './components/landing/LandingPage';
+const LandingRouter = lazy(() => import('./landing/LandingRouter'));
+const AdminApp = lazy(() => import('./AdminApp'));
 
-function MainApp() {
-  const { isAuthenticated, isLoading } = useAuth();
-  const [currentTab, setCurrentTab] = useState<NavTab>('dashboard');
+const LANDING_PATHS = new Set([
+  '/site',
+  '/politica-de-privacidade',
+  '/termos-de-uso',
+  '/politica-de-cookies',
+]);
 
-  if (isLoading) {
+export function App() {
+  const normalized = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (LANDING_PATHS.has(normalized)) {
     return (
-      <div className="min-h-screen bg-slate-900 flex items-center justify-center">
-        <div className="flex flex-col items-center gap-3">
-          <div className="w-10 h-10 border-4 border-emerald-500/30 border-t-emerald-500 rounded-full animate-spin" />
-          <p className="text-sm font-semibold text-slate-300">Carregando plataforma PORTO FC...</p>
-        </div>
-      </div>
+      <Suspense fallback={<div style={{ minHeight: '100vh', backgroundColor: '#0b172a' }} />}>
+        <LandingRouter homePath="/site" />
+      </Suspense>
     );
   }
 
-  if (!isAuthenticated) {
-    return <LoginPage />;
-  }
-
-  const handleGlobalSearch = (term: string) => {
-    if (term.trim() && currentTab === 'dashboard') {
-      setCurrentTab('alunos');
-    }
-  };
-
   return (
-    <Layout
-      currentTab={currentTab}
-      onSelectTab={setCurrentTab}
-      onGlobalSearch={handleGlobalSearch}
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-slate-900 flex items-center justify-center">
+          <div className="flex flex-col items-center gap-3">
+            <div className="w-10 h-10 border-4 border-emerald-500/30 border-t-emerald-500 rounded-full animate-spin" />
+            <p className="text-sm font-semibold text-slate-300">Carregando plataforma PORTO FC...</p>
+          </div>
+        </div>
+      }
     >
-      {currentTab === 'dashboard' && <DashboardModule />}
-      {currentTab === 'alunos' && <AlunosModule />}
-      {currentTab === 'frequencia' && <FrequenciaModule />}
-      {currentTab === 'equipe' && <EquipeModule />}
-      {currentTab === 'financeiro' && <FinanceiroModule />}
-      {currentTab === 'materiais' && <MateriaisModule />}
-      {currentTab === 'prestacao' && <PrestacaoContasModule />}
-      {currentTab === 'perfil' && <PerfilModule />}
-    </Layout>
-  );
-}
-
-export function App() {
-  if (window.location.pathname === '/site' || window.location.pathname === '/site/') {
-    return <LandingPage />;
-  }
-
-  return (
-    <AuthProvider>
-      <MainApp />
-    </AuthProvider>
+      <AdminApp />
+    </Suspense>
   );
 }
 

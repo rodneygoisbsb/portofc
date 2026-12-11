@@ -1,0 +1,311 @@
+/* ==========================================================================
+   Header v2.0 — Figma Desktop 1440 (357:73) e Mobile 390 (403:48)
+   Comportamento de rolagem:
+   - top: visível com fundo transparente
+   - hidden: recolhido para cima via translateY(-100%) ao rolar para baixo
+   - visible: reaparece com fundo sólido #0B172A ao rolar para cima fora do topo
+   ========================================================================== */
+
+.porto-landing .landing-header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 50;
+  height: var(--header-height);
+  background-color: transparent;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.porto-landing .landing-header[data-scroll-state="visible"] {
+  background-color: var(--navy);
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.porto-landing .landing-header[data-scroll-state="hidden"] {
+  background-color: var(--navy);
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+.porto-landing .landing-header:focus-within {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .porto-landing .landing-header {
+    transition: none;
+  }
+}
+
+.porto-landing .landing-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  height: 100%;
+  padding-inline: var(--landing-margin);
+}
+
+.porto-landing .landing-header-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--ice);
+  text-decoration: none;
+  transform-origin: left center;
+  transition: transform 200ms ease;
+  animation: landing-header-fade-down var(--header-enter-brand-duration) var(--anim-ease-out)
+    var(--header-enter-brand-delay) backwards;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .porto-landing .landing-header-brand:hover {
+    transform: scale(1.03);
+  }
+}
+
+.porto-landing .landing-header-brand:active {
+  transform: scale(0.98);
+}
+
+.porto-landing .landing-header-crest {
+  width: 34px;
+  height: 38.25px;
+}
+
+.porto-landing .landing-header-wordmark {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--ice);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.porto-landing .landing-header-nav {
+  display: none;
+}
+
+.porto-landing .landing-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  animation: landing-header-fade-down var(--header-enter-cta-duration) var(--anim-ease-out)
+    var(--header-enter-cta-delay) backwards;
+}
+
+.porto-landing .landing-header-cta {
+  width: 150px;
+  min-height: 40px;
+  height: 40px;
+  padding: 0 8px;
+  background-color: var(--light-gold);
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1;
+  border-radius: 0;
+}
+
+/* Intermediário / Tablet (768–1199 px) — adaptação fluida via CSS Grid + clamp() */
+@media (min-width: 768px) {
+  .porto-landing .landing-header-inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .porto-landing .landing-header-brand {
+    justify-self: start;
+    gap: clamp(10px, 1.4vw, 16px);
+  }
+
+  .porto-landing .landing-header-crest {
+    width: clamp(38px, 4.3vw, 48px);
+    height: auto;
+    aspect-ratio: 160 / 180;
+  }
+
+  .porto-landing .landing-header-wordmark {
+    font-size: clamp(24px, 2.8vw, 32px);
+    font-weight: 900;
+  }
+
+  .porto-landing .landing-header-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(14px, 2.4vw, 28px);
+    justify-self: center;
+  }
+
+  .porto-landing .landing-header-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-sans);
+    font-size: clamp(14px, 1.5vw, 16px);
+    font-weight: 600;
+    line-height: 22px;
+    color: var(--ice);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 250ms ease;
+    animation: landing-header-fade-in var(--header-enter-nav-duration) var(--anim-ease-out)
+      var(--header-enter-nav-delay) backwards;
+  }
+
+  .porto-landing .landing-header-link:nth-child(1) {
+    animation-delay: var(--header-enter-nav-delay);
+  }
+
+  .porto-landing .landing-header-link:nth-child(2) {
+    animation-delay: calc(var(--header-enter-nav-delay) + var(--header-enter-nav-stagger));
+  }
+
+  .porto-landing .landing-header-link:nth-child(3) {
+    animation-delay: calc(var(--header-enter-nav-delay) + var(--header-enter-nav-stagger) * 2);
+  }
+
+  .porto-landing .landing-header-link:nth-child(4) {
+    animation-delay: calc(var(--header-enter-nav-delay) + var(--header-enter-nav-stagger) * 3);
+  }
+
+  .porto-landing .landing-header-link-label {
+    position: relative;
+    display: inline-block;
+  }
+
+  .porto-landing .landing-header-link-label::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -4px;
+    left: 0;
+    height: 2px;
+    background-color: var(--gold);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 250ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .porto-landing .landing-header-link:hover {
+      color: var(--light-gold);
+    }
+
+    .porto-landing .landing-header-link:hover .landing-header-link-label::after {
+      transform: scaleX(1);
+    }
+  }
+
+  .porto-landing .landing-header-link:focus-visible {
+    color: var(--light-gold);
+  }
+
+  .porto-landing .landing-header-link:focus-visible .landing-header-link-label::after {
+    transform: scaleX(1);
+  }
+
+  .porto-landing .landing-header-link:active {
+    opacity: 0.8;
+  }
+
+  .porto-landing .landing-header-actions {
+    justify-self: end;
+  }
+
+  .porto-landing .landing-header-cta {
+    width: clamp(156px, 17.5vw, 196px);
+    min-height: clamp(44px, 4.6vw, 52px);
+    height: clamp(44px, 4.6vw, 52px);
+    padding: 0 12px;
+    background-color: var(--cta-gold);
+    font-size: clamp(17px, 2vw, 22px);
+    font-style: normal;
+    font-weight: 700;
+  }
+}
+
+/* Desktop amplo (>= 1200 px) — referência oficial Figma 1440 (430:988) */
+@media (min-width: 1200px) {
+  .porto-landing .landing-header-brand {
+    gap: 19px;
+  }
+
+  .porto-landing .landing-header-crest {
+    width: 55.11px;
+    height: 62px;
+  }
+
+  .porto-landing .landing-header-wordmark {
+    font-size: 38.48px;
+    font-weight: 900;
+  }
+
+  .porto-landing .landing-header-nav {
+    gap: 32px;
+  }
+
+  .porto-landing .landing-header-link {
+    font-size: 17px;
+  }
+
+  .porto-landing .landing-header-cta {
+    width: 212px;
+    min-height: 56px;
+    height: 56px;
+    padding: 0 16px;
+    font-size: 24px;
+  }
+}
+
+/* Keyframes de entrada inicial do Header (somente elementos internos) */
+@keyframes landing-header-fade-down {
+  from {
+    opacity: 0;
+    transform: translateY(var(--header-enter-y));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes landing-header-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .porto-landing .landing-header-brand,
+  .porto-landing .landing-header-link,
+  .porto-landing .landing-header-actions {
+    animation: none;
+  }
+}

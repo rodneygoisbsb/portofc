@@ -1,0 +1,342 @@
+/* ==========================================================================
+   Seção 08 — Convite final (Padrão v2.0)
+   Referências Figma:
+   - Desktop 1440 × 1000 (293:23): palco 800 px (#F2F2F0) + faixa 200 px (#0B172A)
+   - Mobile 390 × 632 (403:178): palco 456 px (#F2F2F0) + faixa 176 px (#0B172A)
+   ========================================================================== */
+
+.porto-landing .landing-closing {
+  position: relative;
+  width: 100%;
+  background-color: var(--ice);
+  color: var(--navy);
+}
+
+/* ---------- Palco superior: Mobile (< 768 px, ref. 390 × 456 px) ---------- */
+.porto-landing .landing-closing-stage {
+  position: relative;
+  width: 100%;
+  overflow: clip;
+  background-color: var(--ice);
+}
+
+.porto-landing .landing-closing-canvas {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+  padding-top: var(--space-2);
+}
+
+.porto-landing .landing-closing-display {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 0.92;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.porto-landing .landing-closing-line1 {
+  display: block;
+  font-size: clamp(82px, 27.18vw, 136px);
+  color: var(--navy);
+}
+
+.porto-landing .landing-closing-line2 {
+  display: block;
+  margin-top: -0.02em;
+  font-size: clamp(76px, 25.13vw, 126px);
+  color: var(--gold);
+}
+
+.porto-landing .landing-closing-photo-wrap {
+  position: relative;
+  z-index: 2;
+  width: clamp(236px, 74.87vw, 376px);
+  aspect-ratio: 627.15 / 787.61;
+  margin: clamp(-144px, -29.5vw, -92px) auto -6px;
+  transform: translateX(7%);
+  pointer-events: none;
+}
+
+.porto-landing .landing-closing-photo-foreground {
+  display: none;
+}
+
+.porto-landing .landing-closing-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+/* ---------- Faixa institucional inferior (#0B172A) ---------- */
+.porto-landing .landing-closing-band {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  background-color: var(--navy);
+  color: var(--ice);
+}
+
+.porto-landing .landing-closing-band-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-3) var(--landing-margin);
+}
+
+.porto-landing .landing-closing-rule {
+  display: none;
+}
+
+.porto-landing .landing-closing-description {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ice);
+}
+
+.porto-landing .landing-closing-cta-wrap {
+  width: 100%;
+}
+
+.porto-landing .landing-closing-cta {
+  width: 100%;
+  min-height: 56px;
+  padding-inline: var(--space-2);
+  gap: 10px;
+  background-color: var(--light-gold);
+  color: var(--navy);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(18px, 5.385vw, 21px);
+  letter-spacing: 0.01em;
+}
+
+.porto-landing .landing-closing-cta svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.9;
+}
+
+/* ==========================================================================
+   Intermediário / Tablet (768–1199 px)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .porto-landing .landing-closing-canvas {
+    container-type: inline-size;
+    max-width: none;
+    aspect-ratio: 1440 / 800;
+    padding-top: 0;
+  }
+
+  .porto-landing .landing-closing-display {
+    position: absolute;
+    inset: 0;
+    text-align: left;
+    line-height: 1;
+  }
+
+  .porto-landing .landing-closing-line1 {
+    position: absolute;
+    top: 4%;
+    left: 16.11%;
+    font-size: 26.89cqw;
+    white-space: nowrap;
+  }
+
+  .porto-landing .landing-closing-line2 {
+    position: absolute;
+    top: 36%;
+    left: 3.72%;
+    margin-top: 0;
+    font-size: 28.81cqw;
+    white-space: nowrap;
+  }
+
+  .porto-landing .landing-closing-photo-wrap {
+    position: absolute;
+    top: 6.625%;
+    left: 51.25%;
+    width: 43.55%;
+    height: 98.45%;
+    aspect-ratio: auto;
+    margin: 0;
+    transform: none;
+  }
+
+  .porto-landing .landing-closing-photo-wrap:not(.landing-closing-photo-foreground) .landing-closing-photo {
+    filter: drop-shadow(10px 14px 17px rgb(11 23 42 / 22%));
+  }
+
+  /* Sobreposição seletiva com máscara alfa vertical suave (Figma 293:186) */
+  .porto-landing .landing-closing-photo-foreground {
+    display: block;
+    z-index: 3;
+    -webkit-mask-image: linear-gradient(
+      180deg,
+      #fff 0%,
+      #fff 47%,
+      rgb(255 255 255 / 90%) 57%,
+      rgb(255 255 255 / 0%) 74%
+    );
+    mask-image: linear-gradient(
+      180deg,
+      #fff 0%,
+      #fff 47%,
+      rgb(255 255 255 / 90%) 57%,
+      rgb(255 255 255 / 0%) 74%
+    );
+  }
+
+  .porto-landing .landing-closing-band-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: clamp(164px, 14vw, 200px);
+    padding: var(--space-4) var(--landing-margin);
+  }
+
+  .porto-landing .landing-closing-copy {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .porto-landing .landing-closing-rule {
+    display: block;
+    width: 56px;
+    height: 4px;
+    margin-bottom: var(--space-2);
+    background-color: var(--gold);
+  }
+
+  .porto-landing .landing-closing-description {
+    max-width: clamp(360px, 47.22vw, 680px);
+    font-size: clamp(17px, 1.8vw, 22px);
+    font-weight: 500;
+  }
+
+  .porto-landing .landing-closing-cta-wrap {
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  .porto-landing .landing-closing-cta {
+    width: clamp(296px, 31vw, 384px);
+    min-height: clamp(64px, 6.6vw, 80px);
+    padding-inline: var(--space-3);
+    gap: 14px;
+    color: var(--ink);
+    font-size: clamp(20px, 2.05vw, 25px);
+  }
+
+  .porto-landing .landing-closing-cta svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* ==========================================================================
+   Desktop amplo (>= 1200 px) — Referência oficial 1440 × 1000 px + --wide-extra
+   ========================================================================== */
+@media (min-width: 1200px) {
+  .porto-landing .landing-closing-canvas {
+    width: min(100%, 2048px);
+    margin-inline: auto;
+  }
+
+  .porto-landing .landing-closing-band-inner {
+    min-height: calc(200px + min(32px, var(--wide-extra) * 0.029));
+    padding: calc(clamp(40px, 3.333vw, 48px) + min(16px, var(--wide-extra) * 0.014))
+      var(--landing-margin);
+  }
+
+  .porto-landing .landing-closing-description {
+    max-width: calc(clamp(560px, 47.222vw, 680px) + min(200px, var(--wide-extra) * 0.178));
+    font-size: calc(clamp(19px, 1.528vw, 22px) + min(4px, var(--wide-extra) * 0.0036));
+  }
+
+  .porto-landing .landing-closing-cta {
+    width: calc(clamp(368px, 28.889vw, 416px) + min(96px, var(--wide-extra) * 0.086));
+    min-height: calc(clamp(76px, 6.111vw, 88px) + min(16px, var(--wide-extra) * 0.014));
+    padding-inline: calc(clamp(24px, 2.083vw, 30px) + min(10px, var(--wide-extra) * 0.009));
+    gap: 16px;
+    font-size: calc(clamp(24px, 1.9vw, 27.36px) + min(5px, var(--wide-extra) * 0.0045));
+  }
+
+  .porto-landing .landing-closing-cta svg {
+    width: calc(26px + min(5px, var(--wide-extra) * 0.0045));
+    height: calc(26px + min(5px, var(--wide-extra) * 0.0045));
+  }
+}
+
+/* ==========================================================================
+   Scroll Reveal — Seção 08 (Cinematic Closing)
+   Fotografia das atletas, fundos e filete permanecem estáticos.
+   ========================================================================== */
+.porto-landing .landing-closing-stage[data-reveal="hidden"] .landing-closing-line1,
+.porto-landing .landing-closing-stage[data-reveal="hidden"] .landing-closing-line2,
+.porto-landing .landing-closing-band[data-reveal="hidden"] .landing-closing-description,
+.porto-landing .landing-closing-band[data-reveal="hidden"] .landing-closing-cta-wrap {
+  opacity: 0;
+}
+
+.porto-landing .landing-closing-stage[data-reveal="visible"] .landing-closing-line1 {
+  --reveal-x: calc(-1 * var(--closing-reveal-title-x-mobile));
+  animation: landing-reveal-fade-x var(--closing-reveal-title-duration) var(--anim-ease-out)
+    var(--closing-reveal-title-1-delay) backwards;
+}
+
+.porto-landing .landing-closing-stage[data-reveal="visible"] .landing-closing-line2 {
+  --reveal-x: var(--closing-reveal-title-x-mobile);
+  animation: landing-reveal-fade-x var(--closing-reveal-title-duration) var(--anim-ease-out)
+    var(--closing-reveal-title-2-delay) backwards;
+}
+
+@media (min-width: 768px) {
+  .porto-landing .landing-closing-stage[data-reveal="visible"] .landing-closing-line1 {
+    --reveal-x: calc(-1 * var(--closing-reveal-title-x));
+  }
+
+  .porto-landing .landing-closing-stage[data-reveal="visible"] .landing-closing-line2 {
+    --reveal-x: var(--closing-reveal-title-x);
+  }
+}
+
+.porto-landing .landing-closing-band[data-reveal="visible"] .landing-closing-description {
+  --reveal-y: var(--closing-reveal-band-y);
+  animation: landing-reveal-fade-up var(--closing-reveal-band-duration) var(--anim-ease-out)
+    var(--closing-reveal-desc-delay) backwards;
+}
+
+.porto-landing .landing-closing-band[data-reveal="visible"] .landing-closing-cta-wrap {
+  --reveal-y: var(--closing-reveal-band-y);
+  animation: landing-reveal-fade-up var(--closing-reveal-band-duration) var(--anim-ease-out)
+    var(--closing-reveal-cta-delay) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .porto-landing .landing-closing-stage[data-reveal="hidden"] .landing-closing-line1,
+  .porto-landing .landing-closing-stage[data-reveal="hidden"] .landing-closing-line2,
+  .porto-landing .landing-closing-band[data-reveal="hidden"] .landing-closing-description,
+  .porto-landing .landing-closing-band[data-reveal="hidden"] .landing-closing-cta-wrap {
+    opacity: 1;
+  }
+
+  .porto-landing .landing-closing-stage[data-reveal="visible"] .landing-closing-line1,
+  .porto-landing .landing-closing-stage[data-reveal="visible"] .landing-closing-line2,
+  .porto-landing .landing-closing-band[data-reveal="visible"] .landing-closing-description,
+  .porto-landing .landing-closing-band[data-reveal="visible"] .landing-closing-cta-wrap {
+    animation: none;
+  }
+}

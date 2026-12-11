@@ -1,0 +1,381 @@
+/* ==========================================================================
+   Seção 05 — Orgulho em pertencer (v2.0)
+   Referências Figma: Desktop 1440 × 1178 (283:23) e Mobile 390 × 536 (403:141)
+   Ordem visual das camadas no desktop (de trás para frente):
+   1. Fundo da seção (degradê #0B172A -> #192F50)
+   2. Cenário fotográfico (412:973)
+   3. Degradê de integração (384:114)
+   4. Tipografia monumental PERTENCER (384:116)
+   5. Recorte transparente do grupo de atletas (386:3520)
+   ========================================================================== */
+
+.porto-landing .landing-team {
+  position: relative;
+  width: 100%;
+  background-color: var(--navy);
+  color: var(--ice);
+}
+
+/* Mobile (< 768 px) — composição em 5 camadas sincronizadas */
+.porto-landing .landing-team-stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: clamp(320px, 88vw, 520px);
+  background-color: var(--navy);
+  overflow: hidden;
+}
+
+.porto-landing .landing-team-header {
+  position: relative;
+  z-index: 2;
+  padding: var(--space-3) var(--landing-margin) var(--space-2);
+  text-align: center;
+  pointer-events: none;
+}
+
+.porto-landing .landing-team-kicker {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--light-gold);
+}
+
+.porto-landing .landing-team-title {
+  margin: var(--space-1) 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(64px, 20.513vw, 92px);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 0.94;
+  text-transform: uppercase;
+  color: var(--ice);
+}
+
+/* Camada 2 (cenário) e Camada 5 (recorte) compartilham o mesmo enquadramento no mobile */
+.porto-landing .landing-team-scene,
+.porto-landing .landing-team-cutout {
+  position: absolute;
+  inset: clamp(64px, 19vw, 96px) 0 0 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.porto-landing .landing-team-scene {
+  z-index: 0;
+}
+
+.porto-landing .landing-team-cutout {
+  display: block;
+  z-index: 3;
+}
+
+.porto-landing .landing-team-scene .landing-media,
+.porto-landing .landing-team-cutout .landing-media {
+  width: 100%;
+  height: 100%;
+}
+
+.porto-landing .landing-team-scene .landing-media img,
+.porto-landing .landing-team-cutout .landing-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+/* Camada 3: Degradê suave integrando o topo azul-marinho à fotografia do campo */
+.porto-landing .landing-team-gradient {
+  display: block;
+  position: absolute;
+  inset: calc(clamp(64px, 19vw, 96px) - 2px) 0 0 0;
+  z-index: 1;
+  background-image: linear-gradient(
+    180deg,
+    #0b172a 0%,
+    rgb(11 23 42 / 72%) 18%,
+    rgb(11 23 42 / 18%) 34%,
+    rgb(11 23 42 / 0%) 50%
+  );
+  pointer-events: none;
+}
+
+/* Faixa editorial inferior — Mobile empilhado */
+.porto-landing .landing-team-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+}
+
+.porto-landing .landing-team-band-gold {
+  display: flex;
+  align-items: center;
+  min-height: 80px;
+  padding: 14px var(--landing-margin);
+  background-color: var(--gold);
+  color: var(--navy);
+}
+
+.porto-landing .landing-team-band-statement {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 6.923vw, 29px);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.porto-landing .landing-team-band-statement--desktop {
+  display: none;
+}
+
+.porto-landing .landing-team-band-blue {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 88px;
+  padding: 14px var(--landing-margin);
+  background-color: var(--blue);
+  color: var(--ice);
+}
+
+.porto-landing .landing-team-band-heading {
+  display: none;
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--ice);
+}
+
+.porto-landing .landing-team-band-description {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(14.5px, 3.846vw, 16px);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ice);
+}
+
+.porto-landing .landing-team-band-description--desktop {
+  display: none;
+}
+
+/* Tablet & Desktop (>= 768 px) — Composição monumental em 5 camadas sincronizadas */
+@media (min-width: 768px) {
+  .porto-landing .landing-team {
+    background-image: var(--gradient-community-bg);
+  }
+
+  .porto-landing .landing-team-stage {
+    container-type: inline-size;
+    display: block;
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 1440 / 978;
+    background-color: transparent;
+    background-image: var(--gradient-community-bg);
+  }
+
+  /* Camada 2 (cenário) e Camada 5 (recorte) compartilham exatamente o mesmo inset e object-fit */
+  .porto-landing .landing-team-scene,
+  .porto-landing .landing-team-cutout {
+    position: absolute;
+    inset: 17.48% 0 0 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+
+  .porto-landing .landing-team-scene {
+    z-index: 0;
+  }
+
+  .porto-landing .landing-team-gradient {
+    display: block;
+    position: absolute;
+    inset: 17.38% 0 0 0;
+    z-index: 1;
+    background-image: linear-gradient(
+      180deg,
+      rgb(11 23 42 / 98%) 0%,
+      rgb(11 23 42 / 32%) 13%,
+      rgb(11 23 42 / 0%) 24%,
+      rgb(11 23 42 / 0%) 100%
+    );
+    pointer-events: none;
+  }
+
+  .porto-landing .landing-team-header {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 2;
+    padding: 4.9% var(--space-4) 0;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .porto-landing .landing-team-kicker {
+    font-size: clamp(14px, 1.667cqw, 28px);
+    letter-spacing: 0.29em;
+  }
+
+  .porto-landing .landing-team-title {
+    margin-top: 0.45cqw;
+    font-size: 20.98cqw;
+    line-height: 0.96;
+    white-space: nowrap;
+  }
+
+  .porto-landing .landing-team-cutout {
+    display: block;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .porto-landing .landing-team-cutout .landing-media {
+    width: 100%;
+    height: 100%;
+  }
+
+  .porto-landing .landing-team-cutout .landing-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+
+  /* Faixa editorial inferior — divisão reta 40% / 60% */
+  .porto-landing .landing-team-band {
+    grid-template-columns: minmax(0, 40%) minmax(0, 60%);
+  }
+
+  .porto-landing .landing-team-band-gold {
+    min-height: clamp(148px, 13.89vw, 200px);
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .porto-landing .landing-team-band-statement--mobile {
+    display: none;
+  }
+
+  .porto-landing .landing-team-band-statement--desktop {
+    display: flex;
+    flex-direction: column;
+    font-size: clamp(26px, 3.05vw, 44px);
+    line-height: 1.04;
+  }
+
+  .porto-landing .landing-team-band-blue {
+    min-height: clamp(148px, 13.89vw, 200px);
+    padding: var(--space-3) var(--space-4);
+    gap: var(--space-1);
+  }
+
+  .porto-landing .landing-team-band-heading {
+    display: block;
+    font-size: clamp(22px, 2.304vw, 34px);
+  }
+
+  .porto-landing .landing-team-band-description--mobile {
+    display: none;
+  }
+
+  .porto-landing .landing-team-band-description--desktop {
+    display: block;
+    max-width: 62ch;
+    font-size: clamp(15px, 1.35vw, 20px);
+    line-height: 1.35;
+  }
+}
+
+/* Desktop amplo (>= 1200 px) — ref. 1440 × 1178 + crescimento coordenado > 1440 px */
+@media (min-width: 1200px) {
+  .porto-landing .landing-team-band-gold,
+  .porto-landing .landing-team-band-blue {
+    min-height: calc(200px + min(48px, var(--wide-extra) * 0.043));
+    padding: var(--space-3) calc(var(--space-4) + min(32px, var(--wide-extra) * 0.029));
+  }
+
+  .porto-landing .landing-team-band-statement--desktop {
+    font-size: calc(clamp(38px, 3.049vw, 44px) + min(12px, var(--wide-extra) * 0.011));
+  }
+
+  .porto-landing .landing-team-band-heading {
+    font-size: calc(clamp(28px, 2.304vw, 33.2px) + min(10px, var(--wide-extra) * 0.009));
+  }
+
+  .porto-landing .landing-team-band-description--desktop {
+    font-size: calc(clamp(17px, 1.35vw, 19.5px) + min(5px, var(--wide-extra) * 0.0045));
+  }
+}
+
+/* ==========================================================================
+   Scroll Reveal — Seção 05 (Cinematic Typography)
+   Fotografia, cenário, degradês e fundos permanecem estáticos.
+   ========================================================================== */
+.porto-landing .landing-team-stage[data-reveal="hidden"] .landing-team-kicker,
+.porto-landing .landing-team-stage[data-reveal="hidden"] .landing-team-title,
+.porto-landing .landing-team-band[data-reveal="hidden"] .landing-team-band-statement,
+.porto-landing .landing-team-band[data-reveal="hidden"] .landing-team-band-heading,
+.porto-landing .landing-team-band[data-reveal="hidden"] .landing-team-band-description {
+  opacity: 0;
+}
+
+.porto-landing .landing-team-stage[data-reveal="visible"] .landing-team-kicker {
+  --reveal-y: var(--pride-reveal-kicker-y);
+  animation: landing-reveal-fade-up var(--pride-reveal-kicker-duration) var(--anim-ease-out)
+    var(--pride-reveal-kicker-delay) backwards;
+}
+
+.porto-landing .landing-team-stage[data-reveal="visible"] .landing-team-title {
+  --reveal-y: var(--pride-reveal-title-y);
+  --reveal-scale: var(--pride-reveal-title-scale);
+  animation: landing-reveal-fade-up-scale var(--pride-reveal-title-duration) var(--anim-ease-out)
+    var(--pride-reveal-title-delay) backwards;
+}
+
+.porto-landing .landing-team-band[data-reveal="visible"] .landing-team-band-statement {
+  --reveal-y: var(--pride-reveal-band-y);
+  animation: landing-reveal-fade-up var(--pride-reveal-band-duration) var(--anim-ease-out)
+    var(--pride-reveal-band-left-delay) backwards;
+}
+
+.porto-landing .landing-team-band[data-reveal="visible"] .landing-team-band-heading,
+.porto-landing .landing-team-band[data-reveal="visible"] .landing-team-band-description {
+  --reveal-y: var(--pride-reveal-band-y);
+  animation: landing-reveal-fade-up var(--pride-reveal-band-duration) var(--anim-ease-out)
+    var(--pride-reveal-band-right-delay) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .porto-landing .landing-team-stage[data-reveal="hidden"] .landing-team-kicker,
+  .porto-landing .landing-team-stage[data-reveal="hidden"] .landing-team-title,
+  .porto-landing .landing-team-band[data-reveal="hidden"] .landing-team-band-statement,
+  .porto-landing .landing-team-band[data-reveal="hidden"] .landing-team-band-heading,
+  .porto-landing .landing-team-band[data-reveal="hidden"] .landing-team-band-description {
+    opacity: 1;
+  }
+
+  .porto-landing .landing-team-stage[data-reveal="visible"] .landing-team-kicker,
+  .porto-landing .landing-team-stage[data-reveal="visible"] .landing-team-title,
+  .porto-landing .landing-team-band[data-reveal="visible"] .landing-team-band-statement,
+  .porto-landing .landing-team-band[data-reveal="visible"] .landing-team-band-heading,
+  .porto-landing .landing-team-band[data-reveal="visible"] .landing-team-band-description {
+    animation: none;
+  }
+}

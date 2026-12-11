@@ -1,0 +1,225 @@
+/* ==========================================================================
+   Template Reutilizável — Páginas Legais (Porto FC v2.0)
+   Referências Figma: Desktop 1440 (445:55) e Mobile 390 (445:130)
+   ========================================================================== */
+
+.porto-landing.landing-legal-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--ice);
+  color: var(--navy);
+}
+
+/* Header institucional simplificado */
+.porto-landing .landing-legal-header {
+  width: 100%;
+  background-color: var(--navy);
+  color: var(--ice);
+}
+
+.porto-landing .landing-legal-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  height: 84px;
+  padding-inline: var(--landing-margin);
+}
+
+.porto-landing .landing-legal-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ice);
+  text-decoration: none;
+}
+
+.porto-landing .landing-legal-crest {
+  display: block;
+  flex-shrink: 0;
+  width: 34px;
+  height: auto;
+  aspect-ratio: 325 / 412;
+  object-fit: contain;
+}
+
+.porto-landing .landing-legal-wordmark {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ice);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.porto-landing .landing-legal-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ice);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 250ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .porto-landing .landing-legal-back:hover {
+    color: var(--light-gold);
+  }
+}
+
+.porto-landing .landing-legal-back:focus-visible {
+  color: var(--light-gold);
+  outline: 2px solid var(--light-gold);
+  outline-offset: 4px;
+}
+
+/* Área de leitura institucional (max-width 900 px) */
+.porto-landing .landing-legal-main {
+  flex: 1 1 auto;
+  width: 100%;
+  padding: 36px var(--landing-margin) 64px;
+}
+
+.porto-landing .landing-legal-article {
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.porto-landing .landing-legal-eyebrow {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  color: #886522;
+  text-transform: uppercase;
+}
+
+.porto-landing .landing-legal-title {
+  margin: 12px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 10.77vw, 48px);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 0.98;
+  color: var(--navy);
+  text-transform: uppercase;
+}
+
+.porto-landing .landing-legal-status {
+  margin: 18px 0 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  color: #536070;
+  text-transform: uppercase;
+}
+
+.porto-landing .landing-legal-divider {
+  width: 100%;
+  height: 2px;
+  margin-top: 24px;
+  background-color: var(--gold);
+}
+
+.porto-landing .landing-legal-intro {
+  margin: 28px 0 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #34404b;
+}
+
+.porto-landing .landing-legal-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-top: 36px;
+}
+
+.porto-landing .landing-legal-section-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--navy);
+}
+
+.porto-landing .landing-legal-section-body {
+  margin: 8px 0 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #34404b;
+}
+
+/* Tablet & Desktop (>= 768 px) */
+@media (min-width: 768px) {
+  .porto-landing .landing-legal-header-inner {
+    height: 104px;
+  }
+
+  .porto-landing .landing-legal-brand {
+    gap: 12px;
+  }
+
+  .porto-landing .landing-legal-crest {
+    width: 42px;
+  }
+
+  .porto-landing .landing-legal-wordmark {
+    font-size: 38px;
+  }
+
+  .porto-landing .landing-legal-back {
+    font-size: 15px;
+  }
+
+  .porto-landing .landing-legal-main {
+    padding: 64px var(--landing-margin) 88px;
+  }
+
+  .porto-landing .landing-legal-title {
+    margin-top: 14px;
+    font-size: clamp(52px, 5.4vw, 68px);
+  }
+
+  .porto-landing .landing-legal-status {
+    margin-top: 20px;
+  }
+
+  .porto-landing .landing-legal-intro {
+    margin-top: 32px;
+    font-size: 17px;
+  }
+
+  .porto-landing .landing-legal-sections {
+    gap: 32px;
+    margin-top: 44px;
+  }
+
+  .porto-landing .landing-legal-section-heading {
+    font-size: 32px;
+  }
+
+  .porto-landing .landing-legal-section-body {
+    margin-top: 10px;
+    font-size: 17px;
+  }
+}

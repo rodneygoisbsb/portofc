@@ -1,0 +1,443 @@
+/* ==========================================================================
+   Seção 04 — Categorias (v2.0)
+   Referências Figma: Desktop 1440 × 840 (281:23) e Mobile 390 × 904 (403:118)
+   - Cantos quadrados, sem sombras extras, sem hover/animações nesta etapa.
+   - Fotografia e silhueta dourada compartilham o mesmo sistema de coordenadas
+     em % sobre a área fotográfica (aspect-ratio: 612 / 432), preservando o
+     deslocamento exato do Figma em todas as larguras.
+   ========================================================================== */
+
+.porto-landing .landing-categories {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  background-color: var(--ice);
+  color: var(--navy);
+}
+
+.porto-landing .landing-categories-inner {
+  width: 100%;
+  padding: var(--space-4) var(--landing-margin) var(--space-6);
+}
+
+/* Cabeçalho da seção — Mobile 390 (403:118) */
+.porto-landing .landing-categories-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.porto-landing .landing-categories-kicker-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.porto-landing .landing-categories-kicker {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.porto-landing .landing-categories-rule {
+  display: none;
+}
+
+.porto-landing .landing-categories-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 12.307vw, 52px);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+/* Grade de cards — Mobile empilhado (gap 16 px) */
+.porto-landing .landing-categories-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.porto-landing .landing-category-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  overflow: hidden;
+}
+
+.porto-landing .landing-category-card[data-tone="blue"] .landing-category-body {
+  background-color: var(--blue);
+  color: var(--white);
+}
+
+.porto-landing .landing-category-card[data-tone="navy"] .landing-category-body {
+  background-color: var(--navy);
+  color: var(--ice);
+}
+
+/* Área fotográfica superior — proporção oficial 612 / 432 (≈ 342 / 241 no mobile) */
+.porto-landing .landing-category-stage {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 612 / 432;
+  overflow: hidden;
+  background-color: var(--ice);
+  background-image: var(--gradient-card-photo);
+}
+
+.porto-landing .landing-category-shadow,
+.porto-landing .landing-category-photo,
+.porto-landing .landing-category-watermark {
+  position: absolute;
+  pointer-events: none;
+}
+
+.porto-landing .landing-category-photo .landing-media {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.porto-landing .landing-category-photo .landing-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+/* Sistema sincronizado — Card SUB-15/17 (Figma 377:74 / 403:121) */
+.porto-landing .landing-category-card[data-category="sub-15-17"] .landing-category-shadow {
+  top: 0;
+  left: 16.67%;
+  z-index: 1;
+  width: 62.02%;
+  height: 108.39%;
+}
+
+/* Marca d'água vetorial PORTO com proporção vertical ajustada (Figma 442:61 / 442:60) */
+.porto-landing .landing-category-card[data-category="sub-15-17"] .landing-category-watermark--svg {
+  top: 14.35%;
+  left: 4.58%;
+  z-index: 0;
+  width: 81.54%;
+  height: 50%;
+  background-color: var(--navy);
+  opacity: 0.05;
+  -webkit-mask-image: var(--watermark-mask);
+  mask-image: var(--watermark-mask);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  user-select: none;
+}
+
+.porto-landing .landing-category-card[data-category="sub-15-17"] .landing-category-photo {
+  top: -18.17%;
+  left: 13.95%;
+  z-index: 2;
+  width: 60.56%;
+  height: 118.17%;
+}
+
+/* Sistema sincronizado — Card ADULTO: goleira com troféu + marca d'água FC (Figma 377:79 / 403:131) */
+.porto-landing .landing-category-card[data-category="adulto"] .landing-category-watermark {
+  top: 4.1%;
+  left: 45.92%;
+  z-index: 0;
+  font-family: var(--font-display);
+  font-size: 50.38cqw;
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--navy);
+  opacity: 0.05;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.porto-landing .landing-category-card[data-category="adulto"] .landing-category-shadow {
+  top: 2.31%;
+  left: -5.1%;
+  z-index: 1;
+  width: 89.87%;
+  height: 169.58%;
+}
+
+.porto-landing .landing-category-card[data-category="adulto"] .landing-category-photo {
+  top: -2.78%;
+  left: 1.11%;
+  z-index: 2;
+  width: 89.87%;
+  height: 169.58%;
+}
+
+/* Área textual inferior — Mobile 390 (padding 16 px, crescimento natural) */
+.porto-landing .landing-category-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding: 12px var(--space-2) var(--space-2);
+}
+
+.porto-landing .landing-category-eyebrow {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--light-gold);
+}
+
+.porto-landing .landing-category-name {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 8.718vw, 36px);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.porto-landing .landing-category-description {
+  margin: var(--space-1) 0 0;
+  font-family: var(--font-sans);
+  font-size: clamp(14.5px, 3.846vw, 15.5px);
+  font-weight: 400;
+  line-height: 1.38;
+}
+
+/* Intermediário / Tablet (>= 768 px): 2 cards lado a lado */
+@media (min-width: 768px) {
+  .porto-landing .landing-categories-inner {
+    padding: var(--space-6) var(--landing-margin) var(--space-8);
+  }
+
+  .porto-landing .landing-categories-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: start;
+    gap: var(--space-2);
+  }
+
+  .porto-landing .landing-categories-kicker-wrap {
+    padding-top: var(--space-2);
+  }
+
+  .porto-landing .landing-categories-kicker {
+    font-size: clamp(14px, 1.35vw, 16px);
+    letter-spacing: 3.5px;
+  }
+
+  .porto-landing .landing-categories-rule {
+    display: block;
+    width: 54px;
+    height: 3px;
+    margin-top: 10px;
+    background-color: var(--gold);
+  }
+
+  .porto-landing .landing-categories-title {
+    justify-self: center;
+    text-align: center;
+    font-size: clamp(48px, 5.4vw, 62px);
+  }
+
+  .porto-landing .landing-categories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+
+  .porto-landing .landing-category-body {
+    min-height: 156px;
+    padding: var(--space-3);
+  }
+
+  .porto-landing .landing-category-eyebrow {
+    font-size: clamp(13px, 1.2vw, 15px);
+  }
+
+  .porto-landing .landing-category-name {
+    margin-top: 6px;
+    font-size: clamp(34px, 3.3vw, 40px);
+  }
+
+  .porto-landing .landing-category-description {
+    margin-top: 10px;
+    font-size: clamp(15px, 1.4vw, 17px);
+  }
+}
+
+/* Desktop amplo (>= 1200 px) — referência oficial Figma 1440 × 840 (281:23) */
+@media (min-width: 1200px) {
+  .porto-landing .landing-categories {
+    min-height: calc(840px + min(120px, var(--wide-extra) * 0.107));
+  }
+
+  .porto-landing .landing-categories-inner {
+    padding: calc(var(--space-6) + min(16px, var(--wide-extra) * 0.014))
+      var(--landing-margin)
+      calc(var(--space-10) + min(24px, var(--wide-extra) * 0.022));
+  }
+
+  .porto-landing .landing-categories-kicker {
+    font-size: calc(clamp(16px, 1.18vw, 17px) + min(3px, var(--wide-extra) * 0.0027));
+    letter-spacing: 4px;
+  }
+
+  .porto-landing .landing-categories-title {
+    font-size: calc(clamp(60px, 4.861vw, 70px) + min(20px, var(--wide-extra) * 0.018));
+  }
+
+  .porto-landing .landing-categories-grid {
+    gap: calc(var(--space-3) + min(8px, var(--wide-extra) * 0.007));
+    margin-top: calc(var(--space-4) + min(8px, var(--wide-extra) * 0.007));
+  }
+
+  .porto-landing .landing-category-body {
+    min-height: calc(178px + min(32px, var(--wide-extra) * 0.029));
+    padding: calc(var(--space-3) + min(8px, var(--wide-extra) * 0.007));
+  }
+
+  .porto-landing .landing-category-eyebrow {
+    font-size: calc(clamp(15px, 1.111vw, 16px) + min(3px, var(--wide-extra) * 0.0027));
+  }
+
+  .porto-landing .landing-category-name {
+    margin-top: 8px;
+    font-size: calc(clamp(38px, 3.056vw, 44px) + min(10px, var(--wide-extra) * 0.009));
+  }
+
+  .porto-landing .landing-category-description {
+    margin-top: 12px;
+    font-size: calc(clamp(17px, 1.319vw, 19px) + min(4px, var(--wide-extra) * 0.0036));
+  }
+}
+
+/* ==========================================================================
+   Scroll Reveal — Seção 04 (Dual Reveal)
+   ========================================================================== */
+.porto-landing .landing-categories-header[data-reveal="hidden"],
+.porto-landing .landing-category-card[data-reveal="hidden"] {
+  opacity: 0;
+}
+
+.porto-landing .landing-categories-header[data-reveal="visible"] {
+  --reveal-y: var(--categories-reveal-title-y);
+  animation: landing-reveal-fade-up var(--categories-reveal-title-duration) var(--anim-ease-out)
+    var(--categories-reveal-title-delay) backwards;
+}
+
+/* Mobile: entrada vertical individual (Fade Up 24 px) */
+.porto-landing .landing-category-card[data-reveal="visible"] {
+  --reveal-y: var(--categories-reveal-card-y-mobile);
+  animation: landing-reveal-fade-up var(--categories-reveal-card-duration) var(--anim-ease-out)
+    0ms backwards;
+}
+
+/* Desktop/Tablet: Dual Reveal lateral (Sub-15/17 pela esquerda, Adulto pela direita) */
+@media (min-width: 768px) {
+  .porto-landing .landing-category-card[data-category="sub-15-17"][data-reveal="visible"] {
+    --reveal-x: calc(-1 * var(--categories-reveal-card-x));
+    animation: landing-reveal-fade-x var(--categories-reveal-card-duration) var(--anim-ease-out)
+      var(--categories-reveal-card-delay-1) backwards;
+  }
+
+  .porto-landing .landing-category-card[data-category="adulto"][data-reveal="visible"] {
+    --reveal-x: var(--categories-reveal-card-x);
+    animation: landing-reveal-fade-x var(--categories-reveal-card-duration) var(--anim-ease-out)
+      var(--categories-reveal-card-delay-2) backwards;
+  }
+}
+
+/* ==========================================================================
+   Microinteração Hover — Profundidade espelhada (somente dispositivos hover/fine)
+   Separada da animação de entrada (atua apenas em camadas internas)
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  .porto-landing .landing-category-photo .landing-media {
+    transform-origin: bottom center;
+    transition: transform var(--categories-hover-duration) var(--categories-hover-ease);
+  }
+
+  .porto-landing .landing-category-card[data-category="adulto"] .landing-category-photo .landing-media {
+    transform-origin: center 35%;
+  }
+
+  .porto-landing .landing-category-watermark {
+    transition:
+      transform var(--categories-hover-duration) var(--categories-hover-ease),
+      color var(--categories-hover-duration) var(--categories-hover-ease),
+      background-color var(--categories-hover-duration) var(--categories-hover-ease),
+      opacity var(--categories-hover-duration) var(--categories-hover-ease);
+  }
+
+  /* Card Sub-15/17: foto vai para a direita, PORTO vai para a esquerda em dourado translúcido */
+  .porto-landing .landing-category-card[data-category="sub-15-17"]:hover .landing-category-photo .landing-media {
+    transform: translateX(var(--categories-hover-photo-x)) scale(var(--categories-hover-photo-scale));
+  }
+
+  .porto-landing .landing-category-card[data-category="sub-15-17"]:hover .landing-category-watermark--svg {
+    transform: translateX(calc(-1 * var(--categories-hover-accent-x)))
+      scale(var(--categories-hover-accent-scale));
+    background-color: var(--categories-hover-watermark-color);
+    opacity: 1;
+  }
+
+  /* Card Adulto: foto vai para a esquerda, FC vai para a direita em dourado translúcido */
+  .porto-landing .landing-category-card[data-category="adulto"]:hover .landing-category-photo .landing-media {
+    transform: translateX(calc(-1 * var(--categories-hover-photo-x)))
+      scale(var(--categories-hover-photo-scale));
+  }
+
+  .porto-landing .landing-category-card[data-category="adulto"]:hover .landing-category-watermark {
+    transform: translateX(var(--categories-hover-accent-x))
+      scale(var(--categories-hover-accent-scale));
+    color: var(--categories-hover-watermark-color);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .porto-landing .landing-categories-header[data-reveal="hidden"],
+  .porto-landing .landing-category-card[data-reveal="hidden"] {
+    opacity: 1;
+  }
+
+  .porto-landing .landing-categories-header[data-reveal="visible"],
+  .porto-landing .landing-category-card[data-reveal="visible"] {
+    animation: none;
+  }
+
+  .porto-landing .landing-category-card:hover .landing-category-photo .landing-media {
+    transform: none;
+  }
+
+  .porto-landing .landing-category-card:hover .landing-category-watermark {
+    transform: none;
+    color: var(--navy);
+    opacity: 0.05;
+  }
+
+  .porto-landing .landing-category-card:hover .landing-category-watermark--svg {
+    background-color: var(--navy);
+  }
+}

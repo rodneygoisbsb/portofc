@@ -1,0 +1,491 @@
+/* ==========================================================================
+   Seção 07 — Como funciona (Padrão v2.0)
+   Referências Figma:
+   - Desktop 1440 × 720 (287:23): divisão reta 40% dourado / 60% azul-marinho
+   - Mobile 390 × 680 (403:164): blocos empilhados (dourado acima, marinho abaixo)
+   ========================================================================== */
+
+.porto-landing .landing-steps {
+  position: relative;
+  width: 100%;
+  background-color: var(--navy);
+  color: var(--ice);
+}
+
+.porto-landing .landing-steps-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+}
+
+/* ---------- Bloco esquerdo / topo: Dourado (#D5A13C) ---------- */
+.porto-landing .landing-steps-highlight {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--gold);
+  color: var(--navy);
+  padding: var(--space-3) var(--landing-margin) var(--space-4);
+}
+
+.porto-landing .landing-steps-eyebrow-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.porto-landing .landing-steps-eyebrow {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 2px;
+  color: var(--navy);
+  text-transform: uppercase;
+}
+
+.porto-landing .landing-steps-eyebrow-rule {
+  display: none;
+}
+
+.porto-landing .landing-steps-free-group {
+  margin-top: var(--space-1);
+}
+
+.porto-landing .landing-steps-percent {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(88px, 31.8vw, 132px);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 0.96;
+  color: var(--navy);
+  text-transform: uppercase;
+}
+
+.porto-landing .landing-steps-free {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(42px, 13.333vw, 56px);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--navy);
+  text-transform: uppercase;
+}
+
+.porto-landing .landing-steps-note {
+  margin: var(--space-2) 0 0;
+  max-width: 342px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.38;
+  color: var(--navy);
+}
+
+/* ---------- Bloco direito / base: Azul-marinho (#0B172A) ---------- */
+.porto-landing .landing-steps-path {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--navy);
+  color: var(--ice);
+  padding: var(--space-4) var(--landing-margin) var(--space-5);
+}
+
+.porto-landing .landing-steps-kicker {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 2px;
+  color: var(--light-gold);
+  text-transform: uppercase;
+}
+
+.porto-landing .landing-steps-list {
+  display: flex;
+  flex-direction: column;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.porto-landing .landing-step-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  column-gap: var(--space-1);
+  align-items: start;
+}
+
+.porto-landing .landing-step-item + .landing-step-item {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid #35445b;
+}
+
+.porto-landing .landing-step-dot {
+  display: none;
+}
+
+.porto-landing .landing-step-number {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 12.3vw, 52px);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--gold);
+}
+
+.porto-landing .landing-step-body {
+  min-width: 0;
+}
+
+.porto-landing .landing-step-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 7.692vw, 32px);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--ice);
+  text-transform: uppercase;
+}
+
+.porto-landing .landing-step-desc {
+  margin: var(--space-1) 0 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ice);
+}
+
+/* ==========================================================================
+   Intermediário / Tablet (768–1199 px)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .porto-landing .landing-steps {
+    --steps-pad-y: clamp(48px, 5.5vw, 72px);
+    --steps-path-pad-left: clamp(56px, 6.8vw, 88px);
+    --steps-rail-offset: clamp(22px, 2.5vw, 32px);
+    --steps-dot-size: 11px;
+    --steps-dot-y: clamp(24px, 2.6vw, 34px);
+    --steps-divider-top: clamp(28px, 3.2vw, 40px);
+    --steps-divider-bottom: clamp(24px, 2.8vw, 36px);
+    --steps-rail-tail: clamp(44px, 4.8vw, 60px);
+  }
+
+  .porto-landing .landing-steps-split {
+    grid-template-columns: minmax(0, 40%) minmax(0, 60%);
+    min-height: clamp(540px, 50vw, 680px);
+  }
+
+  .porto-landing .landing-steps-highlight {
+    padding: var(--steps-pad-y) clamp(24px, 3.2vw, 48px) var(--steps-pad-y) var(--landing-margin);
+  }
+
+  .porto-landing .landing-steps-eyebrow {
+    font-size: clamp(15px, 1.5vw, 18px);
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+
+  .porto-landing .landing-steps-eyebrow-rule {
+    display: block;
+    width: clamp(56px, 5.8vw, 76px);
+    height: 4px;
+    margin-top: var(--space-1);
+    background-color: var(--blue);
+  }
+
+  .porto-landing .landing-steps-free-group {
+    margin-top: clamp(40px, 4.4vw, 56px);
+  }
+
+  .porto-landing .landing-steps-percent {
+    margin-left: -6px;
+    font-size: clamp(96px, 12.2vw, 152px);
+    line-height: 1;
+  }
+
+  .porto-landing .landing-steps-free {
+    margin-top: var(--space-1);
+    font-size: clamp(40px, 5vw, 62px);
+  }
+
+  .porto-landing .landing-steps-note {
+    margin-top: clamp(40px, 4.8vw, 64px);
+    max-width: clamp(240px, 28vw, 360px);
+    font-size: clamp(16px, 1.65vw, 20px);
+    font-weight: 500;
+    line-height: 1.42;
+  }
+
+  .porto-landing .landing-steps-path {
+    padding: var(--steps-pad-y) var(--landing-margin) var(--steps-pad-y) var(--steps-path-pad-left);
+  }
+
+  .porto-landing .landing-steps-kicker {
+    font-size: clamp(13px, 1.2vw, 15px);
+    font-weight: 700;
+    line-height: 1.42;
+    letter-spacing: 0.24em;
+  }
+
+  .porto-landing .landing-steps-list {
+    margin-top: clamp(36px, 4vw, 52px);
+  }
+
+  .porto-landing .landing-step-item {
+    grid-template-columns: clamp(64px, 6.8vw, 88px) minmax(0, 1fr);
+    column-gap: clamp(16px, 1.8vw, 24px);
+  }
+
+  .porto-landing .landing-step-item + .landing-step-item {
+    margin-top: var(--steps-divider-top);
+    padding-top: var(--steps-divider-bottom);
+  }
+
+  .porto-landing .landing-step-dot {
+    position: absolute;
+    z-index: 1;
+    display: block;
+    top: var(--steps-dot-y);
+    left: calc(-1 * var(--steps-rail-offset) - var(--steps-dot-size) / 2);
+    width: var(--steps-dot-size);
+    height: var(--steps-dot-size);
+    border-radius: 50%;
+    background-color: var(--gold);
+  }
+
+  .porto-landing .landing-step-item + .landing-step-item .landing-step-dot {
+    top: calc(var(--steps-divider-bottom) + var(--steps-dot-y));
+  }
+
+  /* Linha vertical tracejada conectando etapa 01 até etapa 02 */
+  .porto-landing .landing-step-item:first-child::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--steps-dot-y) + var(--steps-dot-size) / 2);
+    bottom: calc(
+      -1 * (var(--steps-divider-top) + var(--steps-divider-bottom) + var(--steps-dot-y) + var(--steps-dot-size) / 2)
+    );
+    left: calc(-1 * var(--steps-rail-offset) - 1px);
+    border-left: 2px dashed rgb(213 161 60 / 85%);
+    pointer-events: none;
+  }
+
+  /* Cauda tracejada abaixo do ponto da etapa 02 */
+  .porto-landing .landing-step-item:last-child::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--steps-divider-bottom) + var(--steps-dot-y) + var(--steps-dot-size) / 2);
+    left: calc(-1 * var(--steps-rail-offset) - 1px);
+    height: var(--steps-rail-tail);
+    border-left: 2px dashed rgb(213 161 60 / 85%);
+    pointer-events: none;
+  }
+
+  .porto-landing .landing-step-number {
+    font-size: clamp(60px, 6.4vw, 78px);
+    line-height: 1;
+  }
+
+  .porto-landing .landing-step-title {
+    margin-top: clamp(8px, 1vw, 14px);
+    font-size: clamp(32px, 3.5vw, 44px);
+  }
+
+  .porto-landing .landing-step-desc {
+    margin-top: clamp(14px, 1.6vw, 20px);
+    font-size: clamp(16px, 1.6vw, 20px);
+    font-weight: 500;
+    line-height: 1.42;
+  }
+}
+
+/* ==========================================================================
+   Desktop amplo (>= 1200 px) — Referência oficial 1440 × 720 px + --wide-extra
+   ========================================================================== */
+@media (min-width: 1200px) {
+  .porto-landing .landing-steps {
+    --steps-pad-y: calc(clamp(64px, 5.556vw, 80px) + min(32px, var(--wide-extra) * 0.029));
+    --steps-path-pad-left: calc(clamp(72px, 6.667vw, 96px) + min(56px, var(--wide-extra) * 0.05));
+    --steps-rail-offset: calc(clamp(28px, 2.361vw, 34px) + min(12px, var(--wide-extra) * 0.011));
+    --steps-dot-size: 12px;
+    --steps-dot-y: calc(clamp(30px, 2.5vw, 36px) + min(8px, var(--wide-extra) * 0.007));
+    --steps-divider-top: calc(clamp(40px, 3.333vw, 48px) + min(16px, var(--wide-extra) * 0.014));
+    --steps-divider-bottom: calc(clamp(32px, 2.778vw, 40px) + min(16px, var(--wide-extra) * 0.014));
+    --steps-rail-tail: calc(clamp(56px, 4.722vw, 68px) + min(24px, var(--wide-extra) * 0.021));
+  }
+
+  .porto-landing .landing-steps-split {
+    min-height: calc(clamp(640px, 50vw, 720px) + min(128px, var(--wide-extra) * 0.114));
+  }
+
+  .porto-landing .landing-steps-highlight {
+    padding: var(--steps-pad-y) clamp(40px, 4.444vw, 64px) var(--steps-pad-y) var(--landing-margin);
+  }
+
+  .porto-landing .landing-steps-eyebrow {
+    font-size: calc(clamp(17px, 1.389vw, 20px) + min(4px, var(--wide-extra) * 0.0036));
+  }
+
+  .porto-landing .landing-steps-eyebrow-rule {
+    width: calc(clamp(68px, 5.667vw, 81.6px) + min(16px, var(--wide-extra) * 0.014));
+    height: 5px;
+    margin-top: var(--space-1);
+  }
+
+  .porto-landing .landing-steps-free-group {
+    margin-top: calc(clamp(52px, 4.444vw, 64px) + min(20px, var(--wide-extra) * 0.018));
+  }
+
+  .porto-landing .landing-steps-percent {
+    margin-left: -8px;
+    font-size: calc(clamp(146px, 12.587vw, 181.25px) + min(48px, var(--wide-extra) * 0.043));
+  }
+
+  .porto-landing .landing-steps-free {
+    margin-top: var(--space-1);
+    font-size: calc(clamp(60px, 5.08vw, 73.16px) + min(20px, var(--wide-extra) * 0.018));
+  }
+
+  .porto-landing .landing-steps-note {
+    margin-top: calc(clamp(60px, 5.556vw, 80px) + min(24px, var(--wide-extra) * 0.021));
+    max-width: calc(clamp(340px, 28.333vw, 408px) + min(140px, var(--wide-extra) * 0.125));
+    font-size: calc(clamp(19px, 1.53vw, 22.04px) + min(5px, var(--wide-extra) * 0.0045));
+  }
+
+  .porto-landing .landing-steps-path {
+    padding: var(--steps-pad-y) var(--landing-margin) var(--steps-pad-y) var(--steps-path-pad-left);
+  }
+
+  .porto-landing .landing-steps-kicker {
+    font-size: calc(clamp(14px, 1.118vw, 16.1px) + min(3px, var(--wide-extra) * 0.0027));
+    letter-spacing: 0.28em;
+  }
+
+  .porto-landing .landing-steps-list {
+    margin-top: calc(clamp(46px, 4.028vw, 58px) + min(20px, var(--wide-extra) * 0.018));
+    max-width: calc(688px + min(240px, var(--wide-extra) * 0.214));
+  }
+
+  .porto-landing .landing-step-item {
+    grid-template-columns: calc(clamp(80px, 6.667vw, 96px) + min(24px, var(--wide-extra) * 0.021)) minmax(0, 1fr);
+    column-gap: calc(clamp(20px, 1.667vw, 24px) + min(12px, var(--wide-extra) * 0.011));
+  }
+
+  .porto-landing .landing-step-number {
+    font-size: calc(clamp(74px, 6.111vw, 88px) + min(22px, var(--wide-extra) * 0.02));
+  }
+
+  .porto-landing .landing-step-title {
+    margin-top: calc(clamp(12px, 1.111vw, 16px) + min(4px, var(--wide-extra) * 0.0036));
+    font-size: calc(clamp(42px, 3.333vw, 48px) + min(12px, var(--wide-extra) * 0.011));
+  }
+
+  .porto-landing .landing-step-desc {
+    margin-top: var(--space-3);
+    max-width: calc(clamp(480px, 39.722vw, 572px) + min(190px, var(--wide-extra) * 0.17));
+    font-size: calc(clamp(19px, 1.528vw, 22px) + min(5px, var(--wide-extra) * 0.0045));
+  }
+}
+
+/* ==========================================================================
+   Scroll Reveal — Seção 07 (Step Reveal)
+   Fundos dourado e azul-marinho permanecem estáticos.
+   ========================================================================== */
+.porto-landing .landing-steps-highlight[data-reveal="hidden"] .landing-steps-eyebrow-group,
+.porto-landing .landing-steps-highlight[data-reveal="hidden"] .landing-steps-free-group,
+.porto-landing .landing-steps-highlight[data-reveal="hidden"] .landing-steps-note,
+.porto-landing .landing-steps-path[data-reveal="hidden"] .landing-steps-kicker,
+.porto-landing .landing-steps-path[data-reveal="hidden"] .landing-step-dot,
+.porto-landing .landing-steps-path[data-reveal="hidden"] .landing-step-number,
+.porto-landing .landing-steps-path[data-reveal="hidden"] .landing-step-body {
+  opacity: 0;
+}
+
+.porto-landing .landing-steps-path[data-reveal="hidden"] .landing-step-item:first-child::after,
+.porto-landing .landing-steps-path[data-reveal="hidden"] .landing-step-item:last-child::after {
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.porto-landing .landing-steps-highlight[data-reveal="visible"] .landing-steps-eyebrow-group {
+  --reveal-y: var(--steps-reveal-eyebrow-y);
+  animation: landing-reveal-fade-up var(--steps-reveal-eyebrow-duration) var(--anim-ease-out)
+    var(--steps-reveal-eyebrow-delay) backwards;
+}
+
+.porto-landing .landing-steps-highlight[data-reveal="visible"] .landing-steps-free-group {
+  --reveal-y: var(--steps-reveal-y);
+  animation: landing-reveal-fade-up var(--steps-reveal-free-duration) var(--anim-ease-out)
+    var(--steps-reveal-free-delay) backwards;
+}
+
+.porto-landing .landing-steps-highlight[data-reveal="visible"] .landing-steps-note {
+  --reveal-y: var(--steps-reveal-y);
+  animation: landing-reveal-fade-up var(--steps-reveal-note-duration) var(--anim-ease-out)
+    var(--steps-reveal-note-delay) backwards;
+}
+
+.porto-landing .landing-steps-path[data-reveal="visible"] .landing-steps-kicker {
+  --reveal-y: var(--steps-reveal-eyebrow-y);
+  animation: landing-reveal-fade-up var(--steps-reveal-kicker-duration) var(--anim-ease-out)
+    var(--steps-reveal-kicker-delay) backwards;
+}
+
+.porto-landing .landing-steps-path[data-reveal="visible"] .landing-step-item:first-child .landing-step-dot,
+.porto-landing .landing-steps-path[data-reveal="visible"] .landing-step-item:first-child .landing-step-number,
+.porto-landing .landing-steps-path[data-reveal="visible"] .landing-step-item:first-child .landing-step-body {
+  --reveal-y: var(--steps-reveal-y);
+  animation: landing-reveal-fade-up var(--steps-reveal-item-duration) var(--anim-ease-out)
+    var(--steps-reveal-item-1-delay) backwards;
+}
+
+.porto-landing .landing-steps-path[data-reveal="visible"] .landing-step-item:first-child::after,
+.porto-landing .landing-steps-path[data-reveal="visible"] .landing-step-item:last-child::after {
+  transform-origin: top;
+  animation: landing-reveal-scale-y var(--steps-reveal-rail-duration) var(--anim-ease-out)
+    var(--steps-reveal-rail-delay) backwards;
+}
+
+.porto-landing .landing-steps-path[data-reveal="visible"] .landing-step-item:last-child .landing-step-dot,
+.porto-landing .landing-steps-path[data-reveal="visible"] .landing-step-item:last-child .landing-step-number,
+.porto-landing .landing-steps-path[data-reveal="visible"] .landing-step-item:last-child .landing-step-body {
+  --reveal-y: var(--steps-reveal-y);
+  animation: landing-reveal-fade-up var(--steps-reveal-item-duration) var(--anim-ease-out)
+    var(--steps-reveal-item-2-delay) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .porto-landing .landing-steps-highlight[data-reveal="hidden"] .landing-steps-eyebrow-group,
+  .porto-landing .landing-steps-highlight[data-reveal="hidden"] .landing-steps-free-group,
+  .porto-landing .landing-steps-highlight[data-reveal="hidden"] .landing-steps-note,
+  .porto-landing .landing-steps-path[data-reveal="hidden"] .landing-steps-kicker,
+  .porto-landing .landing-steps-path[data-reveal="hidden"] .landing-step-dot,
+  .porto-landing .landing-steps-path[data-reveal="hidden"] .landing-step-number,
+  .porto-landing .landing-steps-path[data-reveal="hidden"] .landing-step-body,
+  .porto-landing .landing-steps-path[data-reveal="hidden"] .landing-step-item:first-child::after,
+  .porto-landing .landing-steps-path[data-reveal="hidden"] .landing-step-item:last-child::after {
+    opacity: 1;
+    transform: none;
+  }
+
+  .porto-landing .landing-steps-highlight[data-reveal="visible"] .landing-steps-eyebrow-group,
+  .porto-landing .landing-steps-highlight[data-reveal="visible"] .landing-steps-free-group,
+  .porto-landing .landing-steps-highlight[data-reveal="visible"] .landing-steps-note,
+  .porto-landing .landing-steps-path[data-reveal="visible"] .landing-steps-kicker,
+  .porto-landing .landing-steps-path[data-reveal="visible"] .landing-step-dot,
+  .porto-landing .landing-steps-path[data-reveal="visible"] .landing-step-number,
+  .porto-landing .landing-steps-path[data-reveal="visible"] .landing-step-body,
+  .porto-landing .landing-steps-path[data-reveal="visible"] .landing-step-item:first-child::after,
+  .porto-landing .landing-steps-path[data-reveal="visible"] .landing-step-item:last-child::after {
+    animation: none;
+  }
+}

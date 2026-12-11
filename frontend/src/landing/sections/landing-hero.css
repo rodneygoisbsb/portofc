@@ -1,0 +1,463 @@
+/* ==========================================================================
+   Seção 01 — Hero cinematográfico v2.0 (Sincronizado com Figma 430:988)
+   Referências Figma: Desktop 1440 × 900 (430:988) e Mobile 390 × 800 (403:45)
+   Ordem das camadas:
+   1. Cenário da quadra + desfoque (430:989)
+   2. Sombra superior (430:1067)
+   3. Degradê de contraste desktop (430:1024)
+   4. Jogadora recortada nítida (430:1065)
+   5. Degradê vertical mobile (403:47)
+   6. Conteúdo e Header
+   ========================================================================== */
+
+.porto-landing .landing-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 800px;
+  background-color: var(--navy);
+  color: var(--ice);
+  overflow: hidden;
+}
+
+/* ---------- 1–3. Camada do cenário (Mobile: topo 520 px em 390 px) ---------- */
+.porto-landing .landing-hero-backdrop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 0;
+  height: clamp(440px, 133.333vw, 560px);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.porto-landing .landing-hero-court {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  filter: blur(2px);
+  transform: scale(1.03);
+}
+
+.porto-landing .landing-hero-court-shade {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    180deg,
+    rgb(11 23 42 / 55%) 0%,
+    rgb(11 23 42 / 0%) 24%
+  );
+}
+
+.porto-landing .landing-hero-shadow-top {
+  display: none;
+}
+
+.porto-landing .landing-hero-scrim-desktop {
+  display: none;
+}
+
+/* ---------- 4. Jogadora recortada independente (Mobile: enquadramento adaptado) ---------- */
+.porto-landing .landing-hero-player-wrap {
+  position: absolute;
+  top: clamp(44px, 12.8vw, 60px);
+  right: 0;
+  z-index: 1;
+  width: clamp(248px, 76vw, 348px);
+  height: clamp(396px, 121.6vw, 510px);
+  pointer-events: none;
+}
+
+.porto-landing .landing-hero-player {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right bottom;
+}
+
+/* ---------- 5. Degradê vertical de leitura no mobile (403:47) ---------- */
+.porto-landing .landing-hero-scrim-mobile {
+  position: absolute;
+  top: clamp(140px, 41vw, 190px);
+  right: 0;
+  left: 0;
+  z-index: 2;
+  height: clamp(310px, 92.5vw, 390px);
+  background-image: var(--gradient-hero-readability-mobile);
+  pointer-events: none;
+}
+
+/* ---------- 6. Conteúdo dentro da grade segura ---------- */
+.porto-landing .landing-hero-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  padding: clamp(320px, 102vw, 398px) var(--landing-margin) var(--space-4);
+}
+
+.porto-landing .landing-hero-copy {
+  width: 100%;
+  max-width: 100%;
+}
+
+.porto-landing .landing-hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(48px, 15.897vw, 66px);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--ice);
+  --hero-enter-y: var(--hero-enter-title-y);
+  animation: landing-hero-fade-up var(--hero-enter-title-duration) var(--anim-ease-out)
+    var(--hero-enter-title-delay) backwards;
+}
+
+.porto-landing .landing-hero-title-line {
+  display: block;
+}
+
+.porto-landing .landing-hero-title-accent {
+  color: var(--light-gold);
+}
+
+.porto-landing .landing-hero-description {
+  margin: var(--space-2) 0 0;
+  max-width: 38ch;
+  font-family: var(--font-sans);
+  font-size: clamp(15px, 4.102vw, 17px);
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--ice);
+  --hero-enter-y: var(--hero-enter-desc-y);
+  animation: landing-hero-fade-up var(--hero-enter-desc-duration) var(--anim-ease-out)
+    var(--hero-enter-desc-delay) backwards;
+}
+
+.porto-landing .landing-hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: var(--space-4);
+  --hero-enter-y: var(--hero-enter-actions-y);
+  animation: landing-hero-fade-up var(--hero-enter-actions-duration) var(--anim-ease-out)
+    var(--hero-enter-actions-delay) backwards;
+}
+
+.porto-landing .landing-hero-cta-primary {
+  width: 100%;
+  min-height: 56px;
+  height: 56px;
+  padding: 0 var(--space-2);
+  gap: 10px;
+  background-color: var(--light-gold);
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: clamp(18px, 5.38vw, 21px);
+  font-style: italic;
+  font-weight: 700;
+  border-radius: 0;
+}
+
+/* CTA secundário contornado com ícone WhatsApp — preserva microinterações v2.0 */
+.porto-landing .landing-hero-cta-secondary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--ice);
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--ice);
+  font-family: var(--font-display);
+  font-size: clamp(18px, 5.38vw, 21px);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 120ms ease;
+}
+
+.porto-landing .landing-hero-cta-secondary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--ice);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.porto-landing .landing-hero-whatsapp-icon {
+  display: block;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  transition: filter 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .porto-landing .landing-hero-cta-secondary:hover {
+    color: var(--navy);
+  }
+
+  .porto-landing .landing-hero-cta-secondary:hover::before {
+    transform: scaleX(1);
+  }
+
+  .porto-landing .landing-hero-cta-secondary:hover .landing-hero-whatsapp-icon {
+    filter: brightness(0) saturate(100%);
+  }
+}
+
+.porto-landing .landing-hero-cta-secondary:active {
+  transform: scale(0.97);
+}
+
+.porto-landing .landing-hero-cta-secondary:focus-visible {
+  outline: 3px solid var(--light-gold);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Intermediário / Tablet (768–1199 px)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .porto-landing .landing-hero {
+    min-height: clamp(680px, 74vw, 840px);
+  }
+
+  .porto-landing .landing-hero-backdrop {
+    inset: 0;
+    height: 100%;
+  }
+
+  .porto-landing .landing-hero-court {
+    filter: blur(10.4px);
+    transform: scale(1.05);
+  }
+
+  .porto-landing .landing-hero-court-shade {
+    background-image: linear-gradient(
+      180.4deg,
+      rgb(0 0 0 / 17%) 25.2%,
+      rgb(102 102 102 / 0%) 39.9%
+    );
+  }
+
+  /* Sombra superior (Figma 430:1067) */
+  .porto-landing .landing-hero-shadow-top {
+    display: block;
+    position: absolute;
+    top: -18px;
+    right: -32px;
+    left: -32px;
+    height: clamp(190px, 22vw, 248px);
+    opacity: 0.79;
+    filter: blur(17.1px);
+    background-image:
+      linear-gradient(180deg, rgb(25 47 80 / 0%) 0%, rgb(25 47 80 / 20%) 100%),
+      linear-gradient(90deg, rgb(0 0 0 / 91%) 0%, rgb(0 0 0 / 91%) 100%);
+  }
+
+  /* Degradê de contraste desktop (Figma 430:1024 — atrás da jogadora) */
+  .porto-landing .landing-hero-scrim-desktop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background-image: var(--gradient-hero-readability-desktop);
+  }
+
+  .porto-landing .landing-hero-scrim-mobile {
+    display: none;
+  }
+
+  /* Jogadora recortada nítida (Figma 430:1065) */
+  .porto-landing .landing-hero-player-wrap {
+    top: auto;
+    right: clamp(12px, 3vw, 44px);
+    bottom: 0;
+    z-index: 2;
+    width: auto;
+    height: 92%;
+    aspect-ratio: 562 / 900;
+  }
+
+  .porto-landing .landing-hero-content {
+    justify-content: center;
+    padding: calc(var(--header-height) + clamp(32px, 5vh, 72px)) var(--landing-margin) clamp(48px, 6vh, 72px);
+  }
+
+  .porto-landing .landing-hero-copy {
+    max-width: clamp(460px, 54vw, 640px);
+  }
+
+  .porto-landing .landing-hero-title {
+    font-size: clamp(76px, 8.8vw, 108px);
+    line-height: 0.9375;
+  }
+
+  .porto-landing .landing-hero-title-accent {
+    color: var(--cta-gold);
+  }
+
+  .porto-landing .landing-hero-description {
+    margin-top: var(--space-3);
+    max-width: clamp(360px, 38vw, 456px);
+    font-size: clamp(18px, 1.9vw, 21px);
+  }
+
+  .porto-landing .landing-hero-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: clamp(28px, 3.5vw, 40px);
+  }
+
+  .porto-landing .landing-hero-cta-primary {
+    width: clamp(272px, 30vw, 336px);
+    min-height: clamp(54px, 5.2vw, 60px);
+    height: clamp(54px, 5.2vw, 60px);
+    background-color: var(--cta-gold);
+    font-size: clamp(19px, 2vw, 22px);
+    font-style: normal;
+  }
+
+  .porto-landing .landing-hero-cta-secondary {
+    width: clamp(224px, 24vw, 260px);
+    min-height: clamp(54px, 5.2vw, 60px);
+    height: clamp(54px, 5.2vw, 60px);
+    gap: 12px;
+    border-width: 1.5px;
+    font-size: clamp(19px, 2vw, 22px);
+    font-style: normal;
+  }
+
+  .porto-landing .landing-hero-whatsapp-icon {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* ==========================================================================
+   Desktop amplo (>= 1200 px) — referência oficial Figma 1440 × 900 (430:988)
+   ========================================================================== */
+@media (min-width: 1200px) {
+  .porto-landing .landing-hero {
+    min-height: max(680px, min(100svh, calc(900px + min(180px, var(--wide-extra) * 0.16))));
+  }
+
+  .porto-landing .landing-hero-shadow-top {
+    height: 256px;
+  }
+
+  /* 562 × 900 px em X = 803, Y = 0 (right = 1440 - 803 - 562 = 75 px em 1440) */
+  .porto-landing .landing-hero-player-wrap {
+    top: 0;
+    right: calc(clamp(32px, 5.208vw, 75px) + min(128px, var(--wide-extra) * 0.114));
+    bottom: 0;
+    height: 100%;
+    aspect-ratio: 562 / 900;
+  }
+
+  .porto-landing .landing-hero-content {
+    justify-content: flex-end;
+    padding-top: calc(var(--header-height) + clamp(48px, 11vh, 112px));
+    padding-bottom: clamp(56px, 9.5vh, 94px);
+  }
+
+  .porto-landing .landing-hero-copy {
+    max-width: calc(660px + min(180px, var(--wide-extra) * 0.16));
+  }
+
+  .porto-landing .landing-hero-title {
+    font-size: calc(clamp(104px, 8.8889vw, 128px) + min(36px, var(--wide-extra) * 0.032));
+    line-height: 0.9375;
+  }
+
+  .porto-landing .landing-hero-description {
+    margin-top: calc(var(--space-3) + min(8px, var(--wide-extra) * 0.007));
+    max-width: calc(460px + min(120px, var(--wide-extra) * 0.107));
+    font-size: calc(clamp(20px, 1.597vw, 23px) + min(5px, var(--wide-extra) * 0.0045));
+  }
+
+  .porto-landing .landing-hero-actions {
+    gap: var(--space-2);
+    margin-top: calc(var(--space-5) + min(12px, var(--wide-extra) * 0.011));
+  }
+
+  .porto-landing .landing-hero-cta-primary {
+    width: calc(clamp(320px, 24.444vw, 352px) + min(48px, var(--wide-extra) * 0.043));
+    min-height: calc(64px + min(8px, var(--wide-extra) * 0.007));
+    height: calc(64px + min(8px, var(--wide-extra) * 0.007));
+    padding: 0 var(--space-3);
+    gap: 14px;
+    font-size: calc(clamp(22px, 1.6667vw, 24px) + min(4px, var(--wide-extra) * 0.0035));
+  }
+
+  /* Botão Entrar em contato (Figma 430:1035 — 275 × 64 px, borda 1.5 px, WhatsApp 28 × 28 px) */
+  .porto-landing .landing-hero-cta-secondary {
+    width: calc(clamp(248px, 19.097vw, 275px) + min(36px, var(--wide-extra) * 0.032));
+    min-height: calc(64px + min(8px, var(--wide-extra) * 0.007));
+    height: calc(64px + min(8px, var(--wide-extra) * 0.007));
+    padding: 0 var(--space-3);
+    gap: 16px;
+    border-width: 1.5px;
+    font-size: calc(clamp(22px, 1.6667vw, 24px) + min(4px, var(--wide-extra) * 0.0035));
+  }
+
+  .porto-landing .landing-hero-whatsapp-icon {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* ==========================================================================
+   Keyframe de entrada Fade Up Editorial do Hero (execução única no carregamento)
+   ========================================================================== */
+@keyframes landing-hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--hero-enter-y));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .porto-landing .landing-hero-title,
+  .porto-landing .landing-hero-description,
+  .porto-landing .landing-hero-actions {
+    animation: none;
+  }
+}

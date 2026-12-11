@@ -1,0 +1,204 @@
+/* ==========================================================================
+   Porto FC — Landing Page v2.0 Foundations & Design Tokens
+   Referências Figma: Foundations v2.0 (237:7), Desktop 1440 (276:17), Mobile 390 (239:4)
+   ========================================================================== */
+
+.porto-landing {
+  /* Cores principais */
+  --navy: #0b172a;
+  --blue: #192f50;
+  --gold: #d5a13c;
+  --light-gold: #f5cb72;
+  --ice: #f2f2f0;
+  --ink: #101820;
+
+  /* Cores complementares v2.0 (Figma) */
+  --cta-gold: #f5c461;
+  --surface-bento: #f2f4f5;
+  --surface-muted: #e2e8f0;
+  --white: #ffffff;
+  --rule: rgb(213 161 60 / 45%);
+  --rule-subtle: rgb(242 242 240 / 22%);
+
+  /* Degradês oficiais v2.0 */
+  --gradient-hero-readability-desktop: linear-gradient(
+    90deg,
+    rgb(11 23 42 / 95%) 0%,
+    rgb(11 23 42 / 62%) 40%,
+    rgb(11 23 42 / 0%) 70%,
+    rgb(11 23 42 / 0%) 100%
+  );
+  --gradient-hero-readability-mobile: linear-gradient(
+    180deg,
+    rgb(11 23 42 / 0%) 0%,
+    rgb(11 23 42 / 20%) 50%,
+    #0b172a 100%
+  );
+  --gradient-project-bg: linear-gradient(180deg, rgb(25 47 80 / 42%) 0%, #192f50 100%);
+  --gradient-community-bg: linear-gradient(180deg, #0b172a 0%, #192f50 100%);
+  --gradient-card-photo: linear-gradient(180deg, #f2f2f0 0%, #ffffff 100%);
+
+  /* Tipografia oficial v2.0 */
+  --font-display: "Barlow Condensed", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  /* Escala de espaçamentos 8 px */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-10: 80px;
+
+  /* Margens e métricas responsivas */
+  --wide-extra: max(0px, calc(100vw - 1440px));
+  --landing-margin: var(--space-3);
+  --header-height: 72px;
+
+  /* ========================================================================
+     Parâmetros de Animação de Entrada (Header & Hero) — Calibração manual
+     ======================================================================== */
+  --anim-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Header (apenas carregamento inicial) */
+  --header-enter-y: -12px;
+  --header-enter-brand-duration: 500ms;
+  --header-enter-brand-delay: 0ms;
+  --header-enter-nav-duration: 400ms;
+  --header-enter-nav-delay: 80ms;
+  --header-enter-nav-stagger: 80ms;
+  --header-enter-cta-duration: 500ms;
+  --header-enter-cta-delay: 160ms;
+
+  /* Hero (entrada Fade Up Editorial) */
+  --hero-enter-title-y: 32px;
+  --hero-enter-title-duration: 900ms;
+  --hero-enter-title-delay: 100ms;
+  --hero-enter-desc-y: 20px;
+  --hero-enter-desc-duration: 700ms;
+  --hero-enter-desc-delay: 300ms;
+  --hero-enter-actions-y: 16px;
+  --hero-enter-actions-duration: 700ms;
+  --hero-enter-actions-delay: 450ms;
+
+  /* Project (Seção 02 — O Projeto) */
+  --project-reveal-kicker-y: 20px;
+  --project-reveal-kicker-duration: 600ms;
+  --project-reveal-kicker-delay: 50ms;
+  --project-reveal-title-y: 26px;
+  --project-reveal-title-duration: 850ms;
+  --project-reveal-title-delay: 150ms;
+  --project-reveal-body-y: 20px;
+  --project-reveal-body-duration: 700ms;
+  --project-reveal-body-delay: 350ms;
+  --project-reveal-photo-x: 16px;
+  --project-reveal-photo-x-desktop: 30px;
+  --project-reveal-photo-duration: 1000ms;
+  --project-reveal-photo-delay: 100ms;
+  --project-reveal-watermark-duration: 1000ms;
+  --project-reveal-watermark-delay: 0ms;
+
+  /* Benefits (Seção 03 — Por que o Porto FC?) */
+  --benefits-reveal-y: 24px;
+  --benefits-reveal-duration: 700ms;
+  --benefits-reveal-title-delay: 0ms;
+  --benefits-reveal-card-base-delay: 150ms;
+  --benefits-reveal-card-stagger: 100ms;
+
+  /* Categories (Seção 04 — Escolha a sua categoria) */
+  --categories-reveal-title-y: 20px;
+  --categories-reveal-title-duration: 700ms;
+  --categories-reveal-title-delay: 0ms;
+  --categories-reveal-card-y-mobile: 24px;
+  --categories-reveal-card-x: 35px;
+  --categories-reveal-card-duration: 900ms;
+  --categories-reveal-card-delay-1: 150ms;
+  --categories-reveal-card-delay-2: 300ms;
+
+  /* Categories Hover (Seção 04 — Profundidade espelhada) */
+  --categories-hover-duration: 600ms;
+  --categories-hover-ease: var(--anim-ease-out);
+  --categories-hover-photo-x: 4%;
+  --categories-hover-photo-scale: 1.045;
+  --categories-hover-accent-x: 8%;
+  --categories-hover-accent-scale: 1.06;
+  --categories-hover-watermark-color: rgba(213, 161, 60, 0.44);
+
+  /* Pride (Seção 05 — Orgulho em pertencer) */
+  --pride-reveal-kicker-y: 18px;
+  --pride-reveal-kicker-duration: 700ms;
+  --pride-reveal-kicker-delay: 0ms;
+  --pride-reveal-title-y: 24px;
+  --pride-reveal-title-scale: 0.97;
+  --pride-reveal-title-duration: 1000ms;
+  --pride-reveal-title-delay: 180ms;
+  --pride-reveal-band-y: 18px;
+  --pride-reveal-band-duration: 700ms;
+  --pride-reveal-band-left-delay: 100ms;
+  --pride-reveal-band-right-delay: 250ms;
+
+  /* Moments (Seção 06 — Momentos reais) */
+  --moments-reveal-kicker-y: 16px;
+  --moments-reveal-title-y: 24px;
+  --moments-reveal-desc-y: 20px;
+  --moments-reveal-header-duration: 750ms;
+  --moments-reveal-kicker-delay: 0ms;
+  --moments-reveal-title-delay: 100ms;
+  --moments-reveal-desc-delay: 200ms;
+  --moments-reveal-photo-duration: 850ms;
+  --moments-reveal-photo-delay: 150ms;
+  --moments-reveal-photo-stagger: 130ms;
+  --moments-reveal-controls-y: 16px;
+  --moments-reveal-controls-duration: 600ms;
+  --moments-reveal-controls-delay: 550ms;
+
+  /* How It Works (Seção 07 — Como funciona) */
+  --steps-reveal-y: 22px;
+  --steps-reveal-eyebrow-y: 16px;
+  --steps-reveal-eyebrow-duration: 600ms;
+  --steps-reveal-eyebrow-delay: 0ms;
+  --steps-reveal-free-duration: 850ms;
+  --steps-reveal-free-delay: 100ms;
+  --steps-reveal-note-duration: 700ms;
+  --steps-reveal-note-delay: 250ms;
+  --steps-reveal-kicker-duration: 700ms;
+  --steps-reveal-kicker-delay: 100ms;
+  --steps-reveal-item-duration: 750ms;
+  --steps-reveal-item-1-delay: 250ms;
+  --steps-reveal-rail-duration: 800ms;
+  --steps-reveal-rail-delay: 350ms;
+  --steps-reveal-item-2-delay: 500ms;
+
+  /* Closing (Seção 08 — O jogo é nosso) */
+  --closing-reveal-title-x-mobile: 16px;
+  --closing-reveal-title-x: 30px;
+  --closing-reveal-title-duration: 950ms;
+  --closing-reveal-title-1-delay: 0ms;
+  --closing-reveal-title-2-delay: 200ms;
+  --closing-reveal-band-y: 20px;
+  --closing-reveal-band-duration: 700ms;
+  --closing-reveal-desc-delay: 0ms;
+  --closing-reveal-cta-delay: 200ms;
+
+  /* Base visual v2.0 */
+  background-color: var(--navy);
+  color: var(--ice);
+  font-family: var(--font-sans);
+  line-height: 1.4;
+}
+
+@media (min-width: 768px) {
+  .porto-landing {
+    --landing-margin: clamp(32px, 4.6875vw, 48px);
+    --header-height: 88px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .porto-landing {
+    --landing-margin: calc(clamp(56px, 6.6667vw, 96px) + min(120px, var(--wide-extra) * 0.125));
+    --header-height: 96px;
+  }
+}

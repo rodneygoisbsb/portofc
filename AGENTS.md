@@ -106,34 +106,34 @@ ENTREGÁVEIS ESPERADOS
 Comece estruturando as entidades de dados e configurando a base do projeto para inicialização imediata.
 
 ====================================================================
-ESTRATÉGIA RESPONSIVA OBRIGATÓRIA — LANDING PAGE (PORTO FC)
+DIRETRIZES DA LANDING PAGE — PADRÃO v2.0 (PORTO FC)
 ====================================================================
-Para todas as próximas seções da landing page (`frontend/src/components/landing/`), siga obrigatoriamente o padrão responsivo consolidado no Cabeçalho, no Hero e na seção "O Projeto":
+Para todas as seções da landing page (`frontend/src/components/landing/`), siga obrigatoriamente o padrão visual e responsivo v2.0 do Figma (Desktop 1440 `276:17`, Mobile 390 `239:4`, Foundations v2.0 `237:7` e Componentes `1:2`):
 
 1. Breakpoints e larguras de referência:
-   - Mobile (`< 768px`): referência `390 px`.
-   - Tablet / compacto (`>= 768px` e `< 1200px`): referência `1055 px`, com fluidez via `clamp()`.
-   - Desktop amplo (`>= 1200px`): referência principal `1440 px`, com expansão contínua para monitores maiores (`1600 px`, `1920 px`+).
-   - NÃO criar breakpoints específicos para cada monitor.
+   - Mobile (`< 768px`): referência oficial `390 px` (margem `24 px`).
+   - Intermediário / Tablet (`>= 768px` e `< 1200px`): adaptação fluida via CSS Grid, Flexbox e `clamp()` (margem de partida `48 px`). O antigo protótipo compacto de `1055 px` foi descontinuado.
+   - Desktop amplo (`>= 1200px`): referência oficial `1440 px` (margem `96 px`), com expansão coordenada para monitores maiores (`1600 px`, `1920 px`, `2560 px`) via `--wide-extra` (`max(0px, calc(100vw - 1440px))`).
+   - NÃO criar layouts específicos por modelo de monitor.
    - NÃO aplicar escala global ao layout (como `transform: scale()` ou `zoom`).
 
-2. Reutilização de variáveis e tokens globais:
-   - Reutilize `--wide-extra` (`max(0px, calc(100vw - 1440px))`) e `--wide-gutter` já definidos em `.porto-landing` (`frontend/src/components/landing/landing-intro.css`), além dos tokens de cor e tipografia do projeto.
-   - Priorize Tailwind CSS e reutilize os componentes, fontes e recursos gráficos já disponíveis.
+2. Foundations e tokens centralizados:
+   - Concentre cores, degradês, tipografia, escala de espaçamentos de `8 px` (`8, 16, 24, 32, 40, 48, 64, 80, 96 px`) e margens em `frontend/src/components/landing/landing-tokens.css` (escopo `.porto-landing`).
+   - Cores principais: `#0B172A` (navy), `#192F50` (blue), `#D5A13C` (gold), `#F5CB72` (light-gold), `#F2F2F0` (ice), `#101820` (ink), além de cores complementares e degradês oficiais do Figma v2.0.
+   - Tipografia oficial: `Barlow Condensed` (Black Italic para títulos; Bold e Bold Italic para botões e marca) e `Inter` (Regular, Medium, SemiBold, Bold para textos e navegação), carregadas localmente em `frontend/public/landing/`.
 
-3. Crescimento coordenado em telas maiores (`> 1440 px`):
-   - Defina fatores de crescimento específicos e limitados por `min(..., var(--wide-extra) * <fator>)` para cada seção, coordenando tipografia, largura dos blocos textuais, fotografias/mídias, grafismos, margens e altura mínima da seção.
-   - Garanta que a soma da expansão horizontal dos gutters, blocos de texto e elementos visuais acompanhe a largura extra do viewport, evitando espaços vazios excessivos entre texto e mídia em monitores maiores.
-   - Ancore grafismos decorativos relativamente às dimensões e offsets da mídia ou dos containers da seção, para que não se desloquem da composição ao ampliar a tela.
+3. Linguagem visual v2.0:
+   - Cantos predominantemente quadrados nos cards e CTAs.
+   - Fundos sólidos ou degradês discretos, com transições retas entre seções.
+   - NÃO aplicar texturas de papel envelhecido, pinceladas decorativas, bordas onduladas/rasgadas ou ilustrações lúdicas nos benefícios.
+   - Respeitar a regra editorial: conteúdo dentro da grade segura; sangria e sobreposições fotográficas intencionais permitidas. NÃO aplicar `overflow-x: clip` indiscriminadamente a todas as seções para não bloquear sobreposições previstas (como em O Projeto), garantindo ausência de rolagem horizontal indesejada na página.
 
-4. Referências técnicas obrigatórias no repositório:
-   - **Cabeçalho & Hero:** `frontend/src/components/landing/LandingHeader.tsx`, `frontend/src/components/landing/LandingHero.tsx` e `frontend/src/components/landing/landing-intro.css` (definição de `--wide-extra`, `--wide-gutter`, `--title-growth`, `--photo-width` e `min-height` coordenado).
-   - **Seção 02 — O Projeto:** `frontend/src/components/landing/LandingProject.tsx` e `frontend/src/components/landing/landing-project.css` (reutilização de `--wide-gutter` e `--wide-extra`, coordenação entre `--project-photo-w`, `max-width` da descrição, escala tipográfica e grafismos ancorados a `--project-photo-w` e `--project-photo-right`).
+4. Arquitetura de imagens e recursos:
+   - Centralize todas as referências de imagens em `frontend/src/components/landing/landing-assets.ts`, organizadas por responsabilidade (`brand`, `hero`, `project`, `categories`, `community`, `gallery`, `closing`, `shared`).
+   - Mantenha fotografias, escudos, contornos, textos e fundos independentes. Nunca substitua HTML/CSS por capturas inteiras de seção.
+   - Preserve os arquivos originais; otimizações WebP/AVIF devem ocorrer sem perda perceptível e sem sobrescrever os arquivos-fonte.
 
-5. Validação visual:
-   - Toda nova seção deve preservar integralmente as composições de `390 px` e `1055 px` e ter coerência visual validada em `1440 px`, `1600 px` e `1920 px`.
-
-6. Textura padrão de fundo claro (reutilizável):
-   - Utilize o asset compartilhado `frontend/src/assets/landing/textures/paper-light.webp` (`1536 × 864 px`, WebP lossless extraído do Figma `314:23`) em todas as seções com fundo claro (`bg-(--ice)`), nos breakpoints desktop, tablet e mobile.
-   - Aplique via `<img src={paperLight} alt="" className="h-full w-full object-cover object-top" />` (ou `bg-cover bg-top`) em camada `pointer-events-none absolute inset-0 overflow-hidden`, evitando estiramento excessivo, zoom artificial ou diferenças na escala da granulação.
-   - Para transições onduladas entre fundo escuro e fundo claro, reutilize `frontend/src/assets/landing/textures/paper-light-transition.webp` (`2880 × 84 px`, WebP lossless do Figma `276:435`) no tablet/desktop e `mobile-transicao.svg` no mobile, garantindo continuidade visual perfeita com `paper-light.webp`.
+5. Validação visual e entrega incremental:
+   - Alturas dos frames do Figma são referências de composição, não alturas CSS rígidas.
+   - Valide em `320`, `390`, `768`, `1024`, `1280`, `1440`, `1920` e `2560 px`, verificando ausência de overflow horizontal, sobreposições indevidas, contraste e acessibilidade por teclado.
+   - Implemente uma seção por vez, aguardando aprovação visual antes de avançar.
