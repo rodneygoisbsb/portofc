@@ -31,7 +31,9 @@
   --gradient-hero-readability-mobile: linear-gradient(
     180deg,
     rgb(11 23 42 / 0%) 0%,
-    rgb(11 23 42 / 20%) 50%,
+    rgb(11 23 42 / 24%) 42%,
+    rgb(11 23 42 / 86%) 76%,
+    #0b172a 90%,
     #0b172a 100%
   );
   --gradient-project-bg: linear-gradient(180deg, rgb(25 47 80 / 42%) 0%, #192f50 100%);
@@ -56,6 +58,13 @@
   --wide-extra: max(0px, calc(100vw - 1440px));
   --landing-margin: var(--space-3);
   --header-height: 72px;
+
+  /* Hero Mobile — adaptação à altura útil da viewport (100svh) */
+  --hero-mobile-stage-h: clamp(320px, 60svh, 560px);
+  --hero-mobile-player-top: clamp(44px, 6.8svh, 68px);
+  --hero-mobile-scrim-top: calc(var(--hero-mobile-stage-h) * 0.28);
+  --hero-mobile-content-pad-top: calc(var(--header-height) + clamp(96px, 24svh, 240px));
+  --hero-mobile-content-pad-bottom: clamp(16px, 2.8svh, 32px);
 
   /* ========================================================================
      Parâmetros de Animação de Entrada (Header & Hero) — Calibração manual

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Header v2.0 — Figma Desktop 1440 (357:73) e Mobile 390 (403:48)
+   Header v2.0 — Figma Desktop 1440 (430:988) e Mobile 390 (403:48)
    Comportamento de rolagem:
    - top: visível com fundo transparente
    - hidden: recolhido para cima via translateY(-100%) ao rolar para baixo
@@ -60,7 +60,7 @@
 .porto-landing .landing-header-brand {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   min-width: 0;
   color: var(--ice);
   text-decoration: none;
@@ -81,8 +81,11 @@
 }
 
 .porto-landing .landing-header-crest {
-  width: 34px;
-  height: 38.25px;
+  display: block;
+  flex-shrink: 0;
+  width: 30px;
+  height: 38px;
+  object-fit: contain;
 }
 
 .porto-landing .landing-header-wordmark {
@@ -136,13 +139,13 @@
 
   .porto-landing .landing-header-brand {
     justify-self: start;
-    gap: clamp(10px, 1.4vw, 16px);
+    gap: clamp(12px, 1.5vw, 18px);
   }
 
   .porto-landing .landing-header-crest {
-    width: clamp(38px, 4.3vw, 48px);
+    width: clamp(34px, 3.6vw, 44px);
     height: auto;
-    aspect-ratio: 160 / 180;
+    aspect-ratio: 1792 / 2269;
   }
 
   .porto-landing .landing-header-wordmark {
@@ -249,12 +252,12 @@
 /* Desktop amplo (>= 1200 px) — referência oficial Figma 1440 (430:988) */
 @media (min-width: 1200px) {
   .porto-landing .landing-header-brand {
-    gap: 19px;
+    gap: 18px;
   }
 
   .porto-landing .landing-header-crest {
-    width: 55.11px;
-    height: 62px;
+    width: 44px;
+    height: 56px;
   }
 
   .porto-landing .landing-header-wordmark {

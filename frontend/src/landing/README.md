@@ -55,7 +55,6 @@ frontend/
         │   ├── landing-tokens.css    # Cores, espaçamentos, --wide-extra e parâmetros de animação
         │   └── landing.css           # Base .porto-landing, CTA reutilizável e keyframes compartilhados
         ├── ui/
-        │   ├── LandingCrestOutline.tsx
         │   ├── LandingCta.tsx
         │   └── LandingMedia.tsx
         └── sections/

@@ -1,5 +1,5 @@
 import { useEffect, useState, type MouseEvent } from 'react';
-import { LandingCrestOutline } from '../ui/LandingCrestOutline';
+import { landingAssets } from '../data/landing-assets';
 import { LandingCta } from '../ui/LandingCta';
 
 type HeaderScrollState = 'top' | 'visible' | 'hidden';
@@ -135,7 +135,16 @@ export function LandingHeader({ onInterest }: { onInterest: () => void }) {
           aria-label="Porto FC, voltar ao início"
           onClick={handleBrandClick}
         >
-          <LandingCrestOutline className="landing-header-crest" />
+          <img
+            src={landingAssets.brand.crestOutline.src}
+            alt=""
+            aria-hidden="true"
+            width={44}
+            height={56}
+            className="landing-header-crest"
+            loading="eager"
+            decoding="sync"
+          />
           <span className="landing-header-wordmark" aria-hidden="true">
             PORTO FC
           </span>

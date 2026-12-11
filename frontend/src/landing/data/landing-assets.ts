@@ -4,11 +4,7 @@
    responsabilidade, preservando os arquivos originais no repositório.
    ========================================================================== */
 
-import crestOutlineCrown from '../../assets/landing/brand/crest-outline-crown.svg';
-import crestOutlineFootball from '../../assets/landing/brand/crest-outline-football.svg';
-import crestOutlineLaurelLeft from '../../assets/landing/brand/crest-outline-laurel-left.svg';
-import crestOutlineLaurelRight from '../../assets/landing/brand/crest-outline-laurel-right.svg';
-import crestOutlineShield from '../../assets/landing/brand/crest-outline-shield.svg';
+import crestWhiteOutlineWebp from '../../assets/landing/brand/escudo-contorno-branco.webp';
 import officialCrestWebp from '../../assets/landing/brand/escudo-oficial.webp';
 import heroCourtWebp from '../../assets/landing/hero/hero-court.webp';
 import heroPlayerWebp from '../../assets/landing/hero/hero-player.webp';
@@ -99,15 +95,16 @@ const galleryPhotos: readonly LandingGalleryPhoto[] = orderedGalleryIds.map((id,
 
 export const landingAssets = {
   brand: {
-    /** Escudo reduzido oficial (Figma 354:608 — Marca / Escudo reduzido / A · Outline) */
+    /**
+     * Escudo oficial branco em contorno (Figma Desktop 448:743 / Mobile 448:744)
+     * otimizado em WebP lossless com transparência (220 × 279 px, 26 KB);
+     * arquivo original preservado em `design-sources/landing/brand/escudo-contorno-branco-original.png`.
+     */
     crestOutline: {
-      crown: crestOutlineCrown,
-      shield: crestOutlineShield,
-      football: crestOutlineFootball,
-      laurelLeft: crestOutlineLaurelLeft,
-      laurelRight: crestOutlineLaurelRight,
-      aspectRatio: '160 / 180',
-    },
+      src: crestWhiteOutlineWebp,
+      alt: 'Escudo oficial do Porto FC',
+      aspectRatio: '1792 / 2269',
+    } satisfies LandingImageAsset,
     /** Escudo institucional colorido oficial otimizado em WebP (usado no Rodapé 399:51) */
     officialCrest: {
       src: officialCrestWebp,
