@@ -1,15 +1,40 @@
-import type { CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import type { LandingBenefitItem } from '../data/landing-content';
 import { useLandingReveal } from '../hooks/useLandingReveal';
+
+const MOBILE_QUERY = '(max-width: 767px)';
+const MOBILE_BENEFIT_ORDER = [
+  'desenvolvimento-esportivo',
+  'disciplina-e-foco',
+  'trabalho-em-equipe',
+  'convivencia-e-respeito',
+  'autoestima-e-confianca',
+  'novas-oportunidades',
+] as const;
+
+function useIsMobileBenefits() {
+  const [isMobile, setIsMobile] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.matchMedia(MOBILE_QUERY).matches : false,
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia(MOBILE_QUERY);
+    const onChange = (event: MediaQueryListEvent) => setIsMobile(event.matches);
+    setIsMobile(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  return isMobile;
+}
 
 function BenefitCard({
   item,
   index,
-  mobileOrderInPair,
 }: {
   item: LandingBenefitItem;
   index: number;
-  mobileOrderInPair: 0 | 1;
 }) {
   const reveal = useLandingReveal<HTMLLIElement>({ threshold: 0.15 });
 
@@ -24,7 +49,6 @@ function BenefitCard({
       style={
         {
           '--benefit-index': index,
-          '--benefit-mobile-stagger': mobileOrderInPair,
         } as CSSProperties
       }
     >
@@ -43,6 +67,12 @@ export function LandingBenefits({
   benefits: readonly LandingBenefitItem[];
 }) {
   const titleReveal = useLandingReveal<HTMLHeadingElement>({ threshold: 0.15 });
+  const isMobile = useIsMobileBenefits();
+
+  const orderedMobileBenefits = MOBILE_BENEFIT_ORDER.map(id =>
+    benefits.find(item => item.id === id),
+  ).filter((item): item is LandingBenefitItem => Boolean(item));
+
   const firstRow = benefits.slice(0, 3);
   const secondRow = benefits.slice(3, 6);
 
@@ -66,29 +96,27 @@ export function LandingBenefits({
           <span className="landing-benefits-title-accent">?</span>
         </h2>
 
-        <div className="landing-benefits-bento">
-          <ul className="landing-benefits-row landing-benefits-row--first">
-            {firstRow.map((item, idx) => (
-              <BenefitCard
-                key={item.id}
-                item={item}
-                index={idx}
-                mobileOrderInPair={idx === 2 ? 1 : 0}
-              />
+        {isMobile ? (
+          <ul className="landing-benefits-bento landing-benefits-bento--mobile">
+            {orderedMobileBenefits.map((item, idx) => (
+              <BenefitCard key={item.id} item={item} index={idx} />
             ))}
           </ul>
+        ) : (
+          <div className="landing-benefits-bento">
+            <ul className="landing-benefits-row landing-benefits-row--first">
+              {firstRow.map((item, idx) => (
+                <BenefitCard key={item.id} item={item} index={idx} />
+              ))}
+            </ul>
 
-          <ul className="landing-benefits-row landing-benefits-row--second">
-            {secondRow.map((item, idx) => (
-              <BenefitCard
-                key={item.id}
-                item={item}
-                index={idx + 3}
-                mobileOrderInPair={idx === 1 ? 1 : 0}
-              />
-            ))}
-          </ul>
-        </div>
+            <ul className="landing-benefits-row landing-benefits-row--second">
+              {secondRow.map((item, idx) => (
+                <BenefitCard key={item.id} item={item} index={idx + 3} />
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   );

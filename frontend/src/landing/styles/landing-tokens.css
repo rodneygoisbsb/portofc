@@ -66,6 +66,18 @@
   --hero-mobile-content-pad-top: calc(var(--header-height) + clamp(96px, 24svh, 240px));
   --hero-mobile-content-pad-bottom: clamp(16px, 2.8svh, 32px);
 
+  /* Hero Desktop & Notebooks — adaptação progressiva por altura útil (100svh) */
+  --hero-short-pad-top: calc(var(--header-height) + clamp(24px, 4.5svh, 56px));
+  --hero-short-pad-bottom: clamp(28px, 5svh, 56px);
+  --hero-short-title-size: clamp(80px, min(7.6vw, 13.5svh), 114px);
+  --hero-short-title-lh: 0.9375;
+  --hero-short-desc-mt: clamp(16px, 2.2svh, 24px);
+  --hero-short-desc-size: clamp(17.5px, min(1.45vw, 2.5svh), 21px);
+  --hero-short-actions-mt: clamp(24px, 3.6svh, 36px);
+  --hero-short-cta-h: clamp(54px, 7.2svh, 62px);
+  --hero-short-cta-font: clamp(19px, 1.55vw, 23px);
+  --hero-short-player-h: 98%;
+
   /* ========================================================================
      Parâmetros de Animação de Entrada (Header & Hero) — Calibração manual
      ======================================================================== */
@@ -115,6 +127,16 @@
   --benefits-reveal-title-delay: 0ms;
   --benefits-reveal-card-base-delay: 150ms;
   --benefits-reveal-card-stagger: 100ms;
+
+  /* Benefits Hover (Seção 03 — Deslize e filete) */
+  --benefits-hover-duration: 500ms;
+  --benefits-hover-ease: var(--anim-ease-out);
+  --benefits-hover-word-x: 8px;
+  --benefits-hover-word-opacity: 0.28;
+  --benefits-hover-word-opacity-gold: 0.36;
+  --benefits-hover-bar-height: 4px;
+  --benefits-hover-bar-color: var(--gold);
+  --benefits-hover-bar-color-gold: var(--navy);
 
   /* Categories (Seção 04 — Escolha a sua categoria) */
   --categories-reveal-title-y: 20px;
@@ -209,5 +231,36 @@
   .porto-landing {
     --landing-margin: calc(clamp(56px, 6.6667vw, 96px) + min(120px, var(--wide-extra) * 0.125));
     --header-height: 96px;
+  }
+}
+
+/* Faixas verticais do Hero Desktop & Notebooks (calibração manual centralizada) */
+@media (min-width: 768px) and (max-height: 768px) {
+  .porto-landing {
+    --hero-short-pad-top: calc(var(--header-height) + clamp(16px, 3svh, 36px));
+    --hero-short-pad-bottom: clamp(20px, 3.8svh, 40px);
+    --hero-short-title-size: clamp(68px, min(6.8vw, 12.2svh), 96px);
+    --hero-short-title-lh: 0.93;
+    --hero-short-desc-mt: clamp(12px, 2svh, 18px);
+    --hero-short-desc-size: clamp(16px, min(1.35vw, 2.4svh), 19px);
+    --hero-short-actions-mt: clamp(18px, 3svh, 28px);
+    --hero-short-cta-h: clamp(50px, 7.2svh, 56px);
+    --hero-short-cta-font: clamp(18px, 1.5vw, 22px);
+    --hero-short-player-h: 95%;
+  }
+}
+
+@media (min-width: 768px) and (max-height: 640px) {
+  .porto-landing {
+    --hero-short-pad-top: calc(var(--header-height) + clamp(12px, 2.2svh, 24px));
+    --hero-short-pad-bottom: clamp(16px, 3svh, 28px);
+    --hero-short-title-size: clamp(54px, min(5.8vw, 11.2svh), 78px);
+    --hero-short-title-lh: 0.92;
+    --hero-short-desc-mt: clamp(10px, 1.8svh, 16px);
+    --hero-short-desc-size: clamp(15px, min(1.3vw, 2.5svh), 17.5px);
+    --hero-short-actions-mt: clamp(16px, 2.8svh, 24px);
+    --hero-short-cta-h: clamp(48px, 7.6svh, 52px);
+    --hero-short-cta-font: clamp(18px, 1.45vw, 21px);
+    --hero-short-player-h: 94%;
   }
 }
