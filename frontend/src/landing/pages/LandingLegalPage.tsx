@@ -99,7 +99,11 @@ export function LandingLegalPage({
             {documentData.sections.map(section => (
               <section key={section.heading} className="landing-legal-section">
                 <h2 className="landing-legal-section-heading">{section.heading}</h2>
-                <p className="landing-legal-section-body">{section.body}</p>
+                {section.body.split('\n\n').map((paragraph, index) => (
+                  <p key={index} className="landing-legal-section-body">
+                    {paragraph}
+                  </p>
+                ))}
               </section>
             ))}
           </div>

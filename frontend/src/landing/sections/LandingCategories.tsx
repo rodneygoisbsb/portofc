@@ -54,9 +54,14 @@ function CategoryCard({ category }: { category: LandingCategory }) {
 
       {/* Área textual inferior */}
       <div className="landing-category-body">
-        <p className="landing-category-eyebrow">{category.eyebrow}</p>
         <h3 className="landing-category-name">{category.title}</h3>
         <p className="landing-category-description">{category.description}</p>
+
+        <div className="landing-category-schedule">
+          <div className="landing-category-schedule-rule" aria-hidden="true" />
+          <p className="landing-category-schedule-label">{category.scheduleLabel}</p>
+          <p className="landing-category-schedule-value">{category.schedule}</p>
+        </div>
       </div>
     </article>
   );

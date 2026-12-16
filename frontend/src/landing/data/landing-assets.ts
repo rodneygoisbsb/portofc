@@ -6,17 +6,16 @@
 
 import officialCrestWebp from '../../assets/landing/brand/escudo-oficial.webp';
 import heroCourtWebp from '../../assets/landing/hero/hero-court.webp';
-import heroPlayerWebp from '../../assets/landing/hero/hero-player.webp';
+import heroAthletesWebp from '../../assets/landing/hero/hero-athletes.webp';
 import heroWhatsAppIcon from '../../assets/landing/hero/hero-whatsapp.svg';
 import projectAthletesCutoutWebp from '../../assets/landing/project/athletes-cutout.webp';
 import projectEditorialCrosses from '../../assets/landing/project/editorial-crosses.svg';
 import categorySubPhotoWebp from '../../assets/landing/categories/sub-15-17.webp';
 import categorySubShadow from '../../assets/landing/categories/shadow-sub-15-17.svg';
 import categorySubWatermarkPorto from '../../assets/landing/categories/watermark-porto.svg';
-import categoryAdultoPhotoWebp from '../../assets/landing/categories/adulto-goleira.webp';
-import categoryAdultoShadow from '../../assets/landing/categories/shadow-adulto-goleira.svg';
-import communityScenePhotoWebp from '../../assets/landing/community/scene.webp';
-import communityGroupCutoutWebp from '../../assets/landing/community/group-cutout.webp';
+import categoryAdultoPhotoWebp from '../../assets/landing/categories/adulto-atleta.webp';
+import categoryAdultoShadow from '../../assets/landing/categories/shadow-adulto-atleta.svg';
+import communityCollectivePhotoWebp from '../../assets/landing/gallery/04.webp';
 import closingThreeAthletesWebp from '../../assets/landing/closing/three-athletes.webp';
 import iconInstagram from '../../assets/landing/shared/footer-instagram.svg';
 import iconLinkedIn from '../../assets/landing/shared/footer-linkedin.svg';
@@ -40,7 +39,13 @@ export type LandingGalleryPhoto = {
 };
 
 const galleryWebpModules = import.meta.glob<string>(
-  '../../assets/landing/gallery/*.webp',
+  [
+    '../../assets/landing/gallery/*.webp',
+    '!../../assets/landing/gallery/07.webp',
+    '!../../assets/landing/gallery/13.webp',
+    '!../../assets/landing/gallery/14.webp',
+    '!../../assets/landing/gallery/15.webp',
+  ],
   { eager: true, import: 'default' },
 );
 
@@ -67,12 +72,16 @@ const galleryPhotoMeta: Record<
   '17': { width: 1280, height: 852, objectPosition: 'center center', alt: 'Atletas e treinador do Porto FC celebrando conquista com troféu.' },
 };
 
-const galleryPreferredOrder = ['04', '17', '07', '13', '05', '09', '16', '01', '02', '03', '06', '08', '10', '11', '12', '14', '15'];
+const galleryExcludedIds = new Set(['07', '13', '14', '15']);
+
+const galleryPreferredOrder = ['17', '05', '09', '16', '01', '02', '03', '06', '08', '10', '11', '12', '04'];
 
 const galleryById = new Map<string, string>();
 Object.entries(galleryWebpModules).forEach(([path, src]) => {
   const match = path.match(/([^/]+)\.webp$/);
-  if (match) galleryById.set(match[1], src);
+  if (match && !galleryExcludedIds.has(match[1])) {
+    galleryById.set(match[1], src);
+  }
 });
 
 const orderedGalleryIds = [
@@ -116,18 +125,18 @@ export const landingAssets = {
     courtWidth: 1536,
     courtHeight: 1024,
     /**
-     * Jogadora recortada independente (Figma 430:1065 — recorte interno 562 × 900 px)
-     * otimizada em WebP com transparência (145 KB, 1034 × 1656 RGBA);
-     * arquivo original `hero-player-original.png` (5,5 MB) preservado.
+     * Duas atletas se abraçando (Figma 454:1477 desktop / 454:1471 mobile)
+     * otimizadas em WebP com transparência (263 KB, 1050 × 1550 RGBA);
+     * arquivo original `design-sources/landing/hero/jogadoras-hero-original.png` preservado.
      */
     playerCutout: {
-      src: heroPlayerWebp,
-      alt: 'Atleta do Porto FC com uniforme preto e dourado em primeiro plano na quadra.',
-      objectPosition: 'right bottom',
-      aspectRatio: '562 / 900',
+      src: heroAthletesWebp,
+      alt: 'Duas atletas do Porto FC se abraçando em celebração na quadra.',
+      objectPosition: 'center top',
+      aspectRatio: '1050 / 1550',
     } satisfies LandingImageAsset,
-    playerWidth: 1034,
-    playerHeight: 1656,
+    playerWidth: 1050,
+    playerHeight: 1550,
     /** Ícone oficial do WhatsApp no botão Entrar em contato (Figma 430:1042) */
     whatsappIcon: heroWhatsAppIcon,
     /** Alias compatível com LandingContent */
@@ -171,36 +180,29 @@ export const landingAssets = {
     adulto: {
       photo: {
         src: categoryAdultoPhotoWebp,
-        alt: 'Goleira da categoria adulto do Porto FC com uniforme verde segurando um troféu.',
-        objectPosition: 'center bottom',
-        aspectRatio: '900 / 1200',
+        alt: 'Atleta da categoria adulto do Porto FC sorrindo com uniforme azul-marinho e dourado.',
+        objectPosition: 'center top',
+        aspectRatio: '827 / 1024',
       } satisfies LandingImageAsset,
       shadow: categoryAdultoShadow,
-      width: 900,
-      height: 1200,
+      width: 827,
+      height: 1024,
     },
   },
 
   community: {
     /**
-     * Cenário fotográfico (412:973) e recorte transparente do grupo (386:3520)
-     * em WebP otimizado com dimensões idênticas (1920 × 1077 px) para alinhamento
-     * 1:1 sem desalinhamento; arquivos originais (2,1 MB + 7,1 MB) preservados.
+     * Fotografia coletiva oficial da equipe na quadra (Figma 457:25 / 403:144),
+     * reutilizada da galeria (`gallery/04.webp`, 1280 × 839 px, 215 KB) sem duplicação.
      */
-    sceneBackground: {
-      src: communityScenePhotoWebp,
-      alt: 'Equipe completa do Porto FC reunida em campo com a bandeira do time.',
-      objectPosition: 'center bottom',
-      aspectRatio: '1920 / 1077',
+    collectivePhoto: {
+      src: communityCollectivePhotoWebp,
+      alt: 'Elenco completo e comissão técnica do Porto FC reunidos na quadra à noite.',
+      objectPosition: 'center center',
+      aspectRatio: '1280 / 839',
     } satisfies LandingImageAsset,
-    groupCutout: {
-      src: communityGroupCutoutWebp,
-      alt: 'Atletas e comissão técnica do Porto FC reunidas com a bandeira do time.',
-      objectPosition: 'center bottom',
-      aspectRatio: '1920 / 1077',
-    } satisfies LandingImageAsset,
-    width: 1920,
-    height: 1077,
+    width: 1280,
+    height: 839,
   },
 
   gallery: {

@@ -32,8 +32,10 @@ export function useLandingSmoothScroll() {
         ...LANDING_SMOOTH_SCROLL_CONFIG,
         anchors: true,
         prevent: node => {
-          if (document.querySelector('dialog[open]')) return true;
-          return Boolean(node.closest('dialog'));
+          if (document.querySelector('dialog[open], [data-landing-modal-open="true"]')) {
+            return true;
+          }
+          return Boolean(node.closest('dialog, [data-landing-modal-open="true"]'));
         },
       });
     }

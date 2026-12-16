@@ -169,6 +169,10 @@
   color: #34404b;
 }
 
+.porto-landing .landing-legal-section-body + .landing-legal-section-body {
+  margin-top: 14px;
+}
+
 /* Tablet & Desktop (>= 768 px) */
 @media (min-width: 768px) {
   .porto-landing .landing-legal-header-inner {

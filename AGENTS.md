@@ -137,3 +137,21 @@ Para todas as seções da landing page (`frontend/src/components/landing/`), sig
    - Alturas dos frames do Figma são referências de composição, não alturas CSS rígidas.
    - Valide em `320`, `390`, `768`, `1024`, `1280`, `1440`, `1920` e `2560 px`, verificando ausência de overflow horizontal, sobreposições indevidas, contraste e acessibilidade por teclado.
    - Implemente uma seção por vez, aguardando aprovação visual antes de avançar.
+
+6. Processos de inscrição e regras institucionais oficiais (PORTO FC):
+   - O PORTO FC possui três processos distintos:
+     1. **Lista de interesse:** manifestação de interesse quando as inscrições estão fechadas.
+     2. **Pré-inscrição:** cadastro inicial quando as inscrições estão abertas.
+     3. **Matrícula definitiva:** preenchimento posterior da ficha oficial, assinaturas, conferência e homologação pela coordenação.
+   - A lista de interesse e a pré-inscrição reutilizam o mesmo componente de formulário (`frontend/src/landing/interest/`).
+   - O formulário inicial **não** representa matrícula confirmada nem garantia de vaga.
+   - **Dados proibidos na etapa inicial:** NÃO solicitar CPF, RG, endereço, foto, dados escolares, informações médicas/saúde, contatos de emergência, tamanho de chuteira, tamanho de uniforme ou assinaturas. Essas informações pertencem exclusivamente à ficha oficial posterior.
+   - **Unicidade de WhatsApp:** NÃO definir como regra a unicidade do WhatsApp por categoria, pois um mesmo responsável legal pode cadastrar mais de uma atleta.
+   - **Informações institucionais oficiais:**
+     * Nome oficial: **PORTO FC** — projeto social independente de futebol feminino.
+     * CNPJ: ainda inexistente, com formalização do instituto em andamento.
+     * Responsável oficial: **Nayara Santos Sousa Morais**.
+     * Acompanhamento das inscrições: **Tainara**.
+     * **Sub-15/17:** atletas de **14 a 17 anos**; treinos às **segundas-feiras, das 20h às 22h**, na **Escola São José** (condições da categoria juvenil pendentes de confirmação; menores exigem autorização assinada pelo responsável legal na matrícula definitiva).
+     * **Adulto:** atletas a partir de **18 anos**; treinos às **quintas-feiras, das 21h às 22h30**, na **Escola Centrão** (categoria adulta gratuita).
+     * Assiduidade: mais de duas faltas injustificadas podem resultar no desligamento.

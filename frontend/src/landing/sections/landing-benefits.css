@@ -109,7 +109,7 @@
   line-height: 0.92;
   text-transform: uppercase;
   white-space: nowrap;
-  opacity: 0.18;
+  opacity: 0.13;
 }
 
 .porto-landing .landing-benefit-card[data-tone="blue"] .landing-benefit-word,
@@ -183,11 +183,7 @@
   }
 
   .porto-landing .landing-benefit-word {
-    opacity: 0.16;
-  }
-
-  .porto-landing .landing-benefit-card[data-tone="gold"] .landing-benefit-word {
-    opacity: 0.24;
+    opacity: 0.13;
   }
 
   .porto-landing .landing-benefit-card[data-word-scale="xl"] .landing-benefit-word {

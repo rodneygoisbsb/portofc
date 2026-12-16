@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { previewContent } from './data/landing-content';
 import { useLandingSmoothScroll } from './hooks/useLandingSmoothScroll';
+import { LandingInterestModal } from './interest/LandingInterestModal';
 import { LandingBenefits } from './sections/LandingBenefits';
 import { LandingCategories } from './sections/LandingCategories';
 import { LandingClosing } from './sections/LandingClosing';
@@ -12,6 +13,7 @@ import { LandingProject } from './sections/LandingProject';
 import { LandingSteps } from './sections/LandingSteps';
 import { LandingTeam } from './sections/LandingTeam';
 import './styles/landing.css';
+import './interest/landing-interest-modal.css';
 import './sections/landing-header.css';
 import './sections/landing-hero.css';
 import './sections/landing-project.css';
@@ -30,7 +32,7 @@ export function LandingPage({
   onNavigate?: (path: string, hash?: string) => void;
   homePath?: string;
 } = {}) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [isInterestOpen, setIsInterestOpen] = useState(false);
 
   useLandingSmoothScroll();
 
@@ -42,9 +44,13 @@ export function LandingPage({
     };
   }, []);
 
-  function openInterestNotice() {
-    dialogRef.current?.showModal();
-  }
+  const openInterestModal = useCallback(() => {
+    setIsInterestOpen(true);
+  }, []);
+
+  const closeInterestModal = useCallback(() => {
+    setIsInterestOpen(false);
+  }, []);
 
   return (
     <div className="porto-landing">
@@ -52,11 +58,14 @@ export function LandingPage({
         Pular para o conteúdo
       </a>
 
-      <LandingHeader onInterest={openInterestNotice} />
+      <LandingHeader onInterest={openInterestModal} />
 
       <main id="landing-main" tabIndex={-1}>
         {/* 01 · Hero cinematográfico */}
-        <LandingHero onInterest={openInterestNotice} />
+        <LandingHero
+          onInterest={openInterestModal}
+          whatsappUrl={previewContent.contacts.whatsapp}
+        />
 
         {/* 02 · O Projeto */}
         <LandingProject
@@ -82,34 +91,22 @@ export function LandingPage({
         {/* 08 · Convite final */}
         <LandingClosing
           closing={previewContent.closing}
-          onInterest={openInterestNotice}
+          onInterest={openInterestModal}
         />
       </main>
 
       {/* 09 · Rodapé */}
       <LandingFooter
         contacts={previewContent.contacts}
-        onInterest={openInterestNotice}
+        onInterest={openInterestModal}
         onNavigate={onNavigate}
         homePath={homePath}
       />
 
-      <dialog
-        ref={dialogRef}
-        className="landing-dialog"
-        aria-labelledby="landing-dialog-title"
-        aria-describedby="landing-dialog-description"
-      >
-        <h2 id="landing-dialog-title" className="landing-title">
-          Lista de interesse
-        </h2>
-        <p id="landing-dialog-description">
-          As inscrições da próxima turma serão abertas em breve. Em breve disponibilizaremos o cadastro oficial por aqui.
-        </p>
-        <button type="button" onClick={() => dialogRef.current?.close()}>
-          Fechar
-        </button>
-      </dialog>
+      <LandingInterestModal
+        isOpen={isInterestOpen}
+        onClose={closeInterestModal}
+      />
     </div>
   );
 }

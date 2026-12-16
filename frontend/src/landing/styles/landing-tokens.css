@@ -62,7 +62,7 @@
   /* Hero Mobile — adaptação à altura útil da viewport (100svh) */
   --hero-mobile-stage-h: clamp(320px, 60svh, 560px);
   --hero-mobile-player-top: clamp(44px, 6.8svh, 68px);
-  --hero-mobile-scrim-top: calc(var(--hero-mobile-stage-h) * 0.28);
+  --hero-mobile-scrim-top: calc(var(--hero-mobile-stage-h) * 0.14);
   --hero-mobile-content-pad-top: calc(var(--header-height) + clamp(96px, 24svh, 240px));
   --hero-mobile-content-pad-bottom: clamp(16px, 2.8svh, 32px);
 
@@ -76,7 +76,7 @@
   --hero-short-actions-mt: clamp(24px, 3.6svh, 36px);
   --hero-short-cta-h: clamp(54px, 7.2svh, 62px);
   --hero-short-cta-font: clamp(19px, 1.55vw, 23px);
-  --hero-short-player-h: 98%;
+  --hero-short-player-h: 93%;
 
   /* ========================================================================
      Parâmetros de Animação de Entrada (Header & Hero) — Calibração manual
@@ -132,8 +132,8 @@
   --benefits-hover-duration: 500ms;
   --benefits-hover-ease: var(--anim-ease-out);
   --benefits-hover-word-x: 8px;
-  --benefits-hover-word-opacity: 0.28;
-  --benefits-hover-word-opacity-gold: 0.36;
+  --benefits-hover-word-opacity: 0.26;
+  --benefits-hover-word-opacity-gold: 0.30;
   --benefits-hover-bar-height: 4px;
   --benefits-hover-bar-color: var(--gold);
   --benefits-hover-bar-color-gold: var(--navy);

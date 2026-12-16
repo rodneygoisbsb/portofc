@@ -4,14 +4,9 @@ import type { LandingImage } from '../data/landing-content';
 import { useLandingReveal } from '../hooks/useLandingReveal';
 
 export function LandingTeam({ image }: { image?: LandingImage }) {
-  const sceneImage: LandingImage = {
-    src: landingAssets.community.sceneBackground.src,
-    alt: image?.alt ?? landingAssets.community.sceneBackground.alt,
-  };
-
-  const cutoutImage: LandingImage = {
-    src: landingAssets.community.groupCutout.src,
-    alt: '',
+  const collectiveImage: LandingImage = {
+    src: image?.src ?? landingAssets.community.collectivePhoto.src,
+    alt: image?.alt ?? landingAssets.community.collectivePhoto.alt,
   };
 
   const { width, height } = landingAssets.community;
@@ -24,31 +19,26 @@ export function LandingTeam({ image }: { image?: LandingImage }) {
       className="landing-team"
       aria-labelledby="landing-team-title"
     >
-      {/* Palco principal cinematográfico (1440 × 978 ref. desktop / topo + foto mobile) */}
+      {/* Palco principal cinematográfico (Figma 283:23 desktop / 403:141 mobile) */}
       <div
         ref={stageReveal.ref}
         className="landing-team-stage"
         data-reveal={stageReveal.revealState}
       >
-        {/* Camada 2: Cenário fotográfico independente (412:973 / 403:144) */}
+        {/* Fotografia coletiva oficial da equipe na quadra (457:25 / 403:144) */}
         <div className="landing-team-scene">
-          <LandingMedia image={sceneImage} width={width} height={height} />
+          <LandingMedia image={collectiveImage} width={width} height={height} />
         </div>
 
-        {/* Camada 3: Degradê de integração superior (384:114) */}
+        {/* Degradê superior para leitura dos títulos (457:26 / 460:25) */}
         <div className="landing-team-gradient" aria-hidden="true" />
 
-        {/* Camada 4: Marcador e tipografia monumental PERTENCER (384:115 e 384:116) */}
+        {/* Marcador e tipografia monumental PERTENCER (384:115 e 384:116) */}
         <div className="landing-team-header">
           <p className="landing-team-kicker">ORGULHO EM</p>
           <h2 id="landing-team-title" className="landing-team-title">
             PERTENCER
           </h2>
-        </div>
-
-        {/* Camada 5: Recorte transparente do grupo sobreposto à tipografia no desktop (386:3520) */}
-        <div className="landing-team-cutout" aria-hidden="true">
-          <LandingMedia image={cutoutImage} width={width} height={height} />
         </div>
       </div>
 
@@ -72,10 +62,7 @@ export function LandingTeam({ image }: { image?: LandingImage }) {
           <p className="landing-team-band-heading">
             JUNTOS, DENTRO E FORA DA QUADRA.
           </p>
-          <p className="landing-team-band-description landing-team-band-description--mobile">
-            Atletas, famílias e comunidade caminham juntos, em um ambiente seguro, acolhedor e respeitoso.
-          </p>
-          <p className="landing-team-band-description landing-team-band-description--desktop">
+          <p className="landing-team-band-description">
             Atletas, famílias e comunidade caminham juntos, em um ambiente seguro, acolhedor e respeitoso, com acompanhamento da equipe técnica.
           </p>
         </div>

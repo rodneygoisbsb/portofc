@@ -7,9 +7,10 @@ export type LandingImage = {
 
 export type LandingCategory = {
   id: 'sub-15-17' | 'adulto';
-  eyebrow: string;
   title: string;
   description: string;
+  scheduleLabel: string;
+  schedule: string;
   tone: 'blue' | 'navy';
   image: LandingImage;
   width: number;
@@ -94,15 +95,16 @@ export const previewContent: LandingContent = {
     alt: landingAssets.project.athletesCutout.alt,
   },
   teamImage: {
-    src: landingAssets.community.groupCutout.src,
-    alt: landingAssets.community.groupCutout.alt,
+    src: landingAssets.community.collectivePhoto.src,
+    alt: landingAssets.community.collectivePhoto.alt,
   },
   categories: [
     {
       id: 'sub-15-17',
-      eyebrow: 'FORMAÇÃO ESPORTIVA',
       title: 'SUB-15/17',
       description: 'Para meninas em fase de formação e desenvolvimento esportivo.',
+      scheduleLabel: 'HORÁRIO DE TREINO',
+      schedule: 'Segunda-feira · 20h às 22h',
       tone: 'blue',
       image: {
         src: landingAssets.categories.sub1517.photo.src,
@@ -115,9 +117,10 @@ export const previewContent: LandingContent = {
     },
     {
       id: 'adulto',
-      eyebrow: 'EVOLUÇÃO E COMPETIÇÃO',
       title: 'ADULTO',
       description: 'Para mulheres que querem competir, se desenvolver e viver o esporte em equipe.',
+      scheduleLabel: 'HORÁRIO DE TREINO',
+      schedule: 'Quinta-feira · 21h às 22h30',
       tone: 'navy',
       image: {
         src: landingAssets.categories.adulto.photo.src,
@@ -212,35 +215,45 @@ export const previewContent: LandingContent = {
       'Venha fazer parte do Porto FC. Cadastre seu interesse e saiba quando as inscrições serão abertas.',
     ctaLabel: 'Entrar na lista de interesse',
   },
-  contacts: {},
+  contacts: {
+    whatsapp: 'https://wa.me/5561991082597',
+  },
   legalDocuments: {
     'politica-de-privacidade': {
       slug: 'politica-de-privacidade',
       eyebrow: 'INSTITUCIONAL',
       title: 'POLÍTICA DE PRIVACIDADE',
-      statusLabel: 'MODELO DE CONTEÚDO · TEXTO A VALIDAR',
+      statusLabel: 'MINUTA · PARA VALIDAÇÃO',
       intro:
-        'Estrutura de referência para a política de privacidade. O conteúdo definitivo será preenchido após a definição do tratamento de dados.',
+        'O PORTO FC respeita a privacidade de atletas, responsáveis e visitantes. Esta política explica quais informações utilizamos, para quais finalidades e como você pode exercer seus direitos.',
       sections: [
         {
           heading: '1. Quem somos',
-          body: 'Identificação da instituição responsável pelo tratamento de dados e seus canais oficiais.',
+          body: 'O PORTO FC é um projeto social independente de futebol feminino, atualmente sem CNPJ, com formalização do instituto em andamento. Nayara Santos Sousa Morais é a responsável pelo projeto. Tainara acompanha as inscrições.',
         },
         {
-          heading: '2. Dados coletados e finalidade',
-          body: 'Descrição dos dados solicitados na lista de interesse, das finalidades e da base legal aplicável.',
+          heading: '2. Dados coletados na pré-inscrição',
+          body: 'O formulário solicita categoria, nome completo da atleta, data de nascimento, WhatsApp, experiência no futsal e posição em quadra, quando informada. Na categoria Sub-15/17, solicitamos também nome e WhatsApp do responsável legal.\n\nUtilizamos essas informações para organizar a lista de interesse e as pré-inscrições, identificar a categoria apropriada e entrar em contato sobre a participação. A base legal de cada tratamento deverá ser validada antes da coleta real.',
         },
         {
-          heading: '3. Dados de crianças e adolescentes',
-          body: 'Informações sobre o tratamento de dados de menores e a participação dos responsáveis legais.',
+          heading: '3. Inscrição definitiva e dados de menores',
+          body: 'A ficha oficial é preenchida em uma etapa posterior. Ela pode incluir documentos, endereço, informações escolares e esportivas, saúde, emergência, foto e assinaturas. O envio do formulário inicial não substitui a matrícula.\n\nO responsável legal deve preencher a pré-inscrição de atletas menores e assinar a autorização de participação na etapa oficial. O tratamento deve respeitar o melhor interesse da adolescente.',
         },
         {
-          heading: '4. Armazenamento e compartilhamento',
-          body: 'Prazos de retenção, destinatários e medidas de proteção dos dados.',
+          heading: '4. Uso de imagem e voz',
+          body: 'A autorização para divulgação institucional de fotos e vídeos é solicitada separadamente na ficha oficial. Para menores, também abrange a voz e é assinada pelo responsável legal. A recusa de autorização não impede a participação no projeto.',
         },
         {
-          heading: '5. Seus direitos e contato',
-          body: 'Orientações para solicitações de acesso, correção e demais direitos previstos na LGPD.',
+          heading: '5. Armazenamento e compartilhamento',
+          body: 'A equipe autorizada do Porto utiliza os contatos para acompanhar inscrições. Não há previsão de comercialização ou repasse dos contatos a outras instituições. Os prestadores técnicos de hospedagem, comunicação e armazenamento deverão ser identificados antes da publicação.\n\nO prazo de retenção sugerido para interessadas que não ingressem no projeto é de um mês, ainda sujeito à confirmação. A política final deverá indicar a duração e o procedimento de descarte, considerando eventuais obrigações legais.',
+        },
+        {
+          heading: '6. Segurança e seus direitos',
+          body: 'O acesso aos cadastros deverá ser restrito à equipe autorizada. Você poderá solicitar confirmação de tratamento, acesso, correção e, quando aplicável, eliminação, bloqueio, portabilidade, informações sobre compartilhamento e revogação de consentimento, conforme a LGPD.',
+        },
+        {
+          heading: '7. Contato e atualização da política',
+          body: 'Para questões sobre seus dados, utilize o canal oficial de atendimento do Porto FC. O e-mail institucional e o WhatsApp definitivo estão em definição. O contato provisório será indicado após autorização da responsável.\n\nEsta minuta deverá ser revisada antes de entrar em vigor e sempre que houver mudança relevante no tratamento dos dados.',
         },
       ],
     },
@@ -248,29 +261,33 @@ export const previewContent: LandingContent = {
       slug: 'termos-de-uso',
       eyebrow: 'INSTITUCIONAL',
       title: 'TERMOS DE USO',
-      statusLabel: 'MODELO DE CONTEÚDO · TEXTO A VALIDAR',
+      statusLabel: 'MINUTA · PARA VALIDAÇÃO',
       intro:
-        'Estrutura de referência para os termos de uso do site institucional. O conteúdo definitivo será preenchido após validação institucional.',
+        'Estes termos apresentam as condições de utilização do site do PORTO FC, o funcionamento da lista de interesse e da pré-inscrição, e as principais orientações para participação no projeto.',
       sections: [
         {
-          heading: '1. Objeto e finalidade do site',
-          body: 'Apresentação do caráter informativo e institucional da página pública do Porto FC.',
+          heading: '1. Sobre o Porto FC',
+          body: 'O PORTO FC é um projeto social independente de futebol feminino. Esta página divulga as atividades, as categorias, os contatos e as informações sobre o processo de ingresso. A responsável pelo projeto é Nayara Santos Sousa Morais.',
         },
         {
-          heading: '2. Regras de navegação e uso adequado',
-          body: 'Condições gerais esperadas para utilização dos conteúdos e formulários disponibilizados.',
+          heading: '2. Lista de interesse e pré-inscrição',
+          body: 'A lista de interesse permite receber informações sobre a abertura de inscrições. Quando as inscrições estiverem abertas, a pré-inscrição poderá ser disponibilizada pelo mesmo formulário.\n\nO envio dos dados não confirma matrícula nem garante vaga. Após o contato da equipe, a atleta ou seu responsável deverá preencher a ficha oficial, apresentar as autorizações necessárias e aguardar a homologação.',
         },
         {
-          heading: '3. Propriedade intelectual e uso de imagem',
-          body: 'Diretrizes sobre marcas, escudos, fotografias e materiais editoriais publicados no site.',
+          heading: '3. Categorias e horários',
+          body: 'Sub-15/17: atletas a partir de 14 anos e menores de 18 anos, com treinos às segundas-feiras, das 20h às 22h, na Escola São José.\n\nAdulto: atletas a partir de 18 anos, com treinos às quintas-feiras, das 21h às 22h30, na Escola Centrão. Os endereços completos serão confirmados pela coordenação.',
         },
         {
-          heading: '4. Lista de interesse e processo seletivo',
-          body: 'Esclarecimentos de que o cadastro de interesse será regulado pelos critérios oficiais da equipe responsável.',
+          heading: '4. Participação e convivência',
+          body: 'A inscrição e as atividades da categoria adulta são gratuitas. As condições da categoria juvenil serão informadas pela coordenação.\n\nAs atletas devem respeitar a equipe, colegas e demais participantes, zelar pelos espaços e manter a assiduidade. Mais de duas faltas injustificadas podem levar ao desligamento. Menores precisam de autorização assinada pelo responsável legal.',
         },
         {
-          heading: '5. Atualizações e canais oficiais',
-          body: 'Informações sobre revisão periódica destes termos e canais oficiais de comunicação.',
+          heading: '5. Uso responsável do site',
+          body: 'Forneça informações verdadeiras e atualizadas nos formulários. Não utilize o site para praticar fraudes, enviar conteúdo ofensivo, prejudicar seu funcionamento ou acessar dados de outras pessoas. Os materiais institucionais devem ser utilizados com respeito aos direitos de seus titulares.',
+        },
+        {
+          heading: '6. Privacidade, contato e atualizações',
+          body: 'O tratamento de dados pessoais é explicado na Política de Privacidade. O uso de imagem é tratado em autorização separada na ficha oficial, e não é condição para participar.\n\nDúvidas sobre inscrições e atividades podem ser encaminhadas à coordenação pelos canais oficiais publicados no site. Estes termos serão revisados quando houver alterações no projeto ou no funcionamento da página.',
         },
       ],
     },
@@ -278,25 +295,33 @@ export const previewContent: LandingContent = {
       slug: 'politica-de-cookies',
       eyebrow: 'INSTITUCIONAL',
       title: 'POLÍTICA DE COOKIES',
-      statusLabel: 'MODELO DE CONTEÚDO · TEXTO A VALIDAR',
+      statusLabel: 'MINUTA · PARA VALIDAÇÃO',
       intro:
-        'Estrutura de referência para a política de cookies. A necessidade e o texto definitivo desta página serão confirmados após a definição das tecnologias utilizadas em produção.',
+        'Esta política explica o que são cookies, como tecnologias semelhantes podem ser utilizadas no site do PORTO FC e como você poderá gerenciar suas preferências.',
       sections: [
         {
           heading: '1. O que são cookies',
-          body: 'Explicação introdutória sobre o funcionamento de cookies e tecnologias semelhantes no navegador.',
+          body: 'Cookies são pequenos arquivos armazenados pelo navegador quando você acessa um site. Podem ajudar no funcionamento de páginas, na preservação de preferências e, quando utilizados, na medição de audiência.',
         },
         {
-          heading: '2. Categorias eventualmente utilizadas',
-          body: 'Espaço reservado para detalhar cookies estritamente necessários ou demais categorias, caso venham a ser adotados.',
+          heading: '2. Cookies necessários e tecnologias semelhantes',
+          body: 'Algumas tecnologias podem ser necessárias para oferecer recursos solicitados, preservar segurança ou manter uma sessão autenticada. O formulário de pré-inscrição foi planejado para manter os dados temporariamente em memória durante o preenchimento, sem utilizar cookies para guardar as informações pessoais digitadas.',
         },
         {
-          heading: '3. Gerenciamento de preferências',
-          body: 'Orientações sobre como o visitante poderá gerenciar ou desabilitar cookies diretamente no navegador.',
+          heading: '3. Cookies opcionais',
+          body: 'Cookies analíticos, de publicidade e de personalização não devem ser ativados sem a avaliação de sua finalidade, base legal e, quando aplicável, a escolha do visitante. A existência e a configuração desses recursos ainda serão verificadas no ambiente publicado.',
         },
         {
-          heading: '4. Revisão e contato',
-          body: 'Indicação de atualização desta página conforme evolução técnica do site e canal oficial para dúvidas.',
+          heading: '4. Como gerenciar suas preferências',
+          body: 'Você pode consultar e excluir cookies nas configurações do navegador. Caso sejam utilizados cookies opcionais sujeitos a consentimento, o site deverá permitir aceitá-los ou recusá-los e alterar a escolha posteriormente.',
+        },
+        {
+          heading: '5. Serviços externos e inventário de cookies',
+          body: 'Ao acessar links para serviços como WhatsApp ou Instagram, consulte as políticas dessas plataformas. Antes da publicação definitiva, será verificado se a hospedagem, os scripts e as integrações utilizam cookies ou armazenamento semelhante. A versão final deverá identificar as tecnologias efetivamente usadas, suas finalidades, duração e fornecedores, quando aplicável.',
+        },
+        {
+          heading: '6. Contato e atualização',
+          body: 'Para dúvidas sobre cookies e proteção de dados, utilize os canais oficiais do Porto FC, após confirmação pela coordenação. Consulte também a Política de Privacidade. Esta minuta será atualizada após a auditoria técnica do site.',
         },
       ],
     },

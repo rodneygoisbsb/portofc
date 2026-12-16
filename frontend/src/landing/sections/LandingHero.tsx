@@ -3,8 +3,10 @@ import { LandingCta } from '../ui/LandingCta';
 
 export function LandingHero({
   onInterest,
+  whatsappUrl,
 }: {
   onInterest: () => void;
+  whatsappUrl?: string;
 }) {
   const {
     courtBackground,
@@ -22,7 +24,7 @@ export function LandingHero({
       className="landing-hero"
       aria-labelledby="landing-hero-title"
     >
-      {/* Camadas de fundo independentes (Figma 430:989, 430:1067, 430:1024) */}
+      {/* Camadas de fundo independentes (Figma 430:989, 430:1067, 457:82) */}
       <div className="landing-hero-backdrop" aria-hidden="true">
         <img
           src={courtBackground.src}
@@ -36,10 +38,10 @@ export function LandingHero({
         />
         <div className="landing-hero-court-shade" />
         <div className="landing-hero-shadow-top" />
-        <div className="landing-hero-scrim-desktop" />
+        <div className="landing-hero-shadow-bottom" />
       </div>
 
-      {/* Jogadora recortada independente sem desfoque (Figma 430:1065) */}
+      {/* Duas atletas se abraçando sem desfoque (Figma 454:1477 desktop / 454:1471 mobile) */}
       <div className="landing-hero-player-wrap">
         <img
           src={playerCutout.src}
@@ -52,6 +54,9 @@ export function LandingHero({
           fetchPriority="high"
         />
       </div>
+
+      {/* Degradê de contraste desktop sobreposto à esquerda das atletas (Figma 430:1024) */}
+      <div className="landing-hero-scrim-desktop" aria-hidden="true" />
 
       {/* Degradê vertical de leitura no mobile (Figma 403:47) */}
       <div className="landing-hero-scrim-mobile" aria-hidden="true" />
@@ -75,7 +80,12 @@ export function LandingHero({
               onActivate={onInterest}
               className="landing-hero-cta-primary"
             />
-            <a className="landing-hero-cta-secondary" href="#contato">
+            <a
+              className="landing-hero-cta-secondary"
+              href={whatsappUrl ?? '#contato'}
+              target={whatsappUrl ? '_blank' : undefined}
+              rel={whatsappUrl ? 'noopener noreferrer' : undefined}
+            >
               <img
                 src={whatsappIcon}
                 alt=""
