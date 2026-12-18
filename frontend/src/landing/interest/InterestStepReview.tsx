@@ -1,5 +1,5 @@
 import type { FormEvent } from 'react';
-import { AlertCircle, Check, Loader2 } from 'lucide-react';
+import { AlertCircle, Check, Info, Loader2 } from 'lucide-react';
 import {
   INTEREST_FORM_COPY,
   type InterestCategoryOption,
@@ -14,6 +14,7 @@ export function InterestStepReview({
   values,
   errors,
   submitStatus,
+  submitNoticeMessage,
   submitErrorMessage,
   canSubmit,
   onChangePrivacy,
@@ -25,6 +26,7 @@ export function InterestStepReview({
   values: InterestFormValues;
   errors: InterestFormErrors;
   submitStatus: InterestSubmitStatus;
+  submitNoticeMessage: string | null;
   submitErrorMessage: string | null;
   canSubmit: boolean;
   onChangePrivacy: (checked: boolean) => void;
@@ -138,6 +140,13 @@ export function InterestStepReview({
           </p>
         )}
       </div>
+
+      {submitNoticeMessage && (
+        <div className="interest-notice" role="status" aria-live="polite">
+          <Info size={16} className="interest-notice-icon" aria-hidden="true" />
+          <span>{submitNoticeMessage}</span>
+        </div>
+      )}
 
       {submitErrorMessage && (
         <div className="interest-submit-error" role="alert">

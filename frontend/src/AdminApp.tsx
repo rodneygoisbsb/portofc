@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { warmupAdminBackend } from './services/healthService';
 import { LoginPage } from './components/auth/LoginPage';
 import { Layout } from './components/layout/Layout';
 import { NavTab } from './components/layout/Sidebar';
@@ -56,6 +57,10 @@ function MainApp() {
 }
 
 export default function AdminApp() {
+  useEffect(() => {
+    void warmupAdminBackend();
+  }, []);
+
   return (
     <AuthProvider>
       <MainApp />

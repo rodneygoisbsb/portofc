@@ -8,6 +8,10 @@ import {
 } from 'react';
 import { X } from 'lucide-react';
 import {
+  subscribeBackendAvailability,
+  useFormBackendKeepAlive,
+} from './backend-warmup';
+import {
   getInterestCategoryOption,
   type InterestStepId,
 } from './interest-form-config';
@@ -102,6 +106,9 @@ export function LandingInterestModal({
     finalizeClose();
   }, [finalizeClose, form.isDirty, form.submitStatus, showDiscardConfirm]);
 
+  // Mantém verificação periódica a cada 5 min somente enquanto o formulário está aberto e a aba visível
+  useFormBackendKeepAlive(isOpen);
+
   // Carrega a configuração pública da API sempre que o modal é aberto
   useEffect(() => {
     if (!isOpen) return;
@@ -109,6 +116,16 @@ export function LandingInterestModal({
     void form.loadConfig(controller.signal);
     return () => controller.abort();
   }, [isOpen, form.loadConfig]);
+
+  // Se o backend finalizar o cold start enquanto o modal está aberto, sincroniza a configuração
+  useEffect(() => {
+    if (!isOpen) return;
+    return subscribeBackendAvailability(state => {
+      if (state === 'ready' && form.config.status !== 'ready') {
+        void form.loadConfig();
+      }
+    });
+  }, [isOpen, form.config.status, form.loadConfig]);
 
   // Ciclo de abertura e retorno de foco ao CTA de origem
   useEffect(() => {
@@ -392,6 +409,7 @@ export function LandingInterestModal({
                 values={form.values}
                 errors={form.errors}
                 submitStatus={form.submitStatus}
+                submitNoticeMessage={form.submitNoticeMessage}
                 submitErrorMessage={form.submitErrorMessage}
                 canSubmit={form.canSubmit}
                 onChangePrivacy={form.setAcceptedPrivacy}

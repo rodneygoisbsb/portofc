@@ -18,7 +18,7 @@ function cleanTestPreCadastros(): void {
 }
 
 async function openInterestModal(page: Page): Promise<void> {
-  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   const heroCta = page.locator('#hero button').first();
   await expect(heroCta).toBeVisible();
   await heroCta.click();
@@ -372,7 +372,7 @@ test.describe('PORTO FC — Fluxo E2E de Pré-Cadastro na Landing Page', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
 
     const heroCta = page.locator('#hero button').first();
     await heroCta.focus();

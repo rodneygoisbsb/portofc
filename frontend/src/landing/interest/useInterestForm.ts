@@ -1,5 +1,9 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import {
+  ensureBackendReadyForSubmit,
+  getBackendAvailabilityState,
+} from './backend-warmup';
+import {
   InterestApiError,
   fetchPublicInscricoesConfig,
   generateIdempotencyKey,
@@ -12,6 +16,7 @@ import {
 import {
   INTEREST_CATEGORIES,
   INTEREST_FORM_COPY,
+  PUBLISHED_PRIVACY_POLICY_VERSION,
   type InterestCategoryId,
   type InterestCategoryOption,
   type InterestFormValues,
@@ -84,6 +89,7 @@ export function useInterestForm() {
   const [values, setValues] = useState<InterestFormValues>(INITIAL_VALUES);
   const [errors, setErrors] = useState<InterestFormErrors>({});
   const [submitStatus, setSubmitStatus] = useState<InterestSubmitStatus>('idle');
+  const [submitNoticeMessage, setSubmitNoticeMessage] = useState<string | null>(null);
   const [submitErrorMessage, setSubmitErrorMessage] = useState<string | null>(null);
   const [confirmationMessage, setConfirmationMessage] = useState<string | null>(null);
   const [config, setConfig] = useState<PublicInscricoesConfigState>(DEFAULT_CONFIG_STATE);
@@ -91,6 +97,9 @@ export function useInterestForm() {
   // Mantem chave de idempotencia somente em memoria por operacao (nunca em storage)
   const idempotencyRef = useRef<{ key: string; fingerprint: string } | null>(null);
   const isSubmittingRef = useRef(false);
+  // Versao exata da Politica de Privacidade sobre a qual a usuaria marcou ciencia
+  const acceptedPolicyVersionRef = useRef<string | null>(null);
+  const acceptedPrivacyRef = useRef(false);
 
   const loadConfig = useCallback(async (signal?: AbortSignal) => {
     setConfig(prev => ({ ...prev, status: 'loading', errorMessage: null }));
@@ -108,19 +117,37 @@ export function useInterestForm() {
         categories: mergedCategories,
         errorMessage: null,
       });
+
+      // Se a usuaria ja havia marcado ciencia sobre outra versao (ou sem versao confirmada),
+      // exige nova confirmacao sem substituir silenciosamente.
+      if (
+        acceptedPrivacyRef.current &&
+        acceptedPolicyVersionRef.current !== data.versaoPoliticaPrivacidade
+      ) {
+        acceptedPrivacyRef.current = false;
+        acceptedPolicyVersionRef.current = null;
+        setValues(prev => ({ ...prev, acceptedPrivacy: false }));
+        setErrors(prev => ({
+          ...prev,
+          acceptedPrivacy: `A Política de Privacidade foi atualizada (versão ${data.versaoPoliticaPrivacidade}). Leia novamente e confirme sua ciência para enviar.`,
+        }));
+      }
+
       return data;
     } catch (err) {
       if (err instanceof DOMException && err.name === 'AbortError') {
         return null;
       }
+      const isWarming = getBackendAvailabilityState() === 'warming';
       const message =
         err instanceof InterestApiError
           ? err.message
           : 'Não foi possível verificar a disponibilidade das inscrições.';
+      // Durante cold start / inicialização, permite o preenchimento normalmente sem travar a usuária
       setConfig(prev => ({
         ...prev,
         status: 'error',
-        errorMessage: message,
+        errorMessage: isWarming ? null : message,
       }));
       return null;
     }
@@ -147,10 +174,13 @@ export function useInterestForm() {
     setValues(INITIAL_VALUES);
     setErrors({});
     setSubmitStatus('idle');
+    setSubmitNoticeMessage(null);
     setSubmitErrorMessage(null);
     setConfirmationMessage(null);
     idempotencyRef.current = null;
     isSubmittingRef.current = false;
+    acceptedPolicyVersionRef.current = null;
+    acceptedPrivacyRef.current = false;
   }, []);
 
   const clearFieldError = useCallback((field: InterestFieldName) => {
@@ -235,10 +265,15 @@ export function useInterestForm() {
 
   const setAcceptedPrivacy = useCallback(
     (checked: boolean) => {
+      acceptedPrivacyRef.current = checked;
+      acceptedPolicyVersionRef.current =
+        checked && config.status === 'ready'
+          ? config.versaoPoliticaPrivacidade
+          : null;
       setValues(prev => ({ ...prev, acceptedPrivacy: checked }));
       clearFieldError('acceptedPrivacy');
     },
-    [clearFieldError],
+    [clearFieldError, config.status, config.versaoPoliticaPrivacidade],
   );
 
   const goFromCategoryToDetails = useCallback(() => {
@@ -313,35 +348,108 @@ export function useInterestForm() {
       return false;
     }
 
-    const apiPayload = {
-      categoria: mapCategoryToApi(values.category),
-      nomeAtleta: values.athleteName.trim(),
-      dataNascimento: parsedDate.iso,
-      whatsapp: extractPhoneDigits(values.whatsapp),
-      nomeResponsavel:
-        values.category === 'sub-15-17' ? values.guardianName.trim() : null,
-      declaracaoResponsavel:
-        values.category === 'sub-15-17' ? values.isLegalGuardian : null,
-      possuiExperiencia: values.playedFutsal === 'sim',
-      posicao: mapPositionToApi(values.courtPosition || null),
-      cienciaPrivacidade: values.acceptedPrivacy,
-      versaoPoliticaPrivacidade: config.versaoPoliticaPrivacidade,
-    };
-
-    const fingerprint = JSON.stringify(apiPayload);
-    if (!idempotencyRef.current || idempotencyRef.current.fingerprint !== fingerprint) {
-      idempotencyRef.current = {
-        key: generateIdempotencyKey(),
-        fingerprint,
-      };
-    }
-
     isSubmittingRef.current = true;
     setErrors({});
     setSubmitErrorMessage(null);
+    setSubmitNoticeMessage(null);
     setSubmitStatus('submitting');
 
     try {
+      // Verifica disponibilidade do backend antes do envio (tolerando cold start do Render)
+      const health = await ensureBackendReadyForSubmit({
+        onWarming: () => {
+          setSubmitNoticeMessage('Estamos preparando o sistema. Aguarde um instante.');
+        },
+      });
+
+      if (!health.ok) {
+        setSubmitNoticeMessage(null);
+        setSubmitStatus('error');
+        setSubmitErrorMessage(
+          'O sistema está temporariamente indisponível no momento. Seus dados foram mantidos; tente enviar novamente em instantes.',
+        );
+        return false;
+      }
+
+      let activePolicyVersion = config.versaoPoliticaPrivacidade;
+      if (config.status !== 'ready') {
+        const refreshed = await loadConfig();
+        if (!refreshed) {
+          // Interrompe o envio se nao houver configuracao publica valida (nao usa fallback/padrao)
+          setSubmitNoticeMessage(null);
+          setSubmitStatus('error');
+          setSubmitErrorMessage(
+            'Não foi possível validar as configurações atuais de inscrição. Seus dados foram mantidos; tente enviar novamente em instantes.',
+          );
+          return false;
+        }
+        activePolicyVersion = refreshed.versaoPoliticaPrivacidade;
+        if (!refreshed.habilitado) {
+          setSubmitNoticeMessage(null);
+          setSubmitStatus('error');
+          setSubmitErrorMessage(INTEREST_FORM_COPY.disabledNotice);
+          return false;
+        }
+      }
+
+      // Se a API exigir uma versão cujo documento ainda não está publicado no site,
+      // bloqueia consentimento viciado sobre texto desatualizado.
+      if (activePolicyVersion !== PUBLISHED_PRIVACY_POLICY_VERSION) {
+        acceptedPrivacyRef.current = false;
+        acceptedPolicyVersionRef.current = null;
+        setValues(prev => ({ ...prev, acceptedPrivacy: false }));
+        setErrors({
+          acceptedPrivacy: `A Política de Privacidade foi atualizada (${activePolicyVersion}), mas o documento exibido nesta página ainda corresponde à versão ${PUBLISHED_PRIVACY_POLICY_VERSION}. Recarregue a página para ler o texto atualizado.`,
+        });
+        setSubmitNoticeMessage(null);
+        setSubmitStatus('error');
+        setSubmitErrorMessage(
+          'A Política de Privacidade foi atualizada. Recarregue a página para ler o documento vigente antes de confirmar sua ciência.',
+        );
+        return false;
+      }
+
+      // Nunca substitui silenciosamente a versao da Politica de Privacidade no payload:
+      // exige nova confirmacao caso a versao vigente difira da versao aceita pela usuaria.
+      if (acceptedPolicyVersionRef.current !== activePolicyVersion) {
+        acceptedPrivacyRef.current = false;
+        acceptedPolicyVersionRef.current = null;
+        setValues(prev => ({ ...prev, acceptedPrivacy: false }));
+        setErrors({
+          acceptedPrivacy: `A Política de Privacidade foi atualizada (versão ${activePolicyVersion}). Leia novamente e confirme sua ciência para enviar.`,
+        });
+        setSubmitNoticeMessage(null);
+        setSubmitStatus('error');
+        setSubmitErrorMessage(
+          `A Política de Privacidade foi atualizada para a versão ${activePolicyVersion}. Confirme novamente sua ciência para concluir o envio.`,
+        );
+        return false;
+      }
+
+      const apiPayload = {
+        categoria: mapCategoryToApi(values.category),
+        nomeAtleta: values.athleteName.trim(),
+        dataNascimento: parsedDate.iso,
+        whatsapp: extractPhoneDigits(values.whatsapp),
+        nomeResponsavel:
+          values.category === 'sub-15-17' ? values.guardianName.trim() : null,
+        declaracaoResponsavel:
+          values.category === 'sub-15-17' ? values.isLegalGuardian : null,
+        possuiExperiencia: values.playedFutsal === 'sim',
+        posicao: mapPositionToApi(values.courtPosition || null),
+        cienciaPrivacidade: values.acceptedPrivacy,
+        versaoPoliticaPrivacidade: activePolicyVersion,
+      };
+
+      const fingerprint = JSON.stringify(apiPayload);
+      if (!idempotencyRef.current || idempotencyRef.current.fingerprint !== fingerprint) {
+        idempotencyRef.current = {
+          key: generateIdempotencyKey(),
+          fingerprint,
+        };
+      }
+
+      setSubmitNoticeMessage(null);
       const result = await postPreCadastro(idempotencyRef.current.key, apiPayload);
       setConfirmationMessage(result.data.mensagem || null);
       setSubmitStatus('success');
@@ -349,6 +457,7 @@ export function useInterestForm() {
       setStep('confirmation');
       return true;
     } catch (err) {
+      setSubmitNoticeMessage(null);
       setSubmitStatus('error');
 
       if (err instanceof InterestApiError) {
@@ -372,20 +481,37 @@ export function useInterestForm() {
         }
 
         if (err.status === 409) {
-          idempotencyRef.current = null;
           if (err.code === 'VERSAO_POLITICA_DESATUALIZADA') {
-            await loadConfig();
+            idempotencyRef.current = null;
+            acceptedPrivacyRef.current = false;
+            acceptedPolicyVersionRef.current = null;
+            const refreshed = await loadConfig();
             setValues(prev => ({ ...prev, acceptedPrivacy: false }));
+            const nextVersion = refreshed?.versaoPoliticaPrivacidade;
+            const versionMismatchWithPublished =
+              Boolean(nextVersion) && nextVersion !== PUBLISHED_PRIVACY_POLICY_VERSION;
+
+            if (versionMismatchWithPublished) {
+              setErrors({
+                acceptedPrivacy: `A Política de Privacidade foi atualizada (${nextVersion}), mas o documento exibido nesta página ainda corresponde à versão ${PUBLISHED_PRIVACY_POLICY_VERSION}. Recarregue a página para ler o texto atualizado.`,
+              });
+              setSubmitErrorMessage(
+                'A Política de Privacidade foi atualizada. Recarregue a página para ler o documento vigente antes de confirmar sua ciência.',
+              );
+              return false;
+            }
+
+            const versionHint = nextVersion ? ` (versão ${nextVersion})` : '';
             setErrors({
-              acceptedPrivacy:
-                'A Política de Privacidade foi atualizada. Leia novamente e confirme sua ciência para enviar.',
+              acceptedPrivacy: `A Política de Privacidade foi atualizada${versionHint}. Leia novamente e confirme sua ciência para enviar.`,
             });
             setSubmitErrorMessage(
-              'A versão da Política de Privacidade foi atualizada. Confirme novamente sua ciência para concluir o envio.',
+              `A versão da Política de Privacidade foi atualizada${versionHint}. Confirme novamente sua ciência para concluir o envio.`,
             );
             return false;
           }
 
+          idempotencyRef.current = null;
           setSubmitErrorMessage(
             'Esta tentativa entrou em conflito com um envio anterior. Revise os dados e tente enviar novamente.',
           );
@@ -428,6 +554,7 @@ export function useInterestForm() {
     errors,
     config,
     submitStatus,
+    submitNoticeMessage,
     submitErrorMessage,
     confirmationMessage,
     isDirty,

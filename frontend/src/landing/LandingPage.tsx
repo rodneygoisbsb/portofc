@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { previewContent } from './data/landing-content';
 import { useLandingSmoothScroll } from './hooks/useLandingSmoothScroll';
+import { warmupBackendOnLandingOpen } from './interest/backend-warmup';
 import { LandingInterestModal } from './interest/LandingInterestModal';
 import { LandingBenefits } from './sections/LandingBenefits';
 import { LandingCategories } from './sections/LandingCategories';
@@ -35,6 +36,10 @@ export function LandingPage({
   const [isInterestOpen, setIsInterestOpen] = useState(false);
 
   useLandingSmoothScroll();
+
+  useEffect(() => {
+    warmupBackendOnLandingOpen();
+  }, []);
 
   useEffect(() => {
     const previousTitle = document.title;
