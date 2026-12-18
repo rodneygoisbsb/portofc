@@ -3,6 +3,58 @@ Você é um Arquiteto de Software e Engenheiro Full-Stack Senior especializado e
 Seu objetivo é implementar o MVP funcional, robusto e com acabamento visual de alto padrão da plataforma administrativa da ONG esportiva "PORTO FC" (escola de futebol e futsal).
 
 ====================================================================
+CONTEXTO, GOVERNANÇA E QUALIDADE
+====================================================================
+O PORTO FC é um projeto real e também faz parte da formação prática do responsável pelo projeto em desenvolvimento de software e Quality Assurance (QA). Os agentes de IA apoiam o desenvolvimento e a qualidade, preservando a participação ativa do responsável.
+
+### Prioridade atual
+
+- Entregue primeiro a landing page do PORTO FC para divulgação, com o formulário de pré-cadastro integrado ao backend e validado.
+- Habilite a coleta real somente após a aprovação das condições institucionais e de privacidade e a existência de um fluxo seguro de acompanhamento dos cadastros.
+- Desenvolva a autenticação e os demais módulos administrativos em etapas posteriores.
+
+### Fluxo de desenvolvimento
+
+1. Levantamento de requisitos.
+2. Definição das regras de negócio.
+3. Planejamento técnico.
+4. Aprovação do escopo.
+5. Implementação.
+6. Code review.
+7. Testes manuais e/ou automatizados.
+8. Correção de defeitos.
+9. Retestes e regressão.
+10. Aprovação de QA.
+11. Homologação.
+12. Publicação autorizada.
+
+Simplifique o fluxo somente com autorização do responsável pelo projeto, especialmente em entregas urgentes.
+
+### Participação do responsável pelo projeto
+
+- O responsável participa das decisões de negócio, da aprovação visual, dos testes manuais, da revisão funcional e da homologação. Sua prática de QA inclui análise de requisitos, testes de API, consultas SQL, identificação de defeitos, retestes e regressão.
+- Em sessões de mentoria, conduza o trabalho de forma didática e deixe o responsável executar os testes e interpretar os resultados.
+- Quando o responsável pedir agilidade, concentre-se na automação e na resolução objetiva das tarefas autorizadas.
+
+### Estratégia de testes
+
+- Use testes manuais e automatizados como práticas complementares. Conforme a arquitetura existente, organize a automação em testes unitários, de integração, de API, de banco de dados, de componentes frontend, E2E com Playwright e de regressão.
+- Priorize testes reutilizáveis, determinísticos, objetivos e versionados no próprio repositório. Reaproveite a cobertura existente antes de criar novos testes e evite duplicação e complexidade desnecessária.
+
+### Autorização para execução de testes automatizados
+
+- Execute testes automatizados somente com autorização explícita do responsável. A implementação de uma funcionalidade não concede autorização para executar testes, e a autorização de uma tarefa não se estende às próximas. Se a tarefa já trouxer autorização expressa, use-a sem solicitar nova aprovação.
+- Execute somente as suítes pertinentes ao escopo autorizado. Repita uma suíte já executada somente quando houver necessidade técnica.
+- Exija aprovação para configurar hooks, watchers, agendamentos ou pipelines que executem testes automaticamente.
+- Nunca execute testes que persistam dados em ambientes de produção.
+
+### Economia de tokens na automação
+
+- Prefira scripts e testes convencionais versionados para cenários repetitivos e use os comandos documentados para executar as suítes.
+- Resuma os resultados com as quantidades de testes aprovados, reprovados e ignorados e a duração da execução.
+- Investigue os logs em detalhe somente quando houver falhas. Use um resumo sempre que for suficiente.
+
+====================================================================
 ESTRUTURA DE REPOSITÓRIO & AMBIENTE
 ====================================================================
 - O repositório Git local já foi inicializado manualmente com o arquivo de contexto.
@@ -155,3 +207,14 @@ Para todas as seções da landing page (`frontend/src/components/landing/`), sig
      * **Sub-15/17:** atletas de **14 a 17 anos**; treinos às **segundas-feiras, das 20h às 22h**, na **Escola São José** (condições da categoria juvenil pendentes de confirmação; menores exigem autorização assinada pelo responsável legal na matrícula definitiva).
      * **Adulto:** atletas a partir de **18 anos**; treinos às **quintas-feiras, das 21h às 22h30**, na **Escola Centrão** (categoria adulta gratuita).
      * Assiduidade: mais de duas faltas injustificadas podem resultar no desligamento.
+
+====================================================================
+MÓDULO DE PRÉ-CADASTRO v1.0 (BACKEND — DECISÕES APROVADAS)
+====================================================================
+- **Migrações e Banco:** Esquema controlado exclusivamente por **Flyway** (`backend/src/main/resources/db/migration/`) com `spring.flyway.baseline-on-migrate=false` e `spring.jpa.hibernate.ddl-auto=validate`. Nunca versionar credenciais em `application.properties`; utilizar variáveis de ambiente (`DB_URL`, `DB_USERNAME`, `DB_PASSWORD`) e manter a coleta desabilitada por padrão (`app.inscricoes.habilitado=false`).
+- **Modelagem:** Tabelas `pre_cadastros` (UUID, `chave_idempotencia` UNIQUE, sem unicidade em `whatsapp`, dados de responsável obrigatórios para `SUB_15_17` e nulos para `ADULTO`) e `pre_cadastro_historico` (auditoria de transições de status). Enums próprios (`CategoriaPreCadastro`, `TipoPreCadastro`, `PosicaoAtleta`, `StatusPreCadastro`), preservando `CategoriaAluno` intacto.
+- **API Pública:** `GET /api/publico/inscricoes/config` e `POST /api/publico/pre-cadastros` (cabeçalho obrigatório `Idempotency-Key` UUID; `201 Created` na criação, `200 OK` no replay idempotente com mesmo conteúdo, `409 Conflict` em conteúdo divergente ou versão desatualizada da Política de Privacidade, `429 Too Many Requests` via `PreCadastroRateLimitFilter`, `503 Service Unavailable` quando desabilitado; resposta genérica sem expor PII).
+- **Integração Frontend (Landing):** `frontend/src/landing/interest/interest-api.ts` consome a API real usando `VITE_PUBLIC_API_BASE_URL` (ou proxy `/api` em desenvolvimento/preview), gerando `Idempotency-Key` em memória por operação (sem armazenar PII em `localStorage`, `sessionStorage` ou logs) e consumindo categorias, faixas etárias, disponibilidade e versão da política diretamente do backend.
+- **Isolamento de Testes:** Utilizar banco PostgreSQL dedicado (`portofc_test`) para testes automatizados (Maven e Playwright `npm run test:e2e`), preservando registros manuais de `portofc_db`.
+- **Status e Homologação:** Todo pré-cadastro inicia em `RECEBIDO`; a transição para `MATRICULADO` e o vínculo com `Aluno` permanecem bloqueados nesta fase até a homologação definitiva.
+- **Endpoints Administrativos (`/api/admin/pre-cadastros/**`):** Bloqueados por `AdminPreCadastroSecurityFilter` (`401 Unauthorized`) até a implementação de autenticação e autorização reais no servidor (Spring Security). Nunca improvisar chaves administrativas nem expor registros pessoais publicamente.

@@ -104,9 +104,10 @@ export const INTEREST_CATEGORIES: readonly InterestCategoryOption[] = [
 
 export function getInterestCategoryOption(
   category: InterestCategoryId | null,
+  categories: readonly InterestCategoryOption[] = INTEREST_CATEGORIES,
 ): InterestCategoryOption | undefined {
   if (!category) return undefined;
-  return INTEREST_CATEGORIES.find(item => item.id === category);
+  return categories.find(item => item.id === category);
 }
 
 export const INTEREST_FORM_COPY = {
@@ -115,8 +116,8 @@ export const INTEREST_FORM_COPY = {
     'O preenchimento deve ser feito pelo responsável legal da atleta menor de idade.',
   guardianDeclaration: 'Declaro ser responsável legal pela atleta.',
   privacyPolicyPath: '/politica-de-privacidade',
-  demoBanner:
-    'Modo demonstração — simulação local. Nenhum dado pessoal foi enviado ou armazenado.',
+  disabledNotice:
+    'As inscrições e a lista de interesse estão temporariamente indisponíveis no momento.',
   confirmationDescription:
     'Recebemos seu interesse. A equipe do Porto poderá entrar em contato pelo WhatsApp informado.',
   confirmationNotice:
@@ -124,14 +125,3 @@ export const INTEREST_FORM_COPY = {
   submitErrorFallback:
     'Não foi possível concluir o envio agora. Verifique sua conexão e tente novamente.',
 } as const;
-
-/**
- * Ponto de integração futuro com a API oficial de lista de interesse / pré-inscrição.
- * Nesta etapa, executa apenas simulação local sem envio nem armazenamento real.
- */
-export async function submitInterestApplication(
-  _payload: InterestSubmissionPayload,
-): Promise<{ ok: true; simulated: true }> {
-  await new Promise(resolve => window.setTimeout(resolve, 650));
-  return { ok: true, simulated: true };
-}

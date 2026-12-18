@@ -102,6 +102,14 @@ export function LandingInterestModal({
     finalizeClose();
   }, [finalizeClose, form.isDirty, form.submitStatus, showDiscardConfirm]);
 
+  // Carrega a configuração pública da API sempre que o modal é aberto
+  useEffect(() => {
+    if (!isOpen) return;
+    const controller = new AbortController();
+    void form.loadConfig(controller.signal);
+    return () => controller.abort();
+  }, [isOpen, form.loadConfig]);
+
   // Ciclo de abertura e retorno de foco ao CTA de origem
   useEffect(() => {
     if (isOpen) {
@@ -255,7 +263,10 @@ export function LandingInterestModal({
   if (!isRendered) return null;
 
   const progress = getStepProgress(form.step);
-  const selectedCategoryOption = getInterestCategoryOption(form.values.category);
+  const selectedCategoryOption = getInterestCategoryOption(
+    form.values.category,
+    form.config.categories,
+  );
 
   return (
     <div
@@ -335,8 +346,12 @@ export function LandingInterestModal({
             {form.step === 'category' && (
               <InterestStepCategory
                 titleId={titleId}
+                categories={form.config.categories}
+                habilitado={form.config.habilitado}
+                configErrorMessage={form.config.errorMessage}
                 selectedCategory={form.values.category}
                 error={form.errors.category}
+                onRetryConfig={() => void form.loadConfig()}
                 onSelect={form.selectCategory}
                 onContinue={form.goFromCategoryToDetails}
               />
@@ -388,6 +403,7 @@ export function LandingInterestModal({
             {form.step === 'confirmation' && (
               <InterestStepConfirmation
                 titleId={titleId}
+                message={form.confirmationMessage}
                 onClose={finalizeClose}
               />
             )}

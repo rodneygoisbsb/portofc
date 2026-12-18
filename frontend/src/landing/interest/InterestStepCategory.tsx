@@ -1,20 +1,28 @@
-import { AlertCircle, Check } from 'lucide-react';
+import { AlertCircle, Check, Info } from 'lucide-react';
 import {
-  INTEREST_CATEGORIES,
   INTEREST_FORM_COPY,
   type InterestCategoryId,
+  type InterestCategoryOption,
 } from './interest-form-config';
 
 export function InterestStepCategory({
   titleId,
+  categories,
+  habilitado,
+  configErrorMessage,
   selectedCategory,
   error,
+  onRetryConfig,
   onSelect,
   onContinue,
 }: {
   titleId: string;
+  categories: readonly InterestCategoryOption[];
+  habilitado: boolean;
+  configErrorMessage: string | null;
   selectedCategory: InterestCategoryId | null;
   error?: string;
+  onRetryConfig: () => void;
   onSelect: (category: InterestCategoryId) => void;
   onContinue: () => void;
 }) {
@@ -27,13 +35,36 @@ export function InterestStepCategory({
         Selecione a categoria que deseja integrar.
       </p>
 
+      {!habilitado && (
+        <div className="interest-notice" role="status" aria-live="polite">
+          <Info size={16} className="interest-notice-icon" aria-hidden="true" />
+          <span>{INTEREST_FORM_COPY.disabledNotice}</span>
+        </div>
+      )}
+
+      {habilitado && configErrorMessage && (
+        <div className="interest-submit-error" role="alert">
+          <AlertCircle size={16} aria-hidden="true" />
+          <span>
+            {configErrorMessage}{' '}
+            <button
+              type="button"
+              className="interest-inline-link"
+              onClick={onRetryConfig}
+            >
+              Tentar novamente
+            </button>
+          </span>
+        </div>
+      )}
+
       <div
         className="interest-category-grid"
         role="radiogroup"
         aria-labelledby={titleId}
         aria-invalid={Boolean(error)}
       >
-        {INTEREST_CATEGORIES.map(option => {
+        {categories.map(option => {
           const isSelected = selectedCategory === option.id;
           return (
             <button
@@ -43,6 +74,7 @@ export function InterestStepCategory({
               aria-checked={isSelected}
               className="interest-category-card"
               data-selected={isSelected ? 'true' : 'false'}
+              disabled={!habilitado}
               onClick={() => onSelect(option.id)}
             >
               <span className="interest-category-card-top">
@@ -73,7 +105,7 @@ export function InterestStepCategory({
         <button
           type="button"
           className="interest-btn interest-btn--primary"
-          disabled={!selectedCategory}
+          disabled={!habilitado || !selectedCategory}
           onClick={onContinue}
         >
           <span>CONTINUAR</span>

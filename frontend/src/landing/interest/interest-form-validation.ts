@@ -1,7 +1,9 @@
 import {
   COURT_POSITIONS,
+  INTEREST_CATEGORIES,
   getInterestCategoryOption,
   type InterestCategoryId,
+  type InterestCategoryOption,
   type InterestFormValues,
 } from './interest-form-config';
 
@@ -118,6 +120,7 @@ export function validateFullName(
 export function validateBirthDateForCategory(
   value: string,
   category: InterestCategoryId,
+  categories: readonly InterestCategoryOption[] = INTEREST_CATEGORIES,
 ): string | undefined {
   if (!value.trim()) {
     return 'Informe a data de nascimento.';
@@ -134,18 +137,18 @@ export function validateBirthDateForCategory(
   }
 
   const age = calculateAgeYears(parsed, today);
-  const categoryConfig = getInterestCategoryOption(category);
+  const categoryConfig = getInterestCategoryOption(category, categories);
   if (!categoryConfig) return undefined;
 
   if (category === 'adulto' && age < categoryConfig.minAge) {
-    return 'A categoria Adulto é destinada a atletas a partir de 18 anos.';
+    return `A categoria Adulto é destinada a atletas a partir de ${categoryConfig.minAge} anos.`;
   }
 
   if (
     category === 'sub-15-17' &&
     (age < categoryConfig.minAge || age > categoryConfig.maxAge)
   ) {
-    return 'A categoria Sub-15/17 é destinada a atletas de 14 a 17 anos.';
+    return `A categoria Sub-15/17 é destinada a atletas de ${categoryConfig.minAge} a ${categoryConfig.maxAge} anos.`;
   }
 
   if (age > categoryConfig.maxAge) {
@@ -174,9 +177,12 @@ export function validateBrazilianPhone(value: string): string | undefined {
   return undefined;
 }
 
-export function validateDetailsStep(values: InterestFormValues): InterestFormErrors {
+export function validateDetailsStep(
+  values: InterestFormValues,
+  categories: readonly InterestCategoryOption[] = INTEREST_CATEGORIES,
+): InterestFormErrors {
   const errors: InterestFormErrors = {};
-  const categoryConfig = getInterestCategoryOption(values.category);
+  const categoryConfig = getInterestCategoryOption(values.category, categories);
 
   if (!categoryConfig || !values.category) {
     errors.category = 'Selecione uma categoria para continuar.';
@@ -192,6 +198,7 @@ export function validateDetailsStep(values: InterestFormValues): InterestFormErr
   const birthDateError = validateBirthDateForCategory(
     values.birthDate,
     values.category,
+    categories,
   );
   if (birthDateError) errors.birthDate = birthDateError;
 
@@ -231,9 +238,12 @@ export function validateProfileStep(values: InterestFormValues): InterestFormErr
   return errors;
 }
 
-export function validateReviewStep(values: InterestFormValues): InterestFormErrors {
+export function validateReviewStep(
+  values: InterestFormValues,
+  categories: readonly InterestCategoryOption[] = INTEREST_CATEGORIES,
+): InterestFormErrors {
   const errors: InterestFormErrors = {
-    ...validateDetailsStep(values),
+    ...validateDetailsStep(values, categories),
     ...validateProfileStep(values),
   };
 
