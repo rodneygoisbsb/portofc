@@ -76,7 +76,8 @@ export const PerfilModule: React.FC = () => {
         };
 
         if (novaSenha) {
-          updatePayload.senhaHash = novaSenha;
+          setErrorMsg('A alteração de senha deve ser realizada pela administração no servidor.');
+          return;
         }
 
         authService.updateAccount(user.id, updatePayload);
