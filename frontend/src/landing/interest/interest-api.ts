@@ -98,7 +98,10 @@ const BACKEND_FIELD_MAP: Record<string, InterestFieldName> = {
 export function getPublicApiBaseUrl(): string {
   const configured = import.meta.env.VITE_PUBLIC_API_BASE_URL;
   if (typeof configured === 'string' && configured.trim().length > 0) {
-    return configured.trim().replace(/\/+$/, '');
+    return configured
+      .trim()
+      .replace(/\/+$/, '')
+      .replace(/\/api$/i, '');
   }
   return '';
 }
