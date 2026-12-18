@@ -18,6 +18,8 @@
 		<java.version>17</java.version>
 		<!-- Versão do Lombok compatível com JDK 25 -->
 		<lombok.version>1.18.42</lombok.version>
+		<!-- Flyway 10.22.0 adiciona suporte oficial ao PostgreSQL 17 (Supabase 17.12) -->
+		<flyway.version>10.22.0</flyway.version>
 	</properties>
 
 	<dependencies>
