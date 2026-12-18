@@ -10,21 +10,24 @@ export interface BackendHealthCheckResult {
   transient: boolean;
 }
 
-/** Timeout por tentativa compatível com cold start do plano gratuito do Render (~1 min). */
-export const COLD_START_TIMEOUT_MS = 65_000;
-/** Orçamento total máximo de espera compartilhado entre retentativas durante o envio (~90 s). */
-export const SUBMIT_TOTAL_WAIT_BUDGET_MS = 90_000;
+/** Timeout por tentativa individual para evitar conexões presas sem abortar o ciclo inteiro. */
+export const PER_ATTEMPT_TIMEOUT_MS = 45_000;
+/** Orçamento total de espera para cold start do plano gratuito do Render (até 240 s). */
+export const WARMUP_TOTAL_BUDGET_MS = 240_000;
+/** Limite explícito de tentativas dentro de um mesmo ciclo de aquecimento (cobre até ~232 s mesmo com 503 imediato). */
+export const MAX_WARMUP_ATTEMPTS = 16;
 /** Intervalo periódico de verificação enquanto o formulário está aberto e a aba visível (5 min). */
 export const FORM_KEEP_ALIVE_INTERVAL_MS = 5 * 60 * 1000;
 /** Janela de deduplicação para evitar disparos duplicados no React Strict Mode. */
 const INITIAL_WARMUP_DEDUP_MS = 15_000;
 /** Janela em que uma resposta 200 válida recente dispensa novo health check antes do envio. */
 const READY_FRESHNESS_MS = 4 * 60 * 1000;
-/** Intervalos progressivos entre retentativas para falhas transitórias. */
-const PROGRESSIVE_RETRY_DELAYS_MS = [1_000, 2_000, 4_000, 8_000, 10_000] as const;
+/** Backoff progressivo entre retentativas para falhas transitórias (502/503/504/rede/HTML intermediário). */
+const PROGRESSIVE_RETRY_DELAYS_MS = [2_000, 4_000, 6_000, 10_000, 15_000, 15_000, 20_000] as const;
 
 let currentState: BackendAvailabilityState = 'idle';
-let inFlightCheck: Promise<BackendHealthCheckResult> | null = null;
+let inFlightSingleCheck: Promise<BackendHealthCheckResult> | null = null;
+let inFlightWarmupCycle: Promise<BackendHealthCheckResult> | null = null;
 let lastSuccessAt: number | null = null;
 let lastInitialWarmupAt: number | null = null;
 
@@ -72,19 +75,27 @@ function isTransientHttpStatus(status: number): boolean {
   return status === 0 || status === 429 || status === 502 || status === 503 || status === 504;
 }
 
+function sleep(ms: number): Promise<void> {
+  return new Promise(resolve => window.setTimeout(resolve, ms));
+}
+
 /**
- * Executa GET /api/health com deduplicação single-flight e validação estrita:
+ * Executa uma única sondagem GET /api/health com deduplicação single-flight e validação estrita:
  * considera disponível somente mediante HTTP 200, Content-Type JSON e status/database UP.
+ * Respostas HTML intermediárias (ex.: Render acordando), JSON inválido ou database DOWN
+ * nunca representam disponibilidade.
  */
 export function checkBackendHealth(options?: {
   force?: boolean;
   timeoutMs?: number;
+  keepWarmingStateOnTransient?: boolean;
 }): Promise<BackendHealthCheckResult> {
   const force = options?.force ?? false;
-  const timeoutMs = Math.max(100, options?.timeoutMs ?? COLD_START_TIMEOUT_MS);
+  const timeoutMs = Math.max(100, options?.timeoutMs ?? PER_ATTEMPT_TIMEOUT_MS);
+  const keepWarmingStateOnTransient = options?.keepWarmingStateOnTransient ?? false;
 
-  if (inFlightCheck) {
-    return inFlightCheck;
+  if (inFlightSingleCheck) {
+    return inFlightSingleCheck;
   }
 
   if (!force && isBackendRecentlyReady()) {
@@ -98,6 +109,13 @@ export function checkBackendHealth(options?: {
   const timeoutId = window.setTimeout(() => controller.abort(), timeoutMs);
 
   const requestPromise = (async (): Promise<BackendHealthCheckResult> => {
+    const finishFailure = (status: number, transient: boolean): BackendHealthCheckResult => {
+      const nextState: BackendAvailabilityState =
+        transient && keepWarmingStateOnTransient ? 'warming' : 'unavailable';
+      setAvailabilityState(nextState);
+      return { ok: false, status, state: nextState, transient };
+    };
+
     try {
       const response = await fetch(url, {
         method: 'GET',
@@ -109,17 +127,15 @@ export function checkBackendHealth(options?: {
       const contentType = response.headers.get('content-type');
       if (response.status === 200) {
         if (!isJsonContentType(contentType)) {
-          // Resposta 200 HTML/texto (ex.: página intermediária de proxy/cold start) não representa disponibilidade
-          setAvailabilityState('unavailable');
-          return { ok: false, status: 200, state: 'unavailable', transient: true };
+          // Resposta 200 HTML/texto (ex.: página intermediária do Render) não representa disponibilidade
+          return finishFailure(200, true);
         }
 
         let payload: unknown;
         try {
           payload = await response.json();
         } catch {
-          setAvailabilityState('unavailable');
-          return { ok: false, status: 200, state: 'unavailable', transient: true };
+          return finishFailure(200, true);
         }
 
         if (isValidUpPayload(payload)) {
@@ -128,28 +144,97 @@ export function checkBackendHealth(options?: {
           return { ok: true, status: 200, state: 'ready', transient: false };
         }
 
-        setAvailabilityState('unavailable');
-        return { ok: false, status: 200, state: 'unavailable', transient: true };
+        return finishFailure(200, true);
+      }
+
+      return finishFailure(response.status, isTransientHttpStatus(response.status));
+    } catch {
+      return finishFailure(0, true);
+    } finally {
+      window.clearTimeout(timeoutId);
+      inFlightSingleCheck = null;
+    }
+  })();
+
+  inFlightSingleCheck = requestPromise;
+  return requestPromise;
+}
+
+/**
+ * Executa um ciclo completo de aquecimento single-flight com orçamento total de até 240 s,
+ * limite de tentativas e backoff progressivo para falhas transitórias (timeout, rede,
+ * 502/503/504 ou 200 HTML intermediário). Reutilizado tanto pela abertura da landing
+ * quanto pelo envio do formulário, evitando requisições concorrentes ou conflitantes.
+ */
+function runWarmupCycle(options?: {
+  totalBudgetMs?: number;
+  maxAttempts?: number;
+}): Promise<BackendHealthCheckResult> {
+  if (isBackendRecentlyReady()) {
+    return Promise.resolve({ ok: true, status: 200, state: 'ready', transient: false });
+  }
+
+  if (inFlightWarmupCycle) {
+    return inFlightWarmupCycle;
+  }
+
+  const totalBudgetMs = options?.totalBudgetMs ?? WARMUP_TOTAL_BUDGET_MS;
+  const maxAttempts = options?.maxAttempts ?? MAX_WARMUP_ATTEMPTS;
+  const deadline = Date.now() + totalBudgetMs;
+
+  setAvailabilityState('warming');
+
+  const cyclePromise = (async (): Promise<BackendHealthCheckResult> => {
+    let lastResult: BackendHealthCheckResult = {
+      ok: false,
+      status: 0,
+      state: 'unavailable',
+      transient: true,
+    };
+
+    try {
+      for (let attemptIndex = 0; attemptIndex < maxAttempts; attemptIndex += 1) {
+        const remainingMs = deadline - Date.now();
+        if (remainingMs < 100) {
+          break;
+        }
+
+        const isLastAttempt = attemptIndex === maxAttempts - 1;
+        lastResult = await checkBackendHealth({
+          force: attemptIndex > 0,
+          timeoutMs: Math.min(PER_ATTEMPT_TIMEOUT_MS, remainingMs),
+          keepWarmingStateOnTransient: !isLastAttempt,
+        });
+
+        if (lastResult.ok || !lastResult.transient) {
+          return lastResult;
+        }
+
+        const remainingAfterAttempt = deadline - Date.now();
+        const baseDelay =
+          PROGRESSIVE_RETRY_DELAYS_MS[
+            Math.min(attemptIndex, PROGRESSIVE_RETRY_DELAYS_MS.length - 1)
+          ];
+        if (isLastAttempt || remainingAfterAttempt <= baseDelay) {
+          break;
+        }
+
+        await sleep(baseDelay);
       }
 
       setAvailabilityState('unavailable');
       return {
+        ...lastResult,
         ok: false,
-        status: response.status,
         state: 'unavailable',
-        transient: isTransientHttpStatus(response.status),
       };
-    } catch {
-      setAvailabilityState('unavailable');
-      return { ok: false, status: 0, state: 'unavailable', transient: true };
     } finally {
-      window.clearTimeout(timeoutId);
-      inFlightCheck = null;
+      inFlightWarmupCycle = null;
     }
   })();
 
-  inFlightCheck = requestPromise;
-  return requestPromise;
+  inFlightWarmupCycle = cyclePromise;
+  return cyclePromise;
 }
 
 /**
@@ -158,22 +243,18 @@ export function checkBackendHealth(options?: {
  */
 export function warmupBackendOnLandingOpen(): void {
   const now = Date.now();
-  if (inFlightCheck) return;
+  if (inFlightWarmupCycle || inFlightSingleCheck) return;
   if (lastInitialWarmupAt !== null && now - lastInitialWarmupAt < INITIAL_WARMUP_DEDUP_MS) {
     return;
   }
   lastInitialWarmupAt = now;
-  void checkBackendHealth({ force: false, timeoutMs: COLD_START_TIMEOUT_MS });
-}
-
-function sleep(ms: number): Promise<void> {
-  return new Promise(resolve => window.setTimeout(resolve, ms));
+  void runWarmupCycle();
 }
 
 /**
- * Garante que o backend esteja disponível antes de enviar o pré-cadastro,
- * compartilhando um orçamento total de ~90 s entre retentativas com backoff progressivo
- * apenas para falhas transitórias. Erros permanentes (4xx exceto 429) interrompem de imediato.
+ * Garante que o backend esteja disponível antes de enviar o pré-cadastro.
+ * Caso já exista um ciclo de warmup em andamento (ex.: cold start de 140s-180s),
+ * aguarda esse mesmo ciclo sem disparar requisições duplicadas, informando a usuária.
  */
 export async function ensureBackendReadyForSubmit(options?: {
   onWarming?: () => void;
@@ -183,9 +264,6 @@ export async function ensureBackendReadyForSubmit(options?: {
     return { ok: true, status: 200, state: 'ready', transient: false };
   }
 
-  const totalBudgetMs = options?.totalBudgetMs ?? SUBMIT_TOTAL_WAIT_BUDGET_MS;
-  const deadline = Date.now() + totalBudgetMs;
-
   let warmingNotified = false;
   const notifyWarming = () => {
     if (!warmingNotified) {
@@ -194,56 +272,16 @@ export async function ensureBackendReadyForSubmit(options?: {
     }
   };
 
-  if (inFlightCheck || currentState === 'warming') {
+  if (inFlightWarmupCycle || inFlightSingleCheck || currentState === 'warming') {
     notifyWarming();
   }
 
   const warmingTimer = window.setTimeout(notifyWarming, 250);
 
   try {
-    let lastResult: BackendHealthCheckResult = {
-      ok: false,
-      status: 0,
-      state: 'unavailable',
-      transient: true,
-    };
-    let attemptIndex = 0;
-
-    while (true) {
-      const remainingMs = deadline - Date.now();
-      if (remainingMs <= 0) {
-        break;
-      }
-
-      lastResult = await checkBackendHealth({
-        force: attemptIndex > 0,
-        timeoutMs: Math.min(COLD_START_TIMEOUT_MS, remainingMs),
-      });
-
-      if (lastResult.ok || !lastResult.transient) {
-        return lastResult;
-      }
-
-      const remainingAfterAttempt = deadline - Date.now();
-      if (remainingAfterAttempt <= 0) {
-        break;
-      }
-
-      notifyWarming();
-      const baseDelay =
-        PROGRESSIVE_RETRY_DELAYS_MS[
-          Math.min(attemptIndex, PROGRESSIVE_RETRY_DELAYS_MS.length - 1)
-        ];
-      const sleepMs = Math.min(baseDelay, remainingAfterAttempt);
-      attemptIndex += 1;
-
-      if (sleepMs <= 0) {
-        break;
-      }
-      await sleep(sleepMs);
-    }
-
-    return lastResult;
+    return await runWarmupCycle({
+      totalBudgetMs: options?.totalBudgetMs ?? WARMUP_TOTAL_BUDGET_MS,
+    });
   } finally {
     window.clearTimeout(warmingTimer);
   }
@@ -274,14 +312,17 @@ export function useFormBackendKeepAlive(isFormOpen: boolean): void {
           stopPolling();
           return;
         }
-        void checkBackendHealth({ force: true, timeoutMs: COLD_START_TIMEOUT_MS });
+        if (inFlightWarmupCycle || inFlightSingleCheck) {
+          return;
+        }
+        void checkBackendHealth({ force: true, timeoutMs: PER_ATTEMPT_TIMEOUT_MS });
       }, FORM_KEEP_ALIVE_INTERVAL_MS);
     };
 
     const handleVisibilityChange = () => {
       if (document.visibilityState === 'visible') {
-        if (!isBackendRecentlyReady()) {
-          void checkBackendHealth({ force: true, timeoutMs: COLD_START_TIMEOUT_MS });
+        if (!isBackendRecentlyReady() && !inFlightWarmupCycle && !inFlightSingleCheck) {
+          void checkBackendHealth({ force: true, timeoutMs: PER_ATTEMPT_TIMEOUT_MS });
         }
         startPolling();
       } else {

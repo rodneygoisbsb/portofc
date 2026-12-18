@@ -2,6 +2,17 @@ import { expect, test, type Page } from '@playwright/test';
 
 const ADMIN_BASE_URL = process.env.E2E_ADMIN_URL || 'http://localhost:5173';
 
+async function advanceWarmupBudget(
+  page: Page,
+  totalMs = 260_000,
+  stepMs = 5_000,
+): Promise<void> {
+  const steps = Math.ceil(totalMs / stepMs);
+  for (let i = 0; i < steps; i += 1) {
+    await page.clock.runFor(stepMs);
+  }
+}
+
 async function fillAdultFormUntilReview(page: Page, name: string): Promise<void> {
   const heroCta = page.locator('#hero button').first();
   await expect(heroCta).toBeVisible();
@@ -81,7 +92,7 @@ test.describe('PORTO FC — Inicialização Antecipada (Render Cold Start)', () 
     ).toBeVisible({ timeout: 15_000 });
   });
 
-  test('3. Banco indisponível (503 persistente): respeita orçamento de 90s, preserva dados e não exibe confirmação', async ({
+  test('3. Banco indisponível (503 persistente): respeita orçamento de 240s, preserva dados e não exibe confirmação', async ({
     page,
   }) => {
     await page.clock.install();
@@ -101,18 +112,18 @@ test.describe('PORTO FC — Inicialização Antecipada (Render Cold Start)', () 
 
     await page.getByRole('button', { name: /ENVIAR INTERESSE/i }).click();
 
-    // Avança o orçamento total de 90s em passos para exercitar o backoff progressivo
-    for (let step = 0; step < 12; step += 1) {
-      await page.clock.runFor(10_000);
-    }
+    // Avança além do orçamento total de 240s para exercitar todas as retentativas e backoff progressivo
+    await advanceWarmupBudget(page, 260_000, 5_000);
 
     await expect(page.locator('.interest-submit-error')).toContainText(
       /temporariamente indisponível/i,
     );
     const callsAtBudgetEnd = healthCalls;
-    expect(callsAtBudgetEnd).toBeGreaterThanOrEqual(4);
-    // Confirma que parou após estourar o orçamento de 90s (sem loop infinito)
-    await page.clock.runFor(30_000);
+    expect(callsAtBudgetEnd).toBeGreaterThanOrEqual(10);
+    expect(callsAtBudgetEnd).toBeLessThanOrEqual(16);
+    // Confirma que parou após estourar o orçamento de 240s / limite de tentativas (sem loop infinito),
+    // mantendo-se abaixo do intervalo de 5 min (300s) do keep-alive periódico do formulário
+    await page.clock.runFor(25_000);
     expect(healthCalls).toBe(callsAtBudgetEnd);
     // Dados preservados em memória e sem confirmação falsa
     await expect(page.getByText('Atleta E2E Banco Fora')).toBeVisible();
@@ -410,7 +421,7 @@ test.describe('PORTO FC — Inicialização Antecipada (Render Cold Start)', () 
     await fillAdultFormUntilReview(page, 'Atleta E2E Html200');
     await page.getByRole('button', { name: /ENVIAR INTERESSE/i }).click();
 
-    await page.clock.runFor(95_000);
+    await advanceWarmupBudget(page, 260_000, 15_000);
 
     await expect(page.locator('.interest-submit-error')).toContainText(
       /temporariamente indisponível/i,
@@ -441,7 +452,7 @@ test.describe('PORTO FC — Inicialização Antecipada (Render Cold Start)', () 
     await fillAdultFormUntilReview(page, 'Atleta E2E JsonInvalido');
     await page.getByRole('button', { name: /ENVIAR INTERESSE/i }).click();
 
-    await page.clock.runFor(95_000);
+    await advanceWarmupBudget(page, 260_000, 15_000);
 
     await expect(page.locator('.interest-submit-error')).toContainText(
       /temporariamente indisponível/i,
@@ -472,7 +483,7 @@ test.describe('PORTO FC — Inicialização Antecipada (Render Cold Start)', () 
     await fillAdultFormUntilReview(page, 'Atleta E2E DbDown200');
     await page.getByRole('button', { name: /ENVIAR INTERESSE/i }).click();
 
-    await page.clock.runFor(95_000);
+    await advanceWarmupBudget(page, 260_000, 15_000);
 
     await expect(page.locator('.interest-submit-error')).toContainText(
       /temporariamente indisponível/i,
@@ -520,6 +531,8 @@ test.describe('PORTO FC — Inicialização Antecipada (Render Cold Start)', () 
   test('13. Painel administrativo: deduplicação após falha nunca retorna true e rejeita 200 HTML', async ({
     page,
   }) => {
+    await page.clock.install();
+
     let calls = 0;
     await page.route('**/api/health', async route => {
       calls += 1;
@@ -530,23 +543,384 @@ test.describe('PORTO FC — Inicialização Antecipada (Render Cold Start)', () 
       });
     });
 
-    await page.goto(ADMIN_BASE_URL, { waitUntil: 'networkidle' });
-    await expect.poll(() => calls).toBe(1);
+    await page.goto(ADMIN_BASE_URL, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('input[type="email"]')).toBeVisible();
 
-    // Invoca warmupAdminBackend() duas vezes consecutivas na mesma instância do módulo:
-    // 1ª chamada recebe 200 HTML -> retorna false; 2ª dentro da janela de 15s deduplica
-    // sem disparar nova chamada e retorna false (jamais true após falha).
-    const callsBeforeEval = calls;
-    const [firstResult, dedupResult] = await page.evaluate(async () => {
+    // Inicia explicitamente o ciclo na instância importada do módulo e acompanha sua conclusão
+    await page.evaluate(async () => {
       const mod = await import('/src/services/healthService.ts');
-      const r1 = await mod.warmupAdminBackend();
-      const r2 = await mod.warmupAdminBackend();
-      return [r1, r2] as const;
+      const win = window as unknown as {
+        __adminHealthMod?: typeof mod;
+        __adminWarmupDone?: boolean;
+        __adminWarmupResult?: boolean;
+      };
+      win.__adminHealthMod = mod;
+      win.__adminWarmupDone = false;
+      void mod.warmupAdminBackend().then(res => {
+        win.__adminWarmupResult = res;
+        win.__adminWarmupDone = true;
+      });
     });
 
+    // Avança o relógio passo a passo até o ciclo encerrar com falha (<= 240s / 16 tentativas),
+    // parando imediatamente dentro da janela de deduplicação de 15s após o término.
+    let done = false;
+    for (let i = 0; i < 60 && !done; i += 1) {
+      await page.clock.runFor(5_000);
+      done = await page.evaluate(
+        () => Boolean((window as unknown as { __adminWarmupDone?: boolean }).__adminWarmupDone),
+      );
+    }
+
+    expect(done).toBe(true);
+    const firstResult = await page.evaluate(
+      () => (window as unknown as { __adminWarmupResult?: boolean }).__adminWarmupResult,
+    );
     expect(firstResult).toBe(false);
+
+    const callsAfterFirstCycle = calls;
+    expect(callsAfterFirstCycle).toBeGreaterThanOrEqual(1);
+
+    // Dentro da janela de 15s após o término do ciclo com falha, deduplica sem disparar
+    // nova requisição e retorna false (jamais true após falha).
+    const dedupResult = await page.evaluate(async () => {
+      const win = window as unknown as {
+        __adminHealthMod: { warmupAdminBackend: () => Promise<boolean> };
+      };
+      return win.__adminHealthMod.warmupAdminBackend();
+    });
+
     expect(dedupResult).toBe(false);
-    expect(calls - callsBeforeEval).toBeLessThanOrEqual(1);
+    expect(calls).toBe(callsAfterFirstCycle);
     await expect(page.locator('input[type="email"]')).toBeVisible();
+  });
+
+  test('14. Cold start de 140s com timeout, 502, 503 e 200 HTML recupera sem duplicar warmup e conclui envio', async ({
+    page,
+  }) => {
+    await page.clock.install();
+
+    let healthCalls = 0;
+    const pendingResolvers: Array<() => void> = [];
+    page.on('requestfailed', req => {
+      if (req.url().includes('/api/health')) {
+        while (pendingResolvers.length > 0) {
+          pendingResolvers.shift()?.();
+        }
+      }
+    });
+
+    await page.route('**/api/health', async route => {
+      healthCalls += 1;
+      // Tentativas 1 e 2: simulam socket travado no Render (abortam em 45s cada -> ~96s acumulados)
+      if (healthCalls <= 2) {
+        await new Promise<void>(resolve => {
+          pendingResolvers.push(resolve);
+        });
+        return;
+      }
+      // Tentativa 3 (~96s): 502 Bad Gateway (+6s = 102s)
+      if (healthCalls === 3) {
+        await route.fulfill({
+          status: 502,
+          contentType: 'text/html',
+          body: '<html><body>502 Bad Gateway</body></html>',
+        });
+        return;
+      }
+      // Tentativa 4 (~102s): 503 Service Unavailable (+10s = 112s)
+      if (healthCalls === 4) {
+        await route.fulfill({
+          status: 503,
+          contentType: 'application/json',
+          body: JSON.stringify({ status: 'DOWN', database: 'DOWN' }),
+        });
+        return;
+      }
+      // Tentativa 5 (~112s): 200 HTML intermediário do Render (+15s = 127s)
+      if (healthCalls === 5) {
+        await route.fulfill({
+          status: 200,
+          contentType: 'text/html',
+          body: '<!doctype html><html><body>Starting service...</body></html>',
+        });
+        return;
+      }
+      // Tentativa 6 (~127s): 504 Gateway Timeout (+15s = 142s)
+      if (healthCalls === 6) {
+        await route.fulfill({
+          status: 504,
+          contentType: 'text/html',
+          body: '<html><body>504 Gateway Timeout</body></html>',
+        });
+        return;
+      }
+      // Tentativa 7 (~142s, após cold start real de ~140s): backend pronto!
+      await route.continue();
+    });
+
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const startTime = await page.evaluate(() => Date.now());
+    await expect.poll(() => healthCalls).toBe(1);
+
+    // Preenche o formulário enquanto o warmup single-flight está em andamento
+    await fillAdultFormUntilReview(page, 'Atleta E2E ColdStart 140s');
+    await page.getByRole('button', { name: /ENVIAR INTERESSE/i }).click();
+
+    await expect(
+      page.getByText('Estamos preparando o sistema. Aguarde um instante.'),
+    ).toBeVisible();
+
+    // Avança o relógio além dos 140s para atravessar timeouts + 502 + 503 + 200 HTML + 504 -> 200 UP
+    for (let i = 0; i < 20 && healthCalls < 7; i += 1) {
+      await page.clock.runFor(15_000);
+    }
+    await page.clock.runFor(100);
+
+    const elapsedMs = await page.evaluate(origin => Date.now() - origin, startTime);
+    expect(elapsedMs).toBeGreaterThanOrEqual(140_000);
+    expect(healthCalls).toBe(7);
+
+    await expect(
+      page.getByRole('heading', { name: /INTERESSE REGISTRADO!/i }),
+    ).toBeVisible();
+  });
+
+  test('15. Cold start de 180s recupera dentro do orçamento de 240s e preserva Idempotency-Key em falha temporária', async ({
+    page,
+  }) => {
+    await page.clock.install();
+
+    let healthCalls = 0;
+    const pendingResolvers: Array<() => void> = [];
+    page.on('requestfailed', req => {
+      if (req.url().includes('/api/health')) {
+        while (pendingResolvers.length > 0) {
+          pendingResolvers.shift()?.();
+        }
+      }
+    });
+
+    await page.route('**/api/health', async route => {
+      healthCalls += 1;
+      // Tentativas 1 e 2: timeouts de 45s (~96s acumulados)
+      if (healthCalls <= 2) {
+        await new Promise<void>(resolve => {
+          pendingResolvers.push(resolve);
+        });
+        return;
+      }
+      // Tentativa 3 (~96s): 504 (+6s)
+      if (healthCalls === 3) {
+        await route.fulfill({
+          status: 504,
+          contentType: 'text/plain',
+          body: 'Gateway Timeout',
+        });
+        return;
+      }
+      // Tentativa 4 (~102s): 200 HTML (+10s)
+      if (healthCalls === 4) {
+        await route.fulfill({
+          status: 200,
+          contentType: 'text/html',
+          body: '<html><body>Booting...</body></html>',
+        });
+        return;
+      }
+      // Tentativa 5 (~112s): 503 (+15s)
+      if (healthCalls === 5) {
+        await route.fulfill({
+          status: 503,
+          contentType: 'application/json',
+          body: JSON.stringify({ status: 'DOWN', database: 'DOWN' }),
+        });
+        return;
+      }
+      // Tentativa 6 (~127s): 502 (+15s)
+      if (healthCalls === 6) {
+        await route.fulfill({
+          status: 502,
+          contentType: 'text/html',
+          body: '<html><body>502 Bad Gateway</body></html>',
+        });
+        return;
+      }
+      // Tentativa 7 (~142s): 504 (+15s)
+      if (healthCalls === 7) {
+        await route.fulfill({
+          status: 504,
+          contentType: 'text/plain',
+          body: 'Gateway Timeout',
+        });
+        return;
+      }
+      // Tentativa 8 (~165s): 200 HTML (+15s -> >= 180s)
+      if (healthCalls === 8) {
+        await route.fulfill({
+          status: 200,
+          contentType: 'text/html',
+          body: '<html><body>Almost ready...</body></html>',
+        });
+        return;
+      }
+      // Tentativa 9 (>= 180s e < 240s): backend UP dentro do mesmo ciclo single-flight
+      await route.continue();
+    });
+
+    const idempotencyKeys: string[] = [];
+    let postAttempts = 0;
+    await page.route('**/api/publico/pre-cadastros', async route => {
+      postAttempts += 1;
+      const key = route.request().headers()['idempotency-key'] ?? '';
+      idempotencyKeys.push(key);
+      if (postAttempts === 1) {
+        await route.fulfill({
+          status: 503,
+          contentType: 'application/json',
+          body: JSON.stringify({ message: 'Indisponível momentaneamente' }),
+        });
+        return;
+      }
+      await route.continue();
+    });
+
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const startTime = await page.evaluate(() => Date.now());
+    await fillAdultFormUntilReview(page, 'Atleta E2E ColdStart 180s');
+    await page.getByRole('button', { name: /ENVIAR INTERESSE/i }).click();
+
+    await expect(
+      page.getByText('Estamos preparando o sistema. Aguarde um instante.'),
+    ).toBeVisible();
+
+    // Avança o relógio em passos de 5s até a tentativa 9 (>= 180s e < 240s) concluir e disparar o 1º POST
+    for (let i = 0; i < 46 && healthCalls < 9; i += 1) {
+      await page.clock.runFor(5_000);
+    }
+    await page.clock.runFor(100);
+
+    const elapsedMs = await page.evaluate(origin => Date.now() - origin, startTime);
+    expect(elapsedMs).toBeGreaterThanOrEqual(180_000);
+    expect(elapsedMs).toBeLessThan(240_000);
+    expect(healthCalls).toBe(9);
+
+    // 1º POST sofreu 503 transitório: preserva dados e permite reenvio com a MESMA Idempotency-Key
+    await expect(page.locator('.interest-submit-error')).toBeVisible();
+    await expect(page.getByText('Atleta E2E ColdStart 180s')).toBeVisible();
+
+    await page.getByRole('button', { name: /ENVIAR INTERESSE/i }).click();
+
+    await expect(
+      page.getByRole('heading', { name: /INTERESSE REGISTRADO!/i }),
+    ).toBeVisible();
+
+    expect(idempotencyKeys.length).toBe(2);
+    expect(idempotencyKeys[0]).not.toBe('');
+    expect(idempotencyKeys[1]).toBe(idempotencyKeys[0]);
+  });
+
+  test('16. Cold start de 180s com 503 imediato (sem timeout de 45s) não encerra prematuramente e conclui envio', async ({
+    page,
+  }) => {
+    await page.clock.install();
+
+    let healthCalls = 0;
+    let recoveredAtMs = 0;
+    let startTime = 0;
+
+    await page.route('**/api/health', async route => {
+      healthCalls += 1;
+      const now = await page.evaluate(() => Date.now());
+      const elapsed = startTime > 0 ? now - startTime : 0;
+
+      // Todas as respostas anteriores a 180s retornam 503 imediatamente (0ms de espera)
+      if (elapsed < 180_000) {
+        await route.fulfill({
+          status: 503,
+          contentType: 'application/json',
+          body: JSON.stringify({ status: 'DOWN', database: 'DOWN' }),
+        });
+        return;
+      }
+
+      recoveredAtMs = elapsed;
+      await route.continue();
+    });
+
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    startTime = await page.evaluate(() => Date.now());
+    await expect.poll(() => healthCalls).toBe(1);
+
+    await fillAdultFormUntilReview(page, 'Atleta E2E Fast503 180s');
+    await page.getByRole('button', { name: /ENVIAR INTERESSE/i }).click();
+
+    await expect(
+      page.getByText('Estamos preparando o sistema. Aguarde um instante.'),
+    ).toBeVisible();
+
+    // Avança o relógio em passos de 1s (precisão exata do backoff 2/4/6/10/15/15/20s)
+    // até o backend recuperar após 180s dentro do mesmo ciclo de 240s
+    for (let i = 0; i < 210 && recoveredAtMs === 0; i += 1) {
+      await page.clock.runFor(1_000);
+    }
+    await page.clock.runFor(100);
+
+    expect(recoveredAtMs).toBeGreaterThanOrEqual(180_000);
+    expect(recoveredAtMs).toBeLessThan(240_000);
+    expect(healthCalls).toBeGreaterThanOrEqual(13);
+    expect(healthCalls).toBeLessThanOrEqual(16);
+
+    await expect(
+      page.getByRole('heading', { name: /INTERESSE REGISTRADO!/i }),
+    ).toBeVisible();
+  });
+
+  test('17. Novo ciclo após esgotamento do orçamento de 240s preserva dados preenchidos e conclui ao recuperar', async ({
+    page,
+  }) => {
+    await page.clock.install();
+
+    let healthCalls = 0;
+    let backendOnline = false;
+
+    await page.route('**/api/health', async route => {
+      healthCalls += 1;
+      if (!backendOnline) {
+        await route.fulfill({
+          status: 503,
+          contentType: 'application/json',
+          body: JSON.stringify({ status: 'DOWN', database: 'DOWN' }),
+        });
+        return;
+      }
+      await route.continue();
+    });
+
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await fillAdultFormUntilReview(page, 'Atleta E2E Novo Ciclo');
+    await page.getByRole('button', { name: /ENVIAR INTERESSE/i }).click();
+
+    // Esgota completamente o 1º ciclo (240s / 16 tentativas)
+    await advanceWarmupBudget(page, 260_000, 5_000);
+
+    await expect(page.locator('.interest-submit-error')).toContainText(
+      /temporariamente indisponível/i,
+    );
+    const callsAfterFirstCycle = healthCalls;
+    expect(callsAfterFirstCycle).toBeGreaterThanOrEqual(10);
+    expect(callsAfterFirstCycle).toBeLessThanOrEqual(16);
+
+    // Dados preenchidos permanecem intactos no resumo
+    await expect(page.getByText('Atleta E2E Novo Ciclo')).toBeVisible();
+
+    // Backend volta ao ar e a usuária aciona um novo ciclo clicando novamente em ENVIAR INTERESSE
+    backendOnline = true;
+    await page.getByRole('button', { name: /ENVIAR INTERESSE/i }).click();
+
+    await expect(
+      page.getByRole('heading', { name: /INTERESSE REGISTRADO!/i }),
+    ).toBeVisible();
+    expect(healthCalls).toBeGreaterThan(callsAfterFirstCycle);
   });
 });

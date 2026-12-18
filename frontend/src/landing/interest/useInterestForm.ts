@@ -529,9 +529,15 @@ export function useInterestForm() {
         }
 
         if (err.status === 503) {
-          setConfig(prev => ({ ...prev, habilitado: false }));
+          if (err.code === 'COLETA_DESABILITADA') {
+            setConfig(prev => ({ ...prev, habilitado: false }));
+            setSubmitErrorMessage(
+              err.message || INTEREST_FORM_COPY.disabledNotice,
+            );
+            return false;
+          }
           setSubmitErrorMessage(
-            err.message || INTEREST_FORM_COPY.disabledNotice,
+            'O sistema está temporariamente indisponível. Seus dados foram preservados; tente enviar novamente em alguns instantes.',
           );
           return false;
         }
