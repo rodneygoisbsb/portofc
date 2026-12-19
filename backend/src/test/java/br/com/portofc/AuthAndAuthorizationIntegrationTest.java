@@ -15,7 +15,9 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.ApplicationContext;
 import org.springframework.http.MediaType;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
@@ -44,6 +46,9 @@ class AuthAndAuthorizationIntegrationTest {
 
     @Autowired
     private PasswordEncoder passwordEncoder;
+
+    @Autowired
+    private ApplicationContext applicationContext;
 
     @BeforeEach
     void setup() {
@@ -186,6 +191,18 @@ class AuthAndAuthorizationIntegrationTest {
         }).hasCauseInstanceOf(IllegalStateException.class);
 
         assertThat(usuarioRepository.count()).isZero();
+    }
+
+    @Test
+    @DisplayName("Não deve criar usuário padrão em memória (InMemoryUserDetailsManager) nem aceitar HTTP Basic")
+    void naoDeveCriarUsuarioPadraoNemAceitarHttpBasic() throws Exception {
+        assertThat(applicationContext.getBeansOfType(UserDetailsService.class)).isEmpty();
+        assertThat(applicationContext.containsBean("inMemoryUserDetailsManager")).isFalse();
+
+        mockMvc.perform(get("/api/admin/pre-cadastros")
+                        .header("Authorization", "Basic dXNlcjpwYXNzd29yZA=="))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.code").value("NAO_AUTORIZADO"));
     }
 
     private void criarUsuario(String email, String senhaPura, PerfilUsuario perfil, StatusUsuario status) {
