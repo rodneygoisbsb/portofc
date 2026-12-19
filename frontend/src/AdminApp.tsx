@@ -5,6 +5,7 @@ import { LoginPage } from './components/auth/LoginPage';
 import { Layout } from './components/layout/Layout';
 import { NavTab } from './components/layout/Sidebar';
 import { DashboardModule } from './components/modules/dashboard/DashboardModule';
+import { ListaInteresseModule } from './components/modules/lista-interesse/ListaInteresseModule';
 import { AlunosModule } from './components/modules/alunos/AlunosModule';
 import { FrequenciaModule } from './components/modules/frequencia/FrequenciaModule';
 import { EquipeModule } from './components/modules/equipe/EquipeModule';
@@ -45,6 +46,7 @@ function MainApp() {
       onGlobalSearch={handleGlobalSearch}
     >
       {currentTab === 'dashboard' && <DashboardModule />}
+      {currentTab === 'lista-interesse' && <ListaInteresseModule />}
       {currentTab === 'alunos' && <AlunosModule />}
       {currentTab === 'frequencia' && <FrequenciaModule />}
       {currentTab === 'equipe' && <EquipeModule />}
