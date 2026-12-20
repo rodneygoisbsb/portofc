@@ -216,6 +216,7 @@ export const previewContent: LandingContent = {
     ctaLabel: 'Entrar na lista de interesse',
   },
   contacts: {
+    instagram: 'https://www.instagram.com/portofutsal_oficial/',
     whatsapp: 'https://wa.me/5561991082597',
   },
   legalDocuments: {
