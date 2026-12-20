@@ -1,0 +1,334 @@
+/* ==========================================================================
+   Seção 09 — Rodapé Institucional (Padrão v2.0 atualizado)
+   Referências Figma:
+   - Desktop 1440 × 352 (293:327): 4 colunas (Marca, Navegação, Institucional, Contato)
+   - Mobile 390 × 664 (403:186): Marca + redes, Navegação/Institucional em 2 colunas, Contato abaixo
+   ========================================================================== */
+
+.porto-landing .landing-footer {
+  position: relative;
+  width: 100%;
+  background-color: var(--ink);
+  color: var(--ice);
+}
+
+.porto-landing .landing-footer-inner {
+  width: 100%;
+  padding-inline: var(--landing-margin);
+}
+
+.porto-landing .landing-footer-rule-top {
+  width: 100%;
+  height: 2px;
+  background-color: var(--gold);
+}
+
+/* ---------- Mobile (< 768 px, ref. 390 × 664 px) ---------- */
+.porto-landing .landing-footer-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-top: 28px;
+  padding-bottom: 32px;
+}
+
+.porto-landing .landing-footer-brand-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.porto-landing .landing-footer-brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.porto-landing .landing-footer-crest {
+  display: block;
+  flex-shrink: 0;
+  width: 40px;
+  height: auto;
+  aspect-ratio: 325 / 412;
+  object-fit: contain;
+}
+
+.porto-landing .landing-footer-identity {
+  display: flex;
+  flex-direction: column;
+}
+
+.porto-landing .landing-footer-wordmark {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ice);
+  text-transform: uppercase;
+}
+
+.porto-landing .landing-footer-subtitle {
+  margin: 6px 0 0;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.porto-landing .landing-footer-about {
+  margin: 20px 0 0;
+  max-width: 320px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #bfc6ce;
+}
+
+.porto-landing .landing-footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.porto-landing .landing-footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ice);
+  opacity: 0.92;
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .porto-landing a.landing-footer-social-link:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.porto-landing a.landing-footer-social-link:focus-visible {
+  outline: 2px solid var(--light-gold);
+  outline-offset: 4px;
+}
+
+.porto-landing .landing-footer-social-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+/* Navegação + Institucional lado a lado no mobile */
+.porto-landing .landing-footer-columns-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.porto-landing .landing-footer-col {
+  min-width: 0;
+}
+
+.porto-landing .landing-footer-col-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.porto-landing .landing-footer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.porto-landing .landing-footer-link,
+.porto-landing .landing-footer-static {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--ice);
+  text-decoration: none;
+}
+
+.porto-landing .landing-footer-link {
+  transition: color 250ms ease;
+}
+
+.porto-landing .landing-footer-link-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.porto-landing .landing-footer-link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -3px;
+  left: 0;
+  height: 1.5px;
+  background-color: var(--gold);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .porto-landing .landing-footer-link:hover {
+    color: var(--light-gold);
+  }
+
+  .porto-landing .landing-footer-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.porto-landing .landing-footer-link:focus-visible {
+  color: var(--light-gold);
+  outline: 2px solid var(--light-gold);
+  outline-offset: 4px;
+}
+
+.porto-landing .landing-footer-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.porto-landing .landing-footer-rule-bottom {
+  width: 100%;
+  height: 1px;
+  background-color: #34404b;
+}
+
+.porto-landing .landing-footer-legal {
+  padding-block: 20px 28px;
+}
+
+.porto-landing .landing-footer-copy {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #bfc6ce;
+}
+
+/* ==========================================================================
+   Tablet & Desktop (>= 768 px) — 4 colunas institucionais (Figma 293:327)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .porto-landing .landing-footer-grid {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.35fr) minmax(0, 1.9fr) minmax(140px, 0.9fr);
+    align-items: start;
+    gap: 32px;
+    padding-top: 40px;
+    padding-bottom: 36px;
+  }
+
+  .porto-landing .landing-footer-columns-pair {
+    gap: 32px;
+    padding-top: 12px;
+  }
+
+  .porto-landing .landing-footer-contact-col {
+    padding-top: 12px;
+  }
+
+  .porto-landing .landing-footer-crest {
+    width: 44px;
+  }
+
+  .porto-landing .landing-footer-wordmark {
+    font-size: 36px;
+    line-height: 1.1;
+  }
+
+  .porto-landing .landing-footer-about {
+    max-width: 300px;
+    font-size: 14.5px;
+  }
+
+  .porto-landing .landing-footer-socials {
+    gap: 20px;
+    margin-top: 24px;
+  }
+
+  .porto-landing .landing-footer-social-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .porto-landing .landing-footer-col-title {
+    font-size: 13px;
+  }
+
+  .porto-landing .landing-footer-list {
+    gap: 15px;
+    margin-top: 18px;
+  }
+
+  .porto-landing .landing-footer-link,
+  .porto-landing .landing-footer-static {
+    font-size: 15px;
+  }
+
+  .porto-landing .landing-footer-legal {
+    padding-block: 22px 28px;
+  }
+
+  .porto-landing .landing-footer-copy {
+    font-size: 13px;
+  }
+}
+
+/* ==========================================================================
+   Desktop amplo (>= 1200 px) — Referência oficial Figma 1440 × 352 px
+   ========================================================================== */
+@media (min-width: 1200px) {
+  .porto-landing .landing-footer-grid {
+    grid-template-columns: minmax(300px, 352px) minmax(0, 1fr) minmax(200px, 304px);
+    gap: clamp(32px, 3.33vw, 48px);
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .porto-landing .landing-footer-columns-pair {
+    grid-template-columns: minmax(160px, 205px) minmax(200px, 260px);
+    gap: clamp(32px, 3.7vw, 53px);
+  }
+
+  .porto-landing .landing-footer-crest {
+    width: 46px;
+  }
+
+  .porto-landing .landing-footer-wordmark {
+    font-size: 38px;
+    line-height: 1.15;
+  }
+
+  .porto-landing .landing-footer-about {
+    font-size: 15px;
+  }
+}

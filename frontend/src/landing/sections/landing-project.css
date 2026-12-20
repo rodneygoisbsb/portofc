@@ -1,0 +1,367 @@
+/* ==========================================================================
+   Seção 02 — O Projeto (Editorial v2.0)
+   Referências Figma: Desktop 1440 × 650 (359:87) e Mobile 390 × 664 (403:74)
+   - Sem overflow-x: clip na seção para preservar sobreposições intencionais.
+   - Recursos independentes: fundo degradê, card off-white, palavra PORTO,
+     recorte P&B + contorno azul (associados) e cruzes editoriais.
+   ========================================================================== */
+
+.porto-landing .landing-project {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 664px;
+  background-color: var(--blue);
+  color: var(--ice);
+}
+
+.porto-landing .landing-project-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: inherit;
+}
+
+/* Bloco textual — Mobile 390 (403:74) */
+.porto-landing .landing-project-copy {
+  display: flex;
+  align-items: flex-start;
+  padding: var(--space-4) var(--landing-margin) 28px;
+}
+
+.porto-landing .landing-project-copy-inner {
+  width: 100%;
+}
+
+.porto-landing .landing-project-kicker {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--light-gold);
+}
+
+.porto-landing .landing-project-rule {
+  display: none;
+}
+
+.porto-landing .landing-project-title {
+  margin: var(--space-1) 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(54px, 16.923vw, 68px);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--ice);
+}
+
+.porto-landing .landing-project-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: var(--space-2);
+}
+
+.porto-landing .landing-project-paragraph {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(15.5px, 4.359vw, 17px);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ice);
+}
+
+/* Composição fotográfica — Mobile 390 (403:78, ref. 390 × 288 px) */
+.porto-landing .landing-project-stage {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(260px, 73.85vw, 380px);
+  background-color: var(--ice);
+}
+
+.porto-landing .landing-project-watermark {
+  position: absolute;
+  top: -4%;
+  left: 50%;
+  z-index: 0;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: clamp(132px, 37.2vw, 200px);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 0.92;
+  color: var(--navy);
+  opacity: 0.05;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.porto-landing .landing-project-photo {
+  position: absolute;
+  right: 1%;
+  bottom: 0;
+  left: 4%;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  height: 102%;
+  pointer-events: none;
+  width: 90%;
+}
+
+.porto-landing .landing-project-photo .landing-media {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.porto-landing .landing-project-photo .landing-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.porto-landing .landing-project-crosses {
+  position: absolute;
+  top: 17%;
+  right: 5%;
+  z-index: 2;
+  width: clamp(46px, 13.8vw, 68px);
+  height: auto;
+  opacity: 0.86;
+  pointer-events: none;
+}
+
+/* Intermediário / Tablet (768–1199 px) */
+@media (min-width: 768px) {
+  .porto-landing .landing-project {
+    min-height: clamp(540px, 47vw, 640px);
+    background-color: var(--navy);
+    background-image: var(--gradient-project-bg);
+  }
+
+  .porto-landing .landing-project-grid {
+    grid-template-columns: minmax(0, 47.3%) minmax(0, 52.7%);
+  }
+
+  .porto-landing .landing-project-copy {
+    align-items: center;
+    padding: clamp(32px, 3.6vw, 48px) clamp(28px, 3.5vw, 48px) clamp(40px, 4.5vw, 56px) var(--landing-margin);
+  }
+
+  .porto-landing .landing-project-kicker {
+    font-size: clamp(14px, 1.45vw, 18px);
+    letter-spacing: 3.5px;
+    color: var(--ice);
+  }
+
+  .porto-landing .landing-project-rule {
+    display: block;
+    width: 56px;
+    height: 3px;
+    margin-top: var(--space-1);
+    background-color: var(--gold);
+  }
+
+  .porto-landing .landing-project-title {
+    margin-top: var(--space-3);
+    font-size: clamp(68px, 8.2vw, 100px);
+  }
+
+  .porto-landing .landing-project-body {
+    gap: clamp(18px, 2vw, 24px);
+    margin-top: var(--space-3);
+    max-width: clamp(320px, 34vw, 440px);
+  }
+
+  .porto-landing .landing-project-paragraph {
+    font-size: clamp(16px, 1.75vw, 21px);
+    line-height: 1.45;
+  }
+
+  .porto-landing .landing-project-stage {
+    min-height: 100%;
+    background-image: var(--gradient-card-photo);
+  }
+
+  .porto-landing .landing-project-watermark {
+    top: -3%;
+    font-size: clamp(150px, 19.5vw, 240px);
+  }
+
+  .porto-landing .landing-project-photo {
+    right: 0;
+    bottom: 0;
+    left: -1%;
+    height: 96%;
+  }
+
+  .porto-landing .landing-project-crosses {
+    top: 18%;
+    right: 3.5%;
+    width: clamp(58px, 7.2vw, 90px);
+  }
+}
+
+/* Desktop amplo (>= 1200 px) — referência oficial Figma 1440 × 650 (359:87) */
+@media (min-width: 1200px) {
+  .porto-landing .landing-project {
+    min-height: calc(650px + min(150px, var(--wide-extra) * 0.134));
+  }
+
+  .porto-landing .landing-project-copy {
+    align-items: flex-start;
+    padding: calc(var(--space-5) + min(24px, var(--wide-extra) * 0.022))
+      clamp(40px, 4vw, 64px)
+      calc(var(--space-6) + min(24px, var(--wide-extra) * 0.022))
+      var(--landing-margin);
+  }
+
+  .porto-landing .landing-project-kicker {
+    font-size: calc(clamp(18px, 1.389vw, 20px) + min(4px, var(--wide-extra) * 0.0036));
+    letter-spacing: 4px;
+  }
+
+  .porto-landing .landing-project-title {
+    margin-top: var(--space-3);
+    font-size: calc(clamp(96px, 8.0556vw, 116px) + min(28px, var(--wide-extra) * 0.025));
+  }
+
+  .porto-landing .landing-project-body {
+    gap: calc(28px + min(8px, var(--wide-extra) * 0.007));
+    margin-top: calc(var(--space-3) + min(8px, var(--wide-extra) * 0.007));
+    max-width: calc(470px + min(150px, var(--wide-extra) * 0.134));
+  }
+
+  .porto-landing .landing-project-paragraph {
+    font-size: calc(clamp(21px, 1.736vw, 25px) + min(5px, var(--wide-extra) * 0.0045));
+    line-height: 1.45;
+  }
+
+  .porto-landing .landing-project-watermark {
+    top: -3.5%;
+    font-size: calc(clamp(220px, 20vw, 288px) + min(84px, var(--wide-extra) * 0.075));
+  }
+
+  .porto-landing .landing-project-photo {
+    right: 0;
+    bottom: 0;
+    left: -1%;
+    height: 96%;
+  }
+
+  .porto-landing .landing-project-crosses {
+    top: 19%;
+    right: 3.2%;
+    width: calc(clamp(82px, 7.6vw, 108px) + min(30px, var(--wide-extra) * 0.027));
+  }
+}
+
+/* ==========================================================================
+   Scroll Reveal — Seção 02 (O Projeto)
+   Execução única via Intersection Observer (data-reveal="hidden" -> "visible")
+   ========================================================================== */
+.porto-landing .landing-project-copy[data-reveal="hidden"] .landing-project-kicker,
+.porto-landing .landing-project-copy[data-reveal="hidden"] .landing-project-title,
+.porto-landing .landing-project-copy[data-reveal="hidden"] .landing-project-body,
+.porto-landing .landing-project-stage[data-reveal="hidden"] .landing-project-photo,
+.porto-landing .landing-project-stage[data-reveal="hidden"] .landing-project-watermark {
+  opacity: 0;
+}
+
+.porto-landing .landing-project-copy[data-reveal="visible"] .landing-project-kicker {
+  --project-enter-y: var(--project-reveal-kicker-y);
+  animation: landing-project-fade-up var(--project-reveal-kicker-duration) var(--anim-ease-out)
+    var(--project-reveal-kicker-delay) backwards;
+}
+
+.porto-landing .landing-project-copy[data-reveal="visible"] .landing-project-title {
+  --project-enter-y: var(--project-reveal-title-y);
+  animation: landing-project-fade-up var(--project-reveal-title-duration) var(--anim-ease-out)
+    var(--project-reveal-title-delay) backwards;
+}
+
+.porto-landing .landing-project-copy[data-reveal="visible"] .landing-project-body {
+  --project-enter-y: var(--project-reveal-body-y);
+  animation: landing-project-fade-up var(--project-reveal-body-duration) var(--anim-ease-out)
+    var(--project-reveal-body-delay) backwards;
+}
+
+.porto-landing .landing-project-stage[data-reveal="visible"] .landing-project-watermark {
+  animation: landing-project-watermark-fade var(--project-reveal-watermark-duration) var(--anim-ease-out)
+    var(--project-reveal-watermark-delay) backwards;
+}
+
+.porto-landing .landing-project-stage[data-reveal="visible"] .landing-project-photo {
+  --project-enter-x: var(--project-reveal-photo-x);
+  animation: landing-project-photo-enter var(--project-reveal-photo-duration) var(--anim-ease-out)
+    var(--project-reveal-photo-delay) backwards;
+}
+
+@media (min-width: 768px) {
+  .porto-landing .landing-project-stage[data-reveal="visible"] .landing-project-photo {
+    --project-enter-x: var(--project-reveal-photo-x-desktop);
+  }
+}
+
+@keyframes landing-project-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--project-enter-y));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes landing-project-photo-enter {
+  from {
+    opacity: 0;
+    transform: translateX(var(--project-enter-x));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes landing-project-watermark-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 0.05;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .porto-landing .landing-project-copy[data-reveal="hidden"] .landing-project-kicker,
+  .porto-landing .landing-project-copy[data-reveal="hidden"] .landing-project-title,
+  .porto-landing .landing-project-copy[data-reveal="hidden"] .landing-project-body,
+  .porto-landing .landing-project-stage[data-reveal="hidden"] .landing-project-photo {
+    opacity: 1;
+  }
+
+  .porto-landing .landing-project-stage[data-reveal="hidden"] .landing-project-watermark {
+    opacity: 0.05;
+  }
+
+  .porto-landing .landing-project-copy[data-reveal="visible"] .landing-project-kicker,
+  .porto-landing .landing-project-copy[data-reveal="visible"] .landing-project-title,
+  .porto-landing .landing-project-copy[data-reveal="visible"] .landing-project-body,
+  .porto-landing .landing-project-stage[data-reveal="visible"] .landing-project-photo,
+  .porto-landing .landing-project-stage[data-reveal="visible"] .landing-project-watermark {
+    animation: none;
+  }
+}

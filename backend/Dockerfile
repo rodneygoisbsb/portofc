@@ -17,6 +17,7 @@ WORKDIR /app
 COPY --from=build /app/target/portofc-backend-0.0.1-SNAPSHOT.jar app.jar
 
 ENV PORT=8080
+ENV JAVA_OPTS="-XX:TieredStopAtLevel=1 -XX:+UseSerialGC -XX:MaxRAMPercentage=50.0"
 EXPOSE 8080
 
-ENTRYPOINT ["java", "-Dserver.port=${PORT:-8080}", "-jar", "app.jar"]
+ENTRYPOINT ["sh", "-c", "exec java ${JAVA_OPTS} -Dserver.port=${PORT:-8080} -jar app.jar"]

@@ -18,16 +18,30 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    try {
-      const currentUser = authService.getCurrentUser();
-      if (currentUser) {
-        setUser(currentUser);
+    let active = true;
+
+    const restoreSession = async () => {
+      try {
+        const cached = authService.getCurrentUser();
+        if (!cached) {
+          if (active) setUser(null);
+          return;
+        }
+        const validated = await authService.validateSession();
+        if (active) {
+          setUser(validated);
+        }
+      } catch {
+        if (active) setUser(null);
+      } finally {
+        if (active) setIsLoading(false);
       }
-    } catch (e) {
-      console.warn('Erro ao restaurar sessão', e);
-    } finally {
-      setIsLoading(false);
-    }
+    };
+
+    void restoreSession();
+    return () => {
+      active = false;
+    };
   }, []);
 
   const login = async (email: string, senha?: string): Promise<UserSession> => {

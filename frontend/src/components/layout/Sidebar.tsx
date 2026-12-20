@@ -1,17 +1,19 @@
 import React from 'react';
 import {
   LayoutDashboard,
+  ClipboardList,
   Users,
   CalendarCheck,
   Briefcase,
   DollarSign,
   Shirt,
   FileSpreadsheet,
-  ShieldCheck,
 } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 
 export type NavTab =
   | 'dashboard'
+  | 'lista-interesse'
   | 'alunos'
   | 'frequencia'
   | 'equipe'
@@ -26,9 +28,15 @@ interface SidebarProps {
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({ currentTab, onSelectTab }) => {
+  const { user } = useAuth();
+  const canViewListaInteresse = user?.perfil === 'ADMIN' || user?.perfil === 'GESTOR';
+
   const menuItems = [
     { id: 'dashboard' as NavTab, label: 'Dashboard', icon: LayoutDashboard },
     { id: 'financeiro' as NavTab, label: 'Financeiro', icon: DollarSign },
+    ...(canViewListaInteresse
+      ? [{ id: 'lista-interesse' as NavTab, label: 'Lista de Interesse', icon: ClipboardList }]
+      : []),
     { id: 'alunos' as NavTab, label: 'Alunos', icon: Users },
     { id: 'frequencia' as NavTab, label: 'Frequência Diária', icon: CalendarCheck },
     { id: 'equipe' as NavTab, label: 'Equipe', icon: Briefcase },
