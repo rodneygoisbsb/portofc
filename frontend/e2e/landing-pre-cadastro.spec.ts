@@ -411,7 +411,7 @@ test.describe('PORTO FC — Fluxo E2E de Pré-Cadastro na Landing Page', () => {
       await expect(
         page.getByRole('heading', { level: 1, name: /POLÍTICA DE PRIVACIDADE/i }),
       ).toBeVisible();
-      await expect(page.getByText(/VERSÃO 1\.0/i)).toBeVisible();
+      await expect(page.getByText(/VERSÃO 1\.0 · VIGÊNCIA A PARTIR DE 20\/12\/2026/i)).toBeVisible();
       await expect(page.getByText(/Nayara Santos Sousa Morais/i).first()).toBeVisible();
       await expect(page.getByText(/responsável legal na categoria Sub-15\/17/i)).toBeVisible();
       await expect(page.getByText(/até 30 dias/i)).toBeVisible();

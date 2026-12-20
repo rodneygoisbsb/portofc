@@ -224,7 +224,7 @@ export const previewContent: LandingContent = {
       slug: 'politica-de-privacidade',
       eyebrow: 'INSTITUCIONAL',
       title: 'POLÍTICA DE PRIVACIDADE',
-      statusLabel: 'VERSÃO 1.0 · VIGÊNCIA A PARTIR DA PUBLICAÇÃO OFICIAL',
+      statusLabel: 'VERSÃO 1.0 · VIGÊNCIA A PARTIR DE 20/12/2026',
       intro:
         'O PORTO FC respeita a privacidade de atletas, responsáveis legais e visitantes. Esta Política de Privacidade explica como coletamos, utilizamos, armazenamos e protegemos dados pessoais, observando a Lei Geral de Proteção de Dados Pessoais (LGPD).',
       sections: [
@@ -286,7 +286,7 @@ export const previewContent: LandingContent = {
       slug: 'termos-de-uso',
       eyebrow: 'INSTITUCIONAL',
       title: 'TERMOS DE USO',
-      statusLabel: 'VERSÃO 1.0 · VIGÊNCIA A PARTIR DA PUBLICAÇÃO OFICIAL',
+      statusLabel: 'VERSÃO 1.0 · VIGÊNCIA A PARTIR DE 20/12/2026',
       intro:
         'Estes Termos de Uso estabelecem as condições de utilização do site oficial do PORTO FC, o funcionamento da lista de interesse e da pré-inscrição, e as orientações institucionais para participação no projeto.',
       sections: [
@@ -320,7 +320,7 @@ export const previewContent: LandingContent = {
       slug: 'politica-de-cookies',
       eyebrow: 'INSTITUCIONAL',
       title: 'POLÍTICA DE COOKIES',
-      statusLabel: 'VERSÃO 1.0 · VIGÊNCIA A PARTIR DA PUBLICAÇÃO OFICIAL',
+      statusLabel: 'VERSÃO 1.0 · VIGÊNCIA A PARTIR DE 20/12/2026',
       intro:
         'Esta Política de Cookies explica a diferença entre cookies e armazenamento local do navegador, informa quais tecnologias são efetivamente utilizadas no site público e no painel administrativo do PORTO FC e orienta como gerenciar suas preferências.',
       sections: [
