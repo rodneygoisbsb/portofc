@@ -1,7 +1,18 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type PointerEvent,
+} from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { landingAssets, type LandingGalleryPhoto } from '../data/landing-assets';
 import { useLandingReveal } from '../hooks/useLandingReveal';
+
+const DRAG_THRESHOLD_PX = 6;
+const SUPPRESS_CLICK_MS = 180;
 
 function formatTwoDigits(value: number) {
   return String(value).padStart(2, '0');
@@ -15,18 +26,22 @@ export function LandingMoments({
   const total = photos.length;
   const trackRef = useRef<HTMLDivElement>(null);
   const lightboxRef = useRef<HTMLDialogElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
 
-  const [visibleRange, setVisibleRange] = useState<[number, number]>(() => [
-    total > 0 ? 1 : 0,
-    Math.min(total, 2),
-  ]);
-  const [progressPct, setProgressPct] = useState<number>(() =>
-    total > 0 ? Math.min(100, (Math.min(total, 2) / total) * 100) : 0,
-  );
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(total > 1);
+  const dragStateRef = useRef({
+    pointerId: -1,
+    isMouseDown: false,
+    isDragging: false,
+    startX: 0,
+    startScrollLeft: 0,
+    suppressClickUntil: 0,
+  });
+
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
   const headerReveal = useLandingReveal<HTMLDivElement>({ threshold: 0.15 });
   const galleryReveal = useLandingReveal<HTMLDivElement>({ threshold: 0.15 });
 
@@ -37,61 +52,24 @@ export function LandingMoments({
     const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
     const scrollLeft = Math.max(0, Math.min(track.scrollLeft, maxScroll));
 
-    setCanPrev(scrollLeft > 2);
-    setCanNext(maxScroll > 2 && scrollLeft < maxScroll - 2);
-
-    const cards = Array.from(track.querySelectorAll<HTMLElement>('.landing-moment-item'));
-    if (cards.length === 0) return;
-
-    const trackRect = track.getBoundingClientRect();
-    let firstIdx = 0;
-    let lastIdx = 0;
-    let foundFirst = false;
-
-    cards.forEach((card, index) => {
-      const rect = card.getBoundingClientRect();
-      const visibleLeft = Math.max(rect.left, trackRect.left);
-      const visibleRight = Math.min(rect.right, trackRect.right);
-      const visibleWidth = Math.max(0, visibleRight - visibleLeft);
-      const ratio = rect.width > 0 ? visibleWidth / rect.width : 0;
-
-      if (ratio >= 0.45) {
-        if (!foundFirst) {
-          firstIdx = index;
-          foundFirst = true;
-        }
-        lastIdx = index;
-      }
-    });
-
-    if (!foundFirst) {
-      const originLeft = cards[0].offsetLeft;
-      let closestIdx = 0;
-      let closestDist = Number.POSITIVE_INFINITY;
-      cards.forEach((card, index) => {
-        const dist = Math.abs(card.offsetLeft - originLeft - scrollLeft);
-        if (dist < closestDist) {
-          closestDist = dist;
-          closestIdx = index;
-        }
-      });
-      firstIdx = closestIdx;
-      lastIdx = closestIdx;
+    if (total <= 1 || maxScroll <= 2) {
+      setActiveIndex(0);
+      return;
     }
 
-    if (maxScroll > 0 && scrollLeft >= maxScroll - 2) {
-      lastIdx = total - 1;
+    if (scrollLeft <= 2) {
+      setActiveIndex(0);
+      return;
     }
 
-    const start = firstIdx + 1;
-    const end = Math.max(start, lastIdx + 1);
-    setVisibleRange([start, end]);
+    if (scrollLeft >= maxScroll - 2) {
+      setActiveIndex(total - 1);
+      return;
+    }
 
-    const visibleCount = end - start + 1;
-    const minFraction = Math.min(1, visibleCount / total);
-    const scrollFraction = maxScroll > 0 ? scrollLeft / maxScroll : 1;
-    const nextPct = (minFraction + (1 - minFraction) * scrollFraction) * 100;
-    setProgressPct(Math.max(0, Math.min(100, nextPct)));
+    const scrollFraction = scrollLeft / maxScroll;
+    const nextIndex = Math.round(scrollFraction * (total - 1));
+    setActiveIndex(Math.max(0, Math.min(total - 1, nextIndex)));
   }, [total]);
 
   useEffect(() => {
@@ -130,32 +108,24 @@ export function LandingMoments({
     };
   }, [lightboxIndex]);
 
-  function scrollByCard(direction: -1 | 1) {
-    const track = trackRef.current;
-    if (!track) return;
-    const cards = Array.from(track.querySelectorAll<HTMLElement>('.landing-moment-item'));
-    if (cards.length === 0) return;
-
-    const trackLeft = track.getBoundingClientRect().left;
-    const tolerance = 12;
-
-    let currentIndex = cards.findIndex(
-      card => card.getBoundingClientRect().left >= trackLeft - tolerance,
-    );
-    if (currentIndex === -1) {
-      currentIndex = cards.length - 1;
+  // Move o foco para o botão de fechamento ao abrir a ampliação
+  const isLightboxOpen = lightboxIndex !== null;
+  useEffect(() => {
+    if (isLightboxOpen) {
+      closeButtonRef.current?.focus();
     }
+  }, [isLightboxOpen]);
 
-    const targetIndex = Math.max(0, Math.min(cards.length - 1, currentIndex + direction));
-    const targetLeft =
-      targetIndex === 0
-        ? 0
-        : Math.max(
-            0,
-            track.scrollLeft + (cards[targetIndex].getBoundingClientRect().left - trackLeft),
-          );
+  function scrollToIndex(targetIndex: number) {
+    const track = trackRef.current;
+    if (!track || total <= 1) return;
+
+    const clamped = Math.max(0, Math.min(total - 1, targetIndex));
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    const targetLeft = (clamped / (total - 1)) * maxScroll;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setActiveIndex(clamped);
     track.scrollTo({
       left: targetLeft,
       behavior: reducedMotion ? 'auto' : 'smooth',
@@ -165,42 +135,127 @@ export function LandingMoments({
   function handleTrackKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key === 'ArrowRight') {
       event.preventDefault();
-      scrollByCard(1);
+      scrollToIndex(activeIndex + 1);
     } else if (event.key === 'ArrowLeft') {
       event.preventDefault();
-      scrollByCard(-1);
+      scrollToIndex(activeIndex - 1);
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      scrollToIndex(0);
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      scrollToIndex(total - 1);
     }
   }
 
+  function handleTrackPointerDown(event: PointerEvent<HTMLDivElement>) {
+    // Arraste por ponteiro somente para mouse; dispositivos touch mantêm swipe nativo
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    const track = trackRef.current;
+    if (!track) return;
+
+    dragStateRef.current = {
+      pointerId: event.pointerId,
+      isMouseDown: true,
+      isDragging: false,
+      startX: event.clientX,
+      startScrollLeft: track.scrollLeft,
+      suppressClickUntil: dragStateRef.current.suppressClickUntil,
+    };
+  }
+
+  function handleTrackPointerMove(event: PointerEvent<HTMLDivElement>) {
+    const state = dragStateRef.current;
+    if (!state.isMouseDown || event.pointerId !== state.pointerId) return;
+    const track = trackRef.current;
+    if (!track) return;
+
+    const deltaX = event.clientX - state.startX;
+    if (!state.isDragging) {
+      if (Math.abs(deltaX) < DRAG_THRESHOLD_PX) return;
+      state.isDragging = true;
+      setIsDragging(true);
+      try {
+        track.setPointerCapture(event.pointerId);
+      } catch {
+        // Ignora caso o ponteiro já tenha sido liberado
+      }
+    }
+
+    event.preventDefault();
+    track.scrollLeft = state.startScrollLeft - deltaX;
+  }
+
+  function finishMouseDrag(pointerId?: number) {
+    const state = dragStateRef.current;
+    if (!state.isMouseDown) return;
+    if (pointerId !== undefined && pointerId !== state.pointerId) return;
+
+    const track = trackRef.current;
+    if (state.isDragging) {
+      state.suppressClickUntil = performance.now() + SUPPRESS_CLICK_MS;
+      if (track && state.pointerId >= 0) {
+        try {
+          if (track.hasPointerCapture(state.pointerId)) {
+            track.releasePointerCapture(state.pointerId);
+          }
+        } catch {
+          // Ignora
+        }
+      }
+    }
+
+    state.isMouseDown = false;
+    state.isDragging = false;
+    state.pointerId = -1;
+    setIsDragging(false);
+  }
+
   function openLightbox(index: number) {
+    if (performance.now() < dragStateRef.current.suppressClickUntil) {
+      return;
+    }
     triggerRef.current = document.activeElement as HTMLElement | null;
     setLightboxIndex(index);
-    lightboxRef.current?.showModal();
+    if (lightboxRef.current && !lightboxRef.current.open) {
+      lightboxRef.current.showModal();
+    }
   }
 
   function closeLightbox() {
-    lightboxRef.current?.close();
+    if (lightboxRef.current?.open) {
+      lightboxRef.current.close();
+    }
     setLightboxIndex(null);
     triggerRef.current?.focus();
     triggerRef.current = null;
+  }
+
+  function showPrevPhoto() {
+    if (total === 0) return;
+    setLightboxIndex(current => (current === null ? 0 : (current - 1 + total) % total));
+  }
+
+  function showNextPhoto() {
+    if (total === 0) return;
+    setLightboxIndex(current => (current === null ? 0 : (current + 1) % total));
   }
 
   function handleLightboxKeyDown(event: KeyboardEvent<HTMLDialogElement>) {
     if (total === 0) return;
     if (event.key === 'ArrowRight') {
       event.preventDefault();
-      setLightboxIndex(current => (current === null ? 0 : (current + 1) % total));
+      showNextPhoto();
     } else if (event.key === 'ArrowLeft') {
       event.preventDefault();
-      setLightboxIndex(current => (current === null ? 0 : (current - 1 + total) % total));
+      showPrevPhoto();
     }
   }
 
-  const [rangeStart, rangeEnd] = visibleRange;
-  const counterLabel =
-    rangeStart === rangeEnd
-      ? `${formatTwoDigits(rangeStart)} / ${total} fotos`
-      : `${formatTwoDigits(rangeStart)}–${formatTwoDigits(rangeEnd)} / ${total} fotos`;
+  const activeNumber = total > 0 ? activeIndex + 1 : 0;
+  const counterLabel = `${formatTwoDigits(activeNumber)} / ${formatTwoDigits(total)} fotos`;
+  const segmentWidthPct = total > 0 ? 100 / total : 100;
+  const segmentTranslatePct = activeIndex * 100;
 
   return (
     <section
@@ -208,14 +263,14 @@ export function LandingMoments({
       className="landing-moments"
       aria-labelledby="landing-moments-title"
     >
-      {/* Cabeçalho alinhado à grade segura */}
+      {/* Cabeçalho alinhado à grade segura (Figma 507:280 / 507:400) */}
       <div
         ref={headerReveal.ref}
         className="landing-moments-header"
         data-reveal={headerReveal.revealState}
       >
         <div className="landing-moments-heading-group">
-          <p className="landing-moments-kicker">PORTO EM CAMPO</p>
+          <p className="landing-moments-kicker">PORTO EM QUADRA</p>
           <div className="landing-moments-rule" aria-hidden="true" />
           <h2 id="landing-moments-title" className="landing-moments-title">
             MOMENTOS REAIS.
@@ -224,17 +279,9 @@ export function LandingMoments({
             Treinos, jogos, convivência e conquistas que fazem parte da nossa história.
           </p>
         </div>
-
-        <button
-          type="button"
-          className="landing-moments-cta-desktop"
-          onClick={() => openLightbox(Math.max(0, rangeStart - 1))}
-        >
-          <span>VER TODAS AS FOTOS</span>
-        </button>
       </div>
 
-      {/* Carrossel horizontal com sangria à direita (estilo Netflix) */}
+      {/* Trilho horizontal de fotografias (Figma 507:287 / 507:404) */}
       <div
         ref={galleryReveal.ref}
         className="landing-moments-gallery-reveal"
@@ -243,11 +290,17 @@ export function LandingMoments({
         <div
           ref={trackRef}
           className="landing-moments-track"
+          data-dragging={isDragging ? 'true' : 'false'}
           role="region"
           aria-roledescription="carrossel"
           aria-label="Galeria de momentos reais do Porto FC"
           tabIndex={0}
           onKeyDown={handleTrackKeyDown}
+          onPointerDown={handleTrackPointerDown}
+          onPointerMove={handleTrackPointerMove}
+          onPointerUp={event => finishMouseDrag(event.pointerId)}
+          onPointerCancel={event => finishMouseDrag(event.pointerId)}
+          onLostPointerCapture={event => finishMouseDrag(event.pointerId)}
         >
           <div className="landing-moments-rail">
             {photos.map((photo, index) => (
@@ -269,8 +322,9 @@ export function LandingMoments({
                   alt={photo.alt}
                   width={photo.width}
                   height={photo.height}
-                  loading={index < 2 ? 'eager' : 'lazy'}
+                  loading={index < 3 ? 'eager' : 'lazy'}
                   decoding="async"
+                  draggable={false}
                   className="landing-moment-img"
                 />
               </button>
@@ -278,99 +332,70 @@ export function LandingMoments({
           </div>
         </div>
 
-        {/* Rodapé do carrossel: contador dinâmico, ação mobile, setas desktop e barra de progresso */}
+        {/* Contador centralizado e barra de progresso com segmento deslizante */}
         <div className="landing-moments-footer">
-        <div className="landing-moments-controls">
           <p className="landing-moments-counter" aria-live="polite">
             {counterLabel}
           </p>
 
-          <button
-            type="button"
-            className="landing-moments-cta-mobile"
-            onClick={() => openLightbox(Math.max(0, rangeStart - 1))}
-          >
-            <span>VER TODAS AS FOTOS →</span>
-          </button>
-
-          <div className="landing-moments-arrows">
-            <button
-              type="button"
-              className="landing-moments-arrow"
-              aria-label="Foto anterior"
-              disabled={!canPrev}
-              onClick={() => scrollByCard(-1)}
-            >
-              <ChevronLeft size={24} aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              className="landing-moments-arrow"
-              aria-label="Próxima foto"
-              disabled={!canNext}
-              onClick={() => scrollByCard(1)}
-            >
-              <ChevronRight size={24} aria-hidden="true" />
-            </button>
+          <div className="landing-moments-progress-track" aria-hidden="true">
+            <div
+              className="landing-moments-progress-segment"
+              style={{
+                width: `${segmentWidthPct}%`,
+                transform: `translateX(${segmentTranslatePct}%)`,
+              }}
+            />
           </div>
         </div>
-
-        <div className="landing-moments-progress-track" aria-hidden="true">
-          <div
-            className="landing-moments-progress-fill"
-            style={{ width: `${progressPct}%` }}
-          />
-        </div>
-      </div>
       </div>
 
-      {/* Lightbox acessível para visualização completa da galeria */}
+      {/* Ampliação em tela inteira (Figma 510:280 Desktop / 510:305 Mobile) */}
       <dialog
         ref={lightboxRef}
         className="landing-moments-lightbox"
-        aria-label="Galeria completa de fotos do Porto FC"
+        aria-label="Ampliação da fotografia do Porto FC"
         onCancel={event => {
           event.preventDefault();
           closeLightbox();
         }}
         onKeyDown={handleLightboxKeyDown}
         onClick={event => {
-          if (event.target === lightboxRef.current) {
+          if (
+            event.target === lightboxRef.current ||
+            (event.target instanceof HTMLElement &&
+              event.target.classList.contains('landing-lightbox-stage'))
+          ) {
             closeLightbox();
           }
         }}
       >
         {lightboxIndex !== null && photos[lightboxIndex] && (
-          <div className="landing-lightbox-content">
-            <div className="landing-lightbox-topbar">
-              <p className="landing-lightbox-counter">
-                {formatTwoDigits(lightboxIndex + 1)} / {formatTwoDigits(total)} fotos
-              </p>
-              <button
-                type="button"
-                className="landing-lightbox-close"
-                aria-label="Fechar galeria"
-                onClick={closeLightbox}
-              >
-                <X size={22} aria-hidden="true" />
-              </button>
-            </div>
+          <div className="landing-lightbox-stage">
+            <button
+              ref={closeButtonRef}
+              type="button"
+              className="landing-lightbox-close"
+              aria-label="Fechar ampliação"
+              onClick={closeLightbox}
+            >
+              FECHAR ×
+            </button>
 
-            <div className="landing-lightbox-stage">
+            <div className="landing-lightbox-frame">
               <img
                 src={photos[lightboxIndex].src}
                 alt={photos[lightboxIndex].alt}
                 width={photos[lightboxIndex].width}
                 height={photos[lightboxIndex].height}
+                draggable={false}
                 className="landing-lightbox-img"
               />
               <button
                 type="button"
                 className="landing-lightbox-nav landing-lightbox-nav--prev"
                 aria-label="Foto anterior"
-                onClick={() =>
-                  setLightboxIndex(current => (current === null ? 0 : (current - 1 + total) % total))
-                }
+                onClick={showPrevPhoto}
               >
                 <ChevronLeft size={26} aria-hidden="true" />
               </button>
@@ -378,9 +403,7 @@ export function LandingMoments({
                 type="button"
                 className="landing-lightbox-nav landing-lightbox-nav--next"
                 aria-label="Próxima foto"
-                onClick={() =>
-                  setLightboxIndex(current => (current === null ? 0 : (current + 1) % total))
-                }
+                onClick={showNextPhoto}
               >
                 <ChevronRight size={26} aria-hidden="true" />
               </button>
