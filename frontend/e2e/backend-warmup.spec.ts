@@ -283,23 +283,16 @@ test.describe('PORTO FC — Inicialização Antecipada (Render Cold Start)', () 
       /Não foi possível validar as configurações atuais de inscrição/i,
     );
     expect(postAttempted).toBe(false);
-    // Dados preenchidos preservados em memória
+    // Dados preenchidos e ciência marcada preservados em memória
     await expect(page.getByText('Atleta E2E Config Falha')).toBeVisible();
+    await expect(page.locator('#interest-privacy-consent')).toBeChecked();
 
-    // Config volta a ficar disponível -> exige confirmação de ciência na versão oficial carregada e conclui
+    // Config volta a ficar disponível com a MESMA versão vigente (1.0-minuta):
+    // preserva a ciência já marcada pela usuária (sem falso aviso de atualização) e conclui o envio
     configShouldFail = false;
     await page.getByRole('button', { name: /ENVIAR INTERESSE/i }).click();
 
-    await expect(page.locator('#interest-privacy-consent')).not.toBeChecked();
-    await expect(page.locator('#interest-privacy-consent-error')).toContainText(
-      /Política de Privacidade foi atualizada/i,
-    );
-    expect(postAttempted).toBe(false);
-
-    // Após nova confirmação explícita da ciência, envia com sucesso
-    await page.locator('#interest-privacy-consent').check({ force: true });
-    await page.getByRole('button', { name: /ENVIAR INTERESSE/i }).click();
-
+    await expect(page.locator('#interest-privacy-consent-error')).toHaveCount(0);
     await expect(
       page.getByRole('heading', { name: /INTERESSE REGISTRADO!/i }),
     ).toBeVisible();
@@ -922,5 +915,149 @@ test.describe('PORTO FC — Inicialização Antecipada (Render Cold Start)', () 
       page.getByRole('heading', { name: /INTERESSE REGISTRADO!/i }),
     ).toBeVisible();
     expect(healthCalls).toBeGreaterThan(callsAfterFirstCycle);
+  });
+
+  test('18. Ciência marcada durante cold start permanece válida ao recuperar com a mesma versão (sem falso aviso)', async ({
+    page,
+  }) => {
+    let backendReady = false;
+
+    await page.route('**/api/health', async route => {
+      if (!backendReady) {
+        await route.fulfill({
+          status: 503,
+          contentType: 'application/json',
+          body: JSON.stringify({ status: 'DOWN', database: 'DOWN' }),
+        });
+        return;
+      }
+      await route.continue();
+    });
+
+    await page.route('**/api/publico/inscricoes/config', async route => {
+      if (!backendReady) {
+        await route.fulfill({
+          status: 503,
+          contentType: 'application/json',
+          body: JSON.stringify({ message: 'Inicializando...' }),
+        });
+        return;
+      }
+      await route.continue();
+    });
+
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    // Preenche e marca ciência enquanto backend ainda está em cold start
+    await fillAdultFormUntilReview(page, 'Atleta E2E Ciencia ColdStart');
+    await expect(page.locator('#interest-privacy-consent')).toBeChecked();
+
+    // Backend fica pronto com a mesma versão publicada (1.0-minuta)
+    backendReady = true;
+    await page.getByRole('button', { name: /ENVIAR INTERESSE/i }).click();
+
+    // Não deve exibir falso aviso de política atualizada nem perder a marcação
+    await expect(page.locator('#interest-privacy-consent-error')).toHaveCount(0);
+    await expect(
+      page.getByRole('heading', { name: /INTERESSE REGISTRADO!/i }),
+    ).toBeVisible({ timeout: 15_000 });
+  });
+
+  test('19. Divergência real de versão da política após marcação durante cold start desmarca e bloqueia envio', async ({
+    page,
+  }) => {
+    let configAvailable = false;
+    let postAttempted = false;
+
+    await page.route('**/api/publico/inscricoes/config', async route => {
+      if (!configAvailable) {
+        await route.fulfill({
+          status: 503,
+          contentType: 'application/json',
+          body: JSON.stringify({ message: 'Inicializando...' }),
+        });
+        return;
+      }
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          modo: 'LISTA_INTERESSE',
+          habilitado: true,
+          versaoPoliticaPrivacidade: '2.0-oficial',
+          categorias: [
+            {
+              codigo: 'SUB_15_17',
+              label: 'Sub-15/17',
+              idadeMinima: 14,
+              idadeMaxima: 17,
+              horarioTreino: 'Segunda-feira, 20h às 22h',
+              localTreino: 'Escola São José',
+              exigeResponsavel: true,
+            },
+            {
+              codigo: 'ADULTO',
+              label: 'Adulto',
+              idadeMinima: 18,
+              idadeMaxima: null,
+              horarioTreino: 'Quinta-feira, 21h às 22h30',
+              localTreino: 'Escola Centrão',
+              exigeResponsavel: false,
+            },
+          ],
+        }),
+      });
+    });
+
+    page.on('request', req => {
+      if (req.url().includes('/api/publico/pre-cadastros') && req.method() === 'POST') {
+        postAttempted = true;
+      }
+    });
+
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await fillAdultFormUntilReview(page, 'Atleta E2E Divergencia Real');
+    await expect(page.locator('#interest-privacy-consent')).toBeChecked();
+
+    // Backend responde com nova versão (2.0-oficial != 1.0-minuta publicada)
+    configAvailable = true;
+    await page.getByRole('button', { name: /ENVIAR INTERESSE/i }).click();
+
+    await expect(page.locator('#interest-privacy-consent')).not.toBeChecked();
+    await expect(page.locator('#interest-privacy-consent-error')).toContainText(/2\.0-oficial/i);
+    await expect(page.locator('.interest-submit-error')).toContainText(/Recarregue a página/i);
+    expect(postAttempted).toBe(false);
+    await expect(page.getByText('Atleta E2E Divergencia Real')).toBeVisible();
+  });
+
+  test('20. Desmarcação voluntária da ciência bloqueia envio e nunca remarca automaticamente', async ({
+    page,
+  }) => {
+    let postAttempted = false;
+    page.on('request', req => {
+      if (req.url().includes('/api/publico/pre-cadastros') && req.method() === 'POST') {
+        postAttempted = true;
+      }
+    });
+
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await fillAdultFormUntilReview(page, 'Atleta E2E Desmarcacao');
+
+    // Usuária desmarca voluntariamente a ciência
+    await page.locator('#interest-privacy-consent').uncheck({ force: true });
+    await expect(page.locator('#interest-privacy-consent')).not.toBeChecked();
+
+    // Botão de envio permanece desabilitado sem ciência marcada
+    await expect(page.getByRole('button', { name: /ENVIAR INTERESSE/i })).toBeDisabled();
+    expect(postAttempted).toBe(false);
+
+    // Somente após nova marcação explícita o envio é liberado e concluído
+    await page.locator('#interest-privacy-consent').check({ force: true });
+    await expect(page.getByRole('button', { name: /ENVIAR INTERESSE/i })).toBeEnabled();
+    await page.getByRole('button', { name: /ENVIAR INTERESSE/i }).click();
+
+    await expect(
+      page.getByRole('heading', { name: /INTERESSE REGISTRADO!/i }),
+    ).toBeVisible();
+    expect(postAttempted).toBe(true);
   });
 });

@@ -118,7 +118,7 @@ export function useInterestForm() {
         errorMessage: null,
       });
 
-      // Se a usuaria ja havia marcado ciencia sobre outra versao (ou sem versao confirmada),
+      // Se a usuaria ja havia marcado ciencia sobre outra versao,
       // exige nova confirmacao sem substituir silenciosamente.
       if (
         acceptedPrivacyRef.current &&
@@ -127,9 +127,13 @@ export function useInterestForm() {
         acceptedPrivacyRef.current = false;
         acceptedPolicyVersionRef.current = null;
         setValues(prev => ({ ...prev, acceptedPrivacy: false }));
+        const versionMismatchWithPublished =
+          data.versaoPoliticaPrivacidade !== PUBLISHED_PRIVACY_POLICY_VERSION;
         setErrors(prev => ({
           ...prev,
-          acceptedPrivacy: `A Política de Privacidade foi atualizada (versão ${data.versaoPoliticaPrivacidade}). Leia novamente e confirme sua ciência para enviar.`,
+          acceptedPrivacy: versionMismatchWithPublished
+            ? `A Política de Privacidade foi atualizada (${data.versaoPoliticaPrivacidade}), mas o documento exibido nesta página ainda corresponde à versão ${PUBLISHED_PRIVACY_POLICY_VERSION}. Recarregue a página para ler o texto atualizado.`
+            : `A Política de Privacidade foi atualizada (versão ${data.versaoPoliticaPrivacidade}). Leia novamente e confirme sua ciência para enviar.`,
         }));
       }
 
@@ -266,14 +270,13 @@ export function useInterestForm() {
   const setAcceptedPrivacy = useCallback(
     (checked: boolean) => {
       acceptedPrivacyRef.current = checked;
-      acceptedPolicyVersionRef.current =
-        checked && config.status === 'ready'
-          ? config.versaoPoliticaPrivacidade
-          : null;
+      acceptedPolicyVersionRef.current = checked
+        ? PUBLISHED_PRIVACY_POLICY_VERSION
+        : null;
       setValues(prev => ({ ...prev, acceptedPrivacy: checked }));
       clearFieldError('acceptedPrivacy');
     },
-    [clearFieldError, config.status, config.versaoPoliticaPrivacidade],
+    [clearFieldError],
   );
 
   const goFromCategoryToDetails = useCallback(() => {
@@ -551,7 +554,15 @@ export function useInterestForm() {
     } finally {
       isSubmittingRef.current = false;
     }
-  }, [config.categories, config.habilitado, config.versaoPoliticaPrivacidade, loadConfig, submitStatus, values]);
+  }, [
+    config.categories,
+    config.habilitado,
+    config.status,
+    config.versaoPoliticaPrivacidade,
+    loadConfig,
+    submitStatus,
+    values,
+  ]);
 
   return {
     step,
