@@ -96,12 +96,12 @@
   position: relative;
   display: block;
   flex: 0 0 auto;
-  width: clamp(260px, 79.487vw, 340px);
+  width: auto;
   height: clamp(208px, 63.59vw, 272px);
   padding: 0;
   border: 0;
   border-radius: 0;
-  background-color: var(--navy);
+  background-color: transparent;
   overflow: hidden;
   scroll-snap-align: start;
   cursor: pointer;
@@ -109,8 +109,9 @@
 
 .porto-landing .landing-moment-img {
   display: block;
-  width: 100%;
+  width: auto;
   height: 100%;
+  max-width: none;
   object-fit: contain;
   object-position: center;
 }
@@ -405,7 +406,7 @@
   }
 
   .porto-landing .landing-moment-item {
-    width: clamp(380px, 48vw, 560px);
+    width: auto;
     height: clamp(316px, 39vw, 456px);
   }
 
@@ -496,7 +497,7 @@
   }
 
   .porto-landing .landing-moment-item {
-    width: calc(clamp(540px, 44.444vw, 640px) + min(120px, var(--wide-extra) * 0.107));
+    width: auto;
     height: calc(clamp(440px, 36.111vw, 520px) + min(98px, var(--wide-extra) * 0.0875));
   }
 

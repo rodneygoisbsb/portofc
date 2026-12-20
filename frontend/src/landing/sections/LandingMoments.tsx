@@ -65,10 +65,18 @@ export function LandingMoments({
     });
 
     if (!foundFirst) {
-      const step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : cards[0].offsetWidth;
-      const estimated = step > 0 ? Math.round(scrollLeft / step) : 0;
-      firstIdx = Math.max(0, Math.min(total - 1, estimated));
-      lastIdx = firstIdx;
+      const originLeft = cards[0].offsetLeft;
+      let closestIdx = 0;
+      let closestDist = Number.POSITIVE_INFINITY;
+      cards.forEach((card, index) => {
+        const dist = Math.abs(card.offsetLeft - originLeft - scrollLeft);
+        if (dist < closestDist) {
+          closestDist = dist;
+          closestIdx = index;
+        }
+      });
+      firstIdx = closestIdx;
+      lastIdx = closestIdx;
     }
 
     if (maxScroll > 0 && scrollLeft >= maxScroll - 2) {
@@ -125,17 +133,31 @@ export function LandingMoments({
   function scrollByCard(direction: -1 | 1) {
     const track = trackRef.current;
     if (!track) return;
-    const cards = track.querySelectorAll<HTMLElement>('.landing-moment-item');
+    const cards = Array.from(track.querySelectorAll<HTMLElement>('.landing-moment-item'));
     if (cards.length === 0) return;
 
-    const step =
-      cards.length > 1
-        ? cards[1].offsetLeft - cards[0].offsetLeft
-        : cards[0].offsetWidth;
+    const trackLeft = track.getBoundingClientRect().left;
+    const tolerance = 12;
+
+    let currentIndex = cards.findIndex(
+      card => card.getBoundingClientRect().left >= trackLeft - tolerance,
+    );
+    if (currentIndex === -1) {
+      currentIndex = cards.length - 1;
+    }
+
+    const targetIndex = Math.max(0, Math.min(cards.length - 1, currentIndex + direction));
+    const targetLeft =
+      targetIndex === 0
+        ? 0
+        : Math.max(
+            0,
+            track.scrollLeft + (cards[targetIndex].getBoundingClientRect().left - trackLeft),
+          );
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    track.scrollBy({
-      left: direction * step,
+    track.scrollTo({
+      left: targetLeft,
       behavior: reducedMotion ? 'auto' : 'smooth',
     });
   }
