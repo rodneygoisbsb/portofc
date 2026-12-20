@@ -289,7 +289,7 @@ test.describe('PORTO FC — Inicialização Antecipada (Render Cold Start)', () 
     await expect(page.getByText('Atleta E2E Config Falha')).toBeVisible();
     await expect(page.locator('#interest-privacy-consent')).toBeChecked();
 
-    // Config volta a ficar disponível com a MESMA versão vigente (1.0-minuta):
+    // Config volta a ficar disponível com a MESMA versão vigente (1.0):
     // preserva a ciência já marcada pela usuária (sem falso aviso de atualização) e conclui o envio
     configShouldFail = false;
     await page.getByRole('button', { name: /ENVIAR INTERESSE/i }).click();
@@ -304,7 +304,7 @@ test.describe('PORTO FC — Inicialização Antecipada (Render Cold Start)', () 
   test('8. Alteração da versão da política após ciência exige nova confirmação e preserva dados', async ({
     page,
   }) => {
-    let policyVersion = '1.0-minuta';
+    let policyVersion = '1.0';
     const submittedVersions: string[] = [];
 
     await page.route('**/api/publico/inscricoes/config', async route => {
@@ -373,8 +373,8 @@ test.describe('PORTO FC — Inicialização Antecipada (Render Cold Start)', () 
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await fillAdultFormUntilReview(page, 'Atleta E2E Politica Nova');
 
-    // 1º envio com versão 1.0-minuta recebe 409 VERSAO_POLITICA_DESATUALIZADA
-    // Como o documento publicado ainda é 1.0-minuta e a API passou a exigir 2.0-oficial,
+    // 1º envio com versão 1.0 recebe 409 VERSAO_POLITICA_DESATUALIZADA
+    // Como o documento publicado ainda é 1.0 e a API passou a exigir 2.0-oficial,
     // bloqueia consentimento sobre texto desatualizado e orienta recarregar a página.
     await page.getByRole('button', { name: /ENVIAR INTERESSE/i }).click();
 
@@ -391,7 +391,7 @@ test.describe('PORTO FC — Inicialização Antecipada (Render Cold Start)', () 
     // Mesmo marcando novamente o checkbox com documento desatualizado, não envia payload divergente
     await page.locator('#interest-privacy-consent').check({ force: true });
     await page.getByRole('button', { name: /ENVIAR INTERESSE/i }).click();
-    expect(submittedVersions).toEqual(['1.0-minuta']);
+    expect(submittedVersions).toEqual(['1.0']);
   });
 
   test('9. HTTP 200 contendo HTML não indica disponibilidade', async ({ page }) => {
@@ -961,7 +961,7 @@ test.describe('PORTO FC — Inicialização Antecipada (Render Cold Start)', () 
     await fillAdultFormUntilReview(page, 'Atleta E2E Ciencia ColdStart');
     await expect(page.locator('#interest-privacy-consent')).toBeChecked();
 
-    // Backend fica pronto com a mesma versão publicada (1.0-minuta)
+    // Backend fica pronto com a mesma versão publicada (1.0)
     backendReady = true;
     await page.getByRole('button', { name: /ENVIAR INTERESSE/i }).click();
 
@@ -1028,7 +1028,7 @@ test.describe('PORTO FC — Inicialização Antecipada (Render Cold Start)', () 
     await fillAdultFormUntilReview(page, 'Atleta E2E Divergencia Real');
     await expect(page.locator('#interest-privacy-consent')).toBeChecked();
 
-    // Backend responde com nova versão (2.0-oficial != 1.0-minuta publicada)
+    // Backend responde com nova versão (2.0-oficial != 1.0 publicada)
     configAvailable = true;
     await page.getByRole('button', { name: /ENVIAR INTERESSE/i }).click();
 

@@ -65,7 +65,7 @@ const DEFAULT_CONFIG_STATE: PublicInscricoesConfigState = {
   status: 'idle',
   habilitado: true,
   modo: 'LISTA_INTERESSE',
-  versaoPoliticaPrivacidade: '1.0-minuta',
+  versaoPoliticaPrivacidade: PUBLISHED_PRIVACY_POLICY_VERSION,
   categories: INTEREST_CATEGORIES,
   errorMessage: null,
 };

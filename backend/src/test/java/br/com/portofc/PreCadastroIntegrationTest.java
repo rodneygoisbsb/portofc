@@ -29,7 +29,9 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
 import java.time.LocalDate;
+import java.time.OffsetDateTime;
 import java.time.ZoneId;
+import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -56,7 +58,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @ActiveProfiles("test")
 class PreCadastroIntegrationTest {
 
-    private static final String VERSAO_POLITICA_VIGENTE = "1.0-minuta";
+    private static final String VERSAO_POLITICA_VIGENTE = "1.0";
 
     @Autowired
     private MockMvc mockMvc;
@@ -579,7 +581,7 @@ class PreCadastroIntegrationTest {
                   "whatsapp": "(61) 98111-2233",
                   "possuiExperiencia": true,
                   "cienciaPrivacidade": true,
-                  "versaoPoliticaPrivacidade": "1.0-minuta"
+                  "versaoPoliticaPrivacidade": "1.0"
                 }
                 """;
         mockMvc.perform(post("/api/publico/pre-cadastros")
@@ -640,6 +642,66 @@ class PreCadastroIntegrationTest {
                 .andExpect(jsonPath("$.code").value("MUITAS_REQUISICOES"));
 
         assertThat(preCadastroRepository.count()).isEqualTo(3);
+    }
+
+    @Test
+    @DisplayName("20. Preserva versão histórica 1.0-minuta em registros existentes e rejeita 1.0-minuta em novos cadastros")
+    void devePreservarHistoricoMinutaERejeitarNovaSubmissaoDesatualizada() throws Exception {
+        // Simula registro historico gravado anteriormente sob a versao 1.0-minuta
+        OffsetDateTime dataHistorica = OffsetDateTime.now(ZoneOffset.UTC).minusDays(5);
+        PreCadastro historico = preCadastroRepository.saveAndFlush(PreCadastro.builder()
+                .id(UUID.randomUUID())
+                .tipo(TipoPreCadastro.LISTA_INTERESSE)
+                .categoria(CategoriaPreCadastro.ADULTO)
+                .nomeAtleta("Atleta Historico Minuta")
+                .dataNascimento(LocalDate.now().minusYears(23))
+                .whatsapp("61981110001")
+                .possuiExperiencia(true)
+                .posicao(PosicaoAtleta.ALA)
+                .versaoPoliticaPrivacidade("1.0-minuta")
+                .cienciaPrivacidadeEm(dataHistorica)
+                .status(StatusPreCadastro.RECEBIDO)
+                .chaveIdempotencia(UUID.randomUUID())
+                .criadoEm(dataHistorica)
+                .atualizadoEm(dataHistorica)
+                .build());
+
+        // Novo envio com 1.0-minuta deve retornar 409 Conflict
+        PreCadastroRequestDTO reqMinuta = criarRequisicaoAdultaValida();
+        reqMinuta.setVersaoPoliticaPrivacidade("1.0-minuta");
+        mockMvc.perform(post("/api/publico/pre-cadastros")
+                        .header("Idempotency-Key", UUID.randomUUID().toString())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(reqMinuta)))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("VERSAO_POLITICA_DESATUALIZADA"));
+
+        // Novo envio com versao vigente 1.0 e aceito e persistido como 1.0
+        MvcResult novoResult = mockMvc.perform(post("/api/publico/pre-cadastros")
+                        .header("Idempotency-Key", UUID.randomUUID().toString())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(criarRequisicaoAdultaValida())))
+                .andExpect(status().isCreated())
+                .andReturn();
+
+        PreCadastroResponseDTO novoDto = objectMapper.readValue(
+                novoResult.getResponse().getContentAsString(),
+                PreCadastroResponseDTO.class
+        );
+
+        // Transicao administrativa no registro historico nao altera sua versao original de politica
+        preCadastroAdminService.atualizarStatus(
+                historico.getId(),
+                StatusPreCadastro.EM_CONTATO,
+                "Contato inicial realizado"
+        );
+
+        PreCadastro historicoRecarregado = preCadastroRepository.findById(historico.getId()).orElseThrow();
+        PreCadastro novoRecarregado = preCadastroRepository.findById(novoDto.getId()).orElseThrow();
+
+        assertThat(historicoRecarregado.getVersaoPoliticaPrivacidade()).isEqualTo("1.0-minuta");
+        assertThat(historicoRecarregado.getStatus()).isEqualTo(StatusPreCadastro.EM_CONTATO);
+        assertThat(novoRecarregado.getVersaoPoliticaPrivacidade()).isEqualTo("1.0");
     }
 
     private PreCadastroRequestDTO criarRequisicaoAdultaValida() {

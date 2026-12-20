@@ -58,7 +58,7 @@ class PreCadastroPersistenceFailureTest {
                 .possuiExperiencia(true)
                 .posicao(PosicaoAtleta.FIXA)
                 .cienciaPrivacidade(true)
-                .versaoPoliticaPrivacidade("1.0-minuta")
+                .versaoPoliticaPrivacidade("1.0")
                 .build();
 
         mockMvc.perform(post("/api/publico/pre-cadastros")
