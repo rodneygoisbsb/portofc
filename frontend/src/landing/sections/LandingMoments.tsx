@@ -5,6 +5,7 @@ import {
   useState,
   type CSSProperties,
   type KeyboardEvent,
+  type MouseEvent,
   type PointerEvent,
 } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -28,6 +29,7 @@ export function LandingMoments({
   const lightboxRef = useRef<HTMLDialogElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
+  const openedViaKeyboardRef = useRef(false);
 
   const dragStateRef = useRef({
     pointerId: -1,
@@ -211,24 +213,34 @@ export function LandingMoments({
     setIsDragging(false);
   }
 
-  function openLightbox(index: number) {
+  function openLightbox(index: number, event: MouseEvent<HTMLButtonElement>) {
     if (performance.now() < dragStateRef.current.suppressClickUntil) {
       return;
     }
-    triggerRef.current = document.activeElement as HTMLElement | null;
+    openedViaKeyboardRef.current = event.detail === 0;
+    triggerRef.current = event.currentTarget;
     setLightboxIndex(index);
     if (lightboxRef.current && !lightboxRef.current.open) {
       lightboxRef.current.showModal();
     }
   }
 
-  function closeLightbox() {
+  function closeLightbox(viaKeyboard = false) {
     if (lightboxRef.current?.open) {
       lightboxRef.current.close();
     }
     setLightboxIndex(null);
-    triggerRef.current?.focus();
+
+    const shouldRestoreFocus = viaKeyboard || openedViaKeyboardRef.current;
+    const trigger = triggerRef.current;
     triggerRef.current = null;
+    openedViaKeyboardRef.current = false;
+
+    if (shouldRestoreFocus) {
+      trigger?.focus({ preventScroll: true });
+    } else if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
   }
 
   function showPrevPhoto() {
@@ -314,7 +326,7 @@ export function LandingMoments({
                     ? ({ '--moment-reveal-index': index } as CSSProperties)
                     : undefined
                 }
-                onClick={() => openLightbox(index)}
+                onClick={event => openLightbox(index, event)}
                 aria-label={`Ampliar foto ${index + 1} de ${total}: ${photo.alt}`}
               >
                 <img
@@ -357,7 +369,7 @@ export function LandingMoments({
         aria-label="Ampliação da fotografia do Porto FC"
         onCancel={event => {
           event.preventDefault();
-          closeLightbox();
+          closeLightbox(true);
         }}
         onKeyDown={handleLightboxKeyDown}
         onClick={event => {
@@ -366,7 +378,7 @@ export function LandingMoments({
             (event.target instanceof HTMLElement &&
               event.target.classList.contains('landing-lightbox-stage'))
           ) {
-            closeLightbox();
+            closeLightbox(false);
           }
         }}
       >
@@ -377,7 +389,7 @@ export function LandingMoments({
               type="button"
               className="landing-lightbox-close"
               aria-label="Fechar ampliação"
-              onClick={closeLightbox}
+              onClick={event => closeLightbox(event.detail === 0)}
             >
               FECHAR ×
             </button>
