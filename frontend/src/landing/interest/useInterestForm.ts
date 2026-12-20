@@ -361,7 +361,7 @@ export function useInterestForm() {
       // Verifica disponibilidade do backend antes do envio (tolerando cold start do Render)
       const health = await ensureBackendReadyForSubmit({
         onWarming: () => {
-          setSubmitNoticeMessage('Estamos preparando o sistema. Aguarde um instante.');
+          setSubmitNoticeMessage('Estamos preparando tudo para registrar seu interesse.');
         },
       });
 

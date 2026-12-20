@@ -81,10 +81,12 @@ test.describe('PORTO FC — Inicialização Antecipada (Render Cold Start)', () 
 
     await page.getByRole('button', { name: /ENVIAR INTERESSE/i }).click();
 
-    // Deve informar claramente que o sistema está sendo preparado
+    // Deve informar claramente que o sistema está sendo preparado, com título, texto auxiliar e cronômetro MM:SS
+    await expect(page.getByText('Só mais um pouquinho!')).toBeVisible();
     await expect(
-      page.getByText('Estamos preparando o sistema. Aguarde um instante.'),
+      page.getByText('Estamos preparando tudo para registrar seu interesse.'),
     ).toBeVisible();
+    await expect(page.locator('.interest-warmup-timer')).toHaveText(/^\d{2}:\d{2}$/);
 
     // Ao ficar disponível, conclui com resposta real da API
     await expect(
@@ -660,9 +662,13 @@ test.describe('PORTO FC — Inicialização Antecipada (Render Cold Start)', () 
     await fillAdultFormUntilReview(page, 'Atleta E2E ColdStart 140s');
     await page.getByRole('button', { name: /ENVIAR INTERESSE/i }).click();
 
+    await expect(page.getByText('Só mais um pouquinho!')).toBeVisible();
     await expect(
-      page.getByText('Estamos preparando o sistema. Aguarde um instante.'),
+      page.getByText('Estamos preparando tudo para registrar seu interesse.'),
     ).toBeVisible();
+    await expect(page.locator('.interest-warmup-timer')).toHaveText('00:00');
+    await page.clock.runFor(5_000);
+    await expect(page.locator('.interest-warmup-timer')).toHaveText('00:05');
 
     // Avança o relógio além dos 140s para atravessar timeouts + 502 + 503 + 200 HTML + 504 -> 200 UP
     for (let i = 0; i < 20 && healthCalls < 7; i += 1) {
@@ -783,9 +789,11 @@ test.describe('PORTO FC — Inicialização Antecipada (Render Cold Start)', () 
     await fillAdultFormUntilReview(page, 'Atleta E2E ColdStart 180s');
     await page.getByRole('button', { name: /ENVIAR INTERESSE/i }).click();
 
+    await expect(page.getByText('Só mais um pouquinho!')).toBeVisible();
     await expect(
-      page.getByText('Estamos preparando o sistema. Aguarde um instante.'),
+      page.getByText('Estamos preparando tudo para registrar seu interesse.'),
     ).toBeVisible();
+    await expect(page.locator('.interest-warmup-timer')).toHaveText('00:00');
 
     // Avança o relógio em passos de 5s até a tentativa 9 (>= 180s e < 240s) concluir e disparar o 1º POST
     for (let i = 0; i < 46 && healthCalls < 9; i += 1) {
@@ -848,9 +856,11 @@ test.describe('PORTO FC — Inicialização Antecipada (Render Cold Start)', () 
     await fillAdultFormUntilReview(page, 'Atleta E2E Fast503 180s');
     await page.getByRole('button', { name: /ENVIAR INTERESSE/i }).click();
 
+    await expect(page.getByText('Só mais um pouquinho!')).toBeVisible();
     await expect(
-      page.getByText('Estamos preparando o sistema. Aguarde um instante.'),
+      page.getByText('Estamos preparando tudo para registrar seu interesse.'),
     ).toBeVisible();
+    await expect(page.locator('.interest-warmup-timer')).toHaveText('00:00');
 
     // Avança o relógio em passos de 1s (precisão exata do backoff 2/4/6/10/15/15/20s)
     // até o backend recuperar após 180s dentro do mesmo ciclo de 240s

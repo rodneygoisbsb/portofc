@@ -1,5 +1,5 @@
-import type { FormEvent } from 'react';
-import { AlertCircle, Check, Info, Loader2 } from 'lucide-react';
+import { useEffect, useState, type FormEvent } from 'react';
+import { AlertCircle, Check, Loader2, Timer } from 'lucide-react';
 import {
   INTEREST_FORM_COPY,
   type InterestCategoryOption,
@@ -7,6 +7,41 @@ import {
   type InterestSubmitStatus,
 } from './interest-form-config';
 import type { InterestFormErrors } from './interest-form-validation';
+
+function formatElapsedMmSs(totalSeconds: number): string {
+  const safeSeconds = Math.max(0, Math.floor(totalSeconds));
+  const minutes = Math.floor(safeSeconds / 60);
+  const seconds = safeSeconds % 60;
+  return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+}
+
+function WarmupWaitNotice({ message }: { message: string }) {
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      setElapsedSeconds(prev => prev + 1);
+    }, 1_000);
+    return () => window.clearInterval(intervalId);
+  }, []);
+
+  return (
+    <div className="interest-warmup-notice" role="status" aria-live="polite">
+      <Loader2 size={20} className="interest-warmup-spinner" aria-hidden="true" />
+      <div className="interest-warmup-header">
+        <strong className="interest-warmup-title">Só mais um pouquinho!</strong>
+        <span
+          className="interest-warmup-timer"
+          aria-label={`Tempo de espera: ${formatElapsedMmSs(elapsedSeconds)}`}
+        >
+          <Timer size={14} aria-hidden="true" />
+          <span>{formatElapsedMmSs(elapsedSeconds)}</span>
+        </span>
+      </div>
+      <p className="interest-warmup-description">{message}</p>
+    </div>
+  );
+}
 
 export function InterestStepReview({
   titleId,
@@ -141,12 +176,7 @@ export function InterestStepReview({
         )}
       </div>
 
-      {submitNoticeMessage && (
-        <div className="interest-notice" role="status" aria-live="polite">
-          <Info size={16} className="interest-notice-icon" aria-hidden="true" />
-          <span>{submitNoticeMessage}</span>
-        </div>
-      )}
+      {submitNoticeMessage && <WarmupWaitNotice message={submitNoticeMessage} />}
 
       {submitErrorMessage && (
         <div className="interest-submit-error" role="alert">
