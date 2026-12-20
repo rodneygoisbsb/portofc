@@ -250,7 +250,6 @@ export function LandingMoments({
                   loading={index < 2 ? 'eager' : 'lazy'}
                   decoding="async"
                   className="landing-moment-img"
-                  style={{ objectPosition: photo.objectPosition ?? 'center center' }}
                 />
               </button>
             ))}
