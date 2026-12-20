@@ -14,7 +14,7 @@ public class InscricoesProperties {
 
     private boolean habilitado = false;
     private TipoPreCadastro modo = TipoPreCadastro.LISTA_INTERESSE;
-    private String versaoPoliticaPrivacidade = "1.0-minuta";
+    private String versaoPoliticaPrivacidade = "1.0";
     private RateLimit rateLimit = new RateLimit();
 
     @Getter

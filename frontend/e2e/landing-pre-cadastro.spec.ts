@@ -244,7 +244,7 @@ test.describe('PORTO FC — Fluxo E2E de Pré-Cadastro na Landing Page', () => {
         body: JSON.stringify({
           modo: 'LISTA_INTERESSE',
           habilitado: false,
-          versaoPoliticaPrivacidade: '1.0-minuta',
+          versaoPoliticaPrivacidade: '1.0',
           categorias: [
             {
               codigo: 'SUB_15_17',
@@ -393,5 +393,58 @@ test.describe('PORTO FC — Fluxo E2E de Pré-Cadastro na Landing Page', () => {
     // Fechar com Escape (sem dados preenchidos fecha direto e devolve foco ao CTA)
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
+  });
+
+  test('9. Páginas legais exibem Política v1.0, WhatsApp clicável, noindex e responsividade sem overflow', async ({
+    page,
+  }) => {
+    const viewports = [
+      { width: 1440, height: 900 },
+      { width: 768, height: 1024 },
+      { width: 390, height: 844 },
+    ];
+
+    for (const viewport of viewports) {
+      await page.setViewportSize(viewport);
+      await page.goto('/politica-de-privacidade', { waitUntil: 'domcontentloaded' });
+
+      await expect(
+        page.getByRole('heading', { level: 1, name: /POLÍTICA DE PRIVACIDADE/i }),
+      ).toBeVisible();
+      await expect(page.getByText(/VERSÃO 1\.0/i)).toBeVisible();
+      await expect(page.getByText(/Nayara Santos Sousa Morais/i).first()).toBeVisible();
+      await expect(page.getByText(/responsável legal na categoria Sub-15\/17/i)).toBeVisible();
+      await expect(page.getByText(/até 30 dias/i)).toBeVisible();
+
+      const whatsappLink = page.locator('a[href="https://wa.me/5561991082597"]').first();
+      await expect(whatsappLink).toBeVisible();
+      await expect(whatsappLink).toHaveText(/\(61\) 99108-2597/);
+
+      const robotsContent = await page
+        .locator('meta[name="robots"]')
+        .getAttribute('content');
+      expect(robotsContent).toBe('noindex, nofollow');
+
+      const hasOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth,
+      );
+      expect(hasOverflow).toBe(false);
+    }
+
+    // Valida navegação pelos links legais de Termos de Uso e Política de Cookies
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/termos-de-uso', { waitUntil: 'domcontentloaded' });
+    await expect(
+      page.getByRole('heading', { level: 1, name: /TERMOS DE USO/i }),
+    ).toBeVisible();
+    await expect(
+      page.locator('a[href="https://wa.me/5561991082597"]').first(),
+    ).toBeVisible();
+
+    await page.goto('/politica-de-cookies', { waitUntil: 'domcontentloaded' });
+    await expect(
+      page.getByRole('heading', { level: 1, name: /POLÍTICA DE COOKIES/i }),
+    ).toBeVisible();
+    await expect(page.getByText(/localStorage/i).first()).toBeVisible();
   });
 });

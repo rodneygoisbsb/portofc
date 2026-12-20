@@ -1,10 +1,66 @@
-import { useEffect, type MouseEvent } from 'react';
+import { Fragment, useEffect, type MouseEvent, type ReactNode } from 'react';
 import { landingAssets } from '../data/landing-assets';
 import { previewContent, type LandingLegalDocument } from '../data/landing-content';
 import { LandingFooter } from '../sections/LandingFooter';
 import '../styles/landing.css';
 import '../sections/landing-footer.css';
 import './landing-legal.css';
+
+const INLINE_TOKEN_REGEX = /(\*\*[^*]+\*\*|\[[^\]]+\]\(https:\/\/[^)\s]+\))/g;
+
+function renderInlineContent(text: string): ReactNode[] {
+  return text.split(INLINE_TOKEN_REGEX).map((token, index) => {
+    if (token.startsWith('**') && token.endsWith('**') && token.length > 4) {
+      return <strong key={index}>{token.slice(2, -2)}</strong>;
+    }
+
+    const linkMatch = /^\[([^\]]+)\]\((https:\/\/[^)\s]+)\)$/.exec(token);
+    if (linkMatch) {
+      const [, label, href] = linkMatch;
+      return (
+        <a
+          key={index}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="landing-legal-link"
+        >
+          {label}
+        </a>
+      );
+    }
+
+    return <Fragment key={index}>{token}</Fragment>;
+  });
+}
+
+function renderLegalBlock(block: string, blockIndex: number): ReactNode {
+  const lines = block
+    .split('\n')
+    .map(line => line.trim())
+    .filter(Boolean);
+
+  if (lines.length > 0 && lines.every(line => line.startsWith('- '))) {
+    return (
+      <ul key={blockIndex} className="landing-legal-list">
+        {lines.map((line, itemIndex) => (
+          <li key={itemIndex}>{renderInlineContent(line.slice(2))}</li>
+        ))}
+      </ul>
+    );
+  }
+
+  return (
+    <p key={blockIndex} className="landing-legal-section-body">
+      {lines.map((line, lineIndex) => (
+        <Fragment key={lineIndex}>
+          {lineIndex > 0 && <br />}
+          {renderInlineContent(line)}
+        </Fragment>
+      ))}
+    </p>
+  );
+}
 
 export type LandingLegalPageProps = {
   documentData: LandingLegalDocument;
@@ -23,7 +79,7 @@ export function LandingLegalPage({
     const previousTitle = document.title;
     document.title = `${documentData.title} | Porto FC`;
 
-    // Impede indexação das páginas legais provisórias (modelo ainda não validado)
+    // Mantém páginas legais fora da indexação de buscadores na release v1.0.0
     let robotsMeta = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
     const createdMeta = !robotsMeta;
     const previousContent = robotsMeta?.content ?? '';
@@ -99,11 +155,7 @@ export function LandingLegalPage({
             {documentData.sections.map(section => (
               <section key={section.heading} className="landing-legal-section">
                 <h2 className="landing-legal-section-heading">{section.heading}</h2>
-                {section.body.split('\n\n').map((paragraph, index) => (
-                  <p key={index} className="landing-legal-section-body">
-                    {paragraph}
-                  </p>
-                ))}
+                {section.body.split('\n\n').map((block, index) => renderLegalBlock(block, index))}
               </section>
             ))}
           </div>

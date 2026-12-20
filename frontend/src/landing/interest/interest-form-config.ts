@@ -114,7 +114,7 @@ export function getInterestCategoryOption(
  * Versão da Política de Privacidade efetivamente publicada no documento /politica-de-privacidade.
  * Deve permanecer sincronizada com o texto em landing-content.ts e com a API.
  */
-export const PUBLISHED_PRIVACY_POLICY_VERSION = '1.0-minuta';
+export const PUBLISHED_PRIVACY_POLICY_VERSION = '1.0';
 
 export const INTEREST_FORM_COPY = {
   freeDisclaimer: '100% gratuito · A lista não garante uma vaga.',
