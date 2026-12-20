@@ -41,6 +41,7 @@ export type LandingGalleryPhoto = {
 const galleryWebpModules = import.meta.glob<string>(
   [
     '../../assets/landing/gallery/*.webp',
+    '!../../assets/landing/gallery/04.webp',
     '!../../assets/landing/gallery/07.webp',
     '!../../assets/landing/gallery/13.webp',
     '!../../assets/landing/gallery/14.webp',
@@ -72,9 +73,9 @@ const galleryPhotoMeta: Record<
   '17': { width: 1280, height: 852, objectPosition: 'center center', alt: 'Atletas e treinador do Porto FC celebrando conquista com troféu.' },
 };
 
-const galleryExcludedIds = new Set(['07', '13', '14', '15']);
+const galleryExcludedIds = new Set(['04', '07', '13', '14', '15']);
 
-const galleryPreferredOrder = ['17', '05', '09', '16', '01', '02', '03', '06', '08', '10', '11', '12', '04'];
+const galleryPreferredOrder = ['17', '05', '09', '16', '01', '02', '03', '06', '08', '10', '11', '12'];
 
 const galleryById = new Map<string, string>();
 Object.entries(galleryWebpModules).forEach(([path, src]) => {
